@@ -7,6 +7,7 @@ import Tournament from './pages/Tournament.jsx';
 import Team from './pages/Team.jsx';
 import Championship from './pages/Championship.jsx';
 import Admin from './pages/Admin.jsx';
+import logo from '../logo.png';
 
 export default function App() {
   const { pathname, hash } = useLocation();
@@ -18,7 +19,7 @@ export default function App() {
     <>
       <Header />
       <main>
-        <img id="wm" src="/logo.png" alt="" aria-hidden="true" />
+        <img id="wm" src={logo} alt="" aria-hidden="true" />
         <div className="w">
           <Routes>
             <Route path="/" element={<Home />} />
