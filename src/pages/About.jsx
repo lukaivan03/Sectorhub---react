@@ -1,8 +1,17 @@
 export default function About() {
   const photos = [
-    { src: '/about-1.jpg.JPG', alt: 'SectorHub ტურნირი PUB 44-ში' },
-    { src: '/about-2.jpg.JPG', alt: 'SectorHub სპორტული ვიქტორინა' },
-    { src: '/about-3.jpg.JPG', alt: 'SectorHub ტურნირის საღამო' },
+    {
+      src: '/about-1.jpg.JPG',
+      alt: 'SectorHub ტურნირი PUB 44-ში',
+    },
+    {
+      src: '/about-2.jpg.JPG',
+      alt: 'SectorHub სპორტული ვიქტორინა',
+    },
+    {
+      src: '/about-3.jpg.JPG',
+      alt: 'SectorHub ტურნირის საღამო',
+    },
   ];
 
   return (
@@ -41,6 +50,10 @@ export default function About() {
                 overflow: 'hidden',
                 border: '1px solid rgba(255,255,255,0.1)',
                 aspectRatio: '3 / 4',
+                background: 'rgba(255,255,255,0.03)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
             >
               <img
