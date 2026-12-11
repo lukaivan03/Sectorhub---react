@@ -1,9 +1,16 @@
 import { Link } from 'react-router-dom';
 import { Wordmark, IgIcon, FbIcon, TtIcon } from './Icons.jsx';
-import { C } from '../config.js';
+import * as ConfigModule from '../config.js';
 import logo from '../../logo.png';
 
+const C = ConfigModule.C || ConfigModule.default || {};
+
 export default function Footer() {
+  const phone = C.phone || '';
+  const email = C.email || '';
+  const venue = C.venue || 'PUB 44';
+  const address = C.address || 'ზანდუკელის ქ. 1/22, თბილისი';
+
   return (
     <footer>
       <div className="w">
@@ -15,9 +22,9 @@ export default function Footer() {
             </div>
             <p className="fd">სპორტული ვიქტორინა · 16 გუნდი · გუნდში მაქსიმუმ 6 მოთამაშე</p>
             <div className="soc">
-              <a href={C.ig} target="_blank" rel="noopener" aria-label="Instagram"><IgIcon /></a>
-              <a href={C.fb} target="_blank" rel="noopener" aria-label="Facebook"><FbIcon /></a>
-              <a href={C.tt} target="_blank" rel="noopener" aria-label="TikTok"><TtIcon /></a>
+              {C.ig && <a href={C.ig} target="_blank" rel="noopener" aria-label="Instagram"><IgIcon /></a>}
+              {C.fb && <a href={C.fb} target="_blank" rel="noopener" aria-label="Facebook"><FbIcon /></a>}
+              {C.tt && <a href={C.tt} target="_blank" rel="noopener" aria-label="TikTok"><TtIcon /></a>}
             </div>
           </div>
           <div className="fc">
@@ -29,9 +36,9 @@ export default function Footer() {
           </div>
           <div className="fc">
             <h4>კონტაქტი</h4>
-            <a href={`tel:${C.phone.replace(/[^+\d]/g, '')}`}>{C.phone}</a>
-            <a href={`mailto:${C.email}`}>{C.email}</a>
-            <span>{C.venue} · {C.address}</span>
+            {phone && <a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a>}
+            {email && <a href={`mailto:${email}`}>{email}</a>}
+            <span>{venue} · {address}</span>
           </div>
         </div>
         <div className="fbot">
