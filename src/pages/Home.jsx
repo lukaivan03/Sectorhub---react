@@ -1,0 +1,68 @@
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import Accordion from '../components/Accordion.jsx';
+import Countdown from '../components/Countdown.jsx';
+import RegistrationForm from '../components/RegistrationForm.jsx';
+import BankDetails from '../components/BankDetails.jsx';
+import { Pin } from '../components/Icons.jsx';
+import { EVENT_TIME, LINKS } from '../config.js';
+
+export default function Home() {
+  const { hash, key } = useLocation();
+  const [regOpen, setRegOpen] = useState(false);
+
+  useEffect(() => {
+    if (hash === '#reg') {
+      setRegOpen(true);
+      const t = setTimeout(() => document.getElementById('reg')?.scrollIntoView(), 50);
+      return () => clearTimeout(t);
+    }
+  }, [hash, key]);
+
+  return (
+    <section className="pg on">
+      <div className="hero">
+        <div>
+          <div className="meta">
+            <span className="tag">21 დეკემბერი 2026 · ორშაბათი, {EVENT_TIME}</span>
+            <span className="pin"><Pin />PUB 44</span>
+          </div>
+          <h1 className="ht">
+            Sector<i>Hub</i>
+            <em>სპორტული ვიქტორინა</em>
+          </h1>
+          <Link className="btn big" to="/#reg">დააარეგისტრირე გუნდი</Link>
+        </div>
+        <Countdown />
+      </div>
+
+      <div className="mt" id="reg">
+        <h2>რეგისტრაცია</h2>
+        <div className="fee">
+          <p>საწევრო: <em>150 ₾</em> — <em>50 ₾</em> ბარის ანგარიშზე გიბრუნდებათ.</p>
+          <small>16 გუნდი · გუნდში მაქსიმუმ 6 მოთამაშე</small>
+        </div>
+        <Accordion title="გუნდის რეგისტრაცია" open={regOpen} onToggle={setRegOpen}>
+          <RegistrationForm />
+        </Accordion>
+        <Accordion title="საბანკო რეკვიზიტები">
+          <BankDetails />
+        </Accordion>
+      </div>
+
+      <div className="g2 mt">
+        <div className="card">
+          <h2>პრიზები</h2>
+          <div className="md"><div className="g1">1</div><div className="g2c">2</div><div className="g3">3</div></div>
+          <p style={{ color: 'var(--soft)' }}>საუკეთესო 3 გუნდი დაჯილდოვდება ფულადი პრიზითა და სპონსორებისგან საჩუქრებით.</p>
+        </div>
+        <div className="card">
+          <h2>ლოკაცია</h2>
+          <div className="pin" style={{ color: 'var(--snow)', fontSize: 20, marginBottom: 6 }}><Pin size={24} />PUB 44</div>
+          <p style={{ color: 'var(--soft)', marginBottom: 16 }}>ზანდუკელის ქ. 1/22, თბილისი</p>
+          <a className="btn o" target="_blank" rel="noopener noreferrer" href={LINKS.maps}>Google Maps-ში გახსნა</a>
+        </div>
+      </div>
+    </section>
+  );
+}
