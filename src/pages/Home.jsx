@@ -31,7 +31,7 @@ export default function Home() {
             Sector<i>Hub</i>
             <em>სპორტული ვიქტორინა</em>
           </h1>
-          <Link className="btn big" to="/#reg">დააარეგისტრირე გუნდი</Link>
+          <Link className="btn big" to="/#reg">დაარეგისტრირე გუნდი</Link>
         </div>
         <Countdown />
       </div>
