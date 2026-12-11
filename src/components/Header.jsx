@@ -18,6 +18,7 @@ export default function Header() {
           <Link to="/" className={on(pathname === '/')} onClick={top}>მთავარი</Link>
           <Link to="/tournament" className={on(pathname.startsWith('/tournament') || pathname.startsWith('/team'))}>ტურნირი</Link>
           <Link to="/championship" className={on(pathname === '/championship')}>ჩემპიონატი</Link>
+          <Link to="/about" className={on(pathname === '/about')} onClick={top}>ჩვენს შესახებ</Link>
         </nav>
         <Link className="btn" to="/#reg">რეგისტრაცია</Link>
       </div>
