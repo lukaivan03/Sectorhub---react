@@ -1,8 +1,12 @@
 import { Link } from 'react-router-dom';
-import { Wordmark, IgIcon, FbIcon, TtIcon } from './Icons.jsx';
+import * as IconsModule from './Icons.jsx';
 import * as ConfigModule from '../config.js';
 import logo from '../../logo.png';
 
+const Wordmark = IconsModule.Wordmark || (() => <span>SectorHub</span>);
+const IgIcon = IconsModule.IgIcon || (() => <span>IG</span>);
+const FbIcon = IconsModule.FbIcon || (() => <span>FB</span>);
+const TtIcon = IconsModule.TtIcon || (() => <span>TT</span>);
 const C = ConfigModule.C || ConfigModule.default || {};
 
 export default function Footer() {
