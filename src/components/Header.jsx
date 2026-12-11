@@ -14,11 +14,11 @@ export default function Header() {
           <img src={logo} alt="SectorHub" />
           <Wordmark />
         </Link>
-        <nav>
-          <Link to="/" className={on(pathname === '/')} onClick={top}>მთავარი</Link>
-          <Link to="/tournament" className={on(pathname.startsWith('/tournament') || pathname.startsWith('/team'))}>ტურნირი</Link>
-          <Link to="/championship" className={on(pathname === '/championship')}>ჩემპიონატი</Link>
-          <Link to="/about" className={on(pathname === '/about')} onClick={top}>ჩვენს შესახებ</Link>
+        <nav style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'nowrap', overflowX: 'auto' }}>
+          <Link to="/" className={on(pathname === '/')} onClick={top} style={{ whiteSpace: 'nowrap', fontSize: 13 }}>მთავარი</Link>
+          <Link to="/tournament" className={on(pathname.startsWith('/tournament') || pathname.startsWith('/team'))} style={{ whiteSpace: 'nowrap', fontSize: 13 }}>ტურნირი</Link>
+          <Link to="/championship" className={on(pathname === '/championship')} style={{ whiteSpace: 'nowrap', fontSize: 13 }}>ჩემპიონატი</Link>
+          <Link to="/about" className={on(pathname === '/about')} onClick={top} style={{ whiteSpace: 'nowrap', fontSize: 13 }}>ჩვენს შესახებ</Link>
         </nav>
         <Link className="btn" to="/#reg">რეგისტრაცია</Link>
       </div>
