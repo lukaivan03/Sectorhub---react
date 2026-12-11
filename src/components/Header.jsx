@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
 import { Wordmark } from './Icons.jsx';
-import logo from '../logo.png';
+import logo from '../../logo.png';
 
 export default function Header() {
   const { pathname } = useLocation();
