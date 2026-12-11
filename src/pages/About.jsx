@@ -1,8 +1,8 @@
 export default function About() {
   const photos = [
-    { src: '/about-1.jpg', alt: 'SectorHub ტურნირი PUB 44-ში' },
-    { src: '/about-2.jpg', alt: 'SectorHub სპორტული ვიქტორინა' },
-    { src: '/about-3.jpg', alt: 'SectorHub ტურნირის საღამო' },
+    { src: '/about-1.jpg.JPG', alt: 'SectorHub ტურნირი PUB 44-ში' },
+    { src: '/about-2.jpg.JPG', alt: 'SectorHub სპორტული ვიქტორინა' },
+    { src: '/about-3.jpg.JPG', alt: 'SectorHub ტურნირის საღამო' },
   ];
 
   return (
