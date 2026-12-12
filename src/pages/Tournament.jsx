@@ -47,10 +47,11 @@ export default function Tournament() {
         <div className="it"><span className="sq">3</span><span><b>სატიტულო გზა</b><small>10 კითხვა | ზოგადი კითხვა სპორტზე | 1 წუთი | 1 ქულა</small></span></div>
         <div className="it"><span className="sq">4</span><span><b>ჰეთ თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი (გაიხსნება 3 კითხვა თანმიმდევრულად: რთული, საშუალო, მარტივი სირთულის) | 3/2/1 ქულიანი; დრო თითოეულზე 15 წამი</small></span></div>
         <div className="mx">ქულების მაქსიმალური რაოდენობა - 60</div>
-        <div style={{ marginTop: 16 }}>
-          <a className="btn o" target="_blank" rel="noopener noreferrer" href={LINKS.rules}>SectorHub - დებულება</a>
-        </div>
       </Accordion>
+
+      <div style={{ marginTop: 16 }}>
+        <a className="btn o" target="_blank" rel="noopener noreferrer" href={LINKS.rules}>SectorHub - დებულება</a>
+      </div>
     </section>
   );
 }
