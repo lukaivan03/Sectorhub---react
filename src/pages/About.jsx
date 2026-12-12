@@ -1,21 +1,12 @@
-import about1 from '../about-1.jpg.JPG';
-import about2 from '../about-2.jpg.JPG';
-import about3 from '../about-3.jpg.JPG';
+import about1 from '../IMG_8153.jpeg';
+import about2 from '../IMG_8147.jpeg';
+import about3 from '../IMG_8148.jpeg';
 
 export default function About() {
   const photos = [
-    {
-      src: about1,
-      alt: 'SectorHub ტურნირი PUB 44-ში',
-    },
-    {
-      src: about2,
-      alt: 'SectorHub სპორტული ვიქტორინა',
-    },
-    {
-      src: about3,
-      alt: 'SectorHub ტურნირის საღამო',
-    },
+    { src: about1, alt: 'SectorHub ტურნირი PUB 44-ში' },
+    { src: about2, alt: 'SectorHub სპორტული ვიქტორინა' },
+    { src: about3, alt: 'SectorHub ტურნირის საღამო' },
   ];
 
   return (
@@ -55,9 +46,6 @@ export default function About() {
                 border: '1px solid rgba(255,255,255,0.1)',
                 aspectRatio: '3 / 4',
                 background: 'rgba(255,255,255,0.03)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
               }}
             >
               <img
