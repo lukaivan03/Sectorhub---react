@@ -14,7 +14,7 @@ export default function Tournament() {
     <section className="pg on">
       <h1>ტურნირები</h1>
 
-      <Accordion title="ტურნირი I — 30 ნოემბერი 2026" defaultOpen>
+      <Accordion title="ტურნირი I — 30 ნოემბერი 2026">
         <div className="pin" style={{ margin: '8px 0' }}><Pin />PUB 44 · 4 რაუნდი · მაქსიმუმ 45 ქულა</div>
         <div className="stat">
           <Stat a="საშუალო ქულა" b={`${f1(mean)} / 45`} />
