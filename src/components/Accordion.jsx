@@ -10,5 +10,3 @@ export default function Accordion({ title, children, defaultOpen = false, open, 
       </summary>
       <div className="in">{children}</div>
     </details>
-  );
-}
