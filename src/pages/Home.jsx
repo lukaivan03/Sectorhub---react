@@ -39,7 +39,7 @@ export default function Home() {
       <div className="mt" id="reg">
         <h2>რეგისტრაცია</h2>
         <div className="fee">
-          <p>საწევრო: <em>150 ₾</em> გუნდზე</p>
+          <p>საწევრო: <em>150 ₾</em> გუნდზე - <em>50 ₾</em> ბარის ანგარიშზე გიბრუნდებათ.</p>
           <small>16 გუნდი · გუნდში მაქსიმუმ 6 მოთამაშე</small>
         </div>
         <Accordion title="გუნდის რეგისტრაცია" open={regOpen} onToggle={setRegOpen}>
