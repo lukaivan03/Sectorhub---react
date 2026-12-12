@@ -1,5 +1,4 @@
 import CopyButton from './CopyButton.jsx';
-import { LINKS } from '../config.js';
 
 const BANKS = [
   ['საქართველოს ბანკი · BOG', 'GE09BG0000000574539505'],
@@ -21,9 +20,6 @@ export default function BankDetails() {
       <div className="bg">
         <div className="hl"><small>მიმღები</small><b>ლუკა ივანიაშვილი</b></div>
         <div className="hl"><small>დანიშნულება</small><b>გუნდის სახელი</b></div>
-      </div>
-      <div style={{ marginTop: 16 }}>
-        <a className="btn o" target="_blank" rel="noopener noreferrer" href={LINKS.rules}>SectorHub - დებულება</a>
       </div>
     </>
   );
