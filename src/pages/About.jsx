@@ -1,15 +1,19 @@
+import about1 from '../about-1.jpg.JPG';
+import about2 from '../about-2.jpg.JPG';
+import about3 from '../about-3.jpg.JPG';
+
 export default function About() {
   const photos = [
     {
-      src: '/about-1.jpg.JPG',
+      src: about1,
       alt: 'SectorHub ტურნირი PUB 44-ში',
     },
     {
-      src: '/about-2.jpg.JPG',
+      src: about2,
       alt: 'SectorHub სპორტული ვიქტორინა',
     },
     {
-      src: '/about-3.jpg.JPG',
+      src: about3,
       alt: 'SectorHub ტურნირის საღამო',
     },
   ];
@@ -44,7 +48,7 @@ export default function About() {
         >
           {photos.map((photo) => (
             <div
-              key={photo.src}
+              key={photo.alt}
               style={{
                 borderRadius: 12,
                 overflow: 'hidden',
