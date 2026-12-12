@@ -1,5 +1,5 @@
 // ღონისძიების დრო: შეცვალეთ მხოლოდ აქ
-export const EVENT_TIME = '21:30';
+export const EVENT_TIME = '20:30';
 export const EVENT_ISO = `2026-12-21T${EVENT_TIME}:00+04:00`;
 
 export const SUPABASE_URL =
