@@ -31,6 +31,9 @@ export default function Footer() {
             </svg>
           </a>
         </div>
+        <a className="t" href="mailto:sectorhub.03@gmail.com">
+          sectorhub.03@gmail.com
+        </a>
       </div>
     </footer>
   );
