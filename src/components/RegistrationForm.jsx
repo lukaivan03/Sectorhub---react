@@ -28,23 +28,25 @@ export default function RegistrationForm() {
   const cls = (k) => (bad[k] ? 'bad' : '');
 
   const notifyEmail = async (row) => {
+    const payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: 'გუნდის რეგისტრაცია',
+      from_name: 'SectorHub',
+      reply_to: row.captain_email,
+      'გუნდის სახელი': row.team_name,
+      'კაპიტნის სახელი და გვარი': row.captain_name,
+      'კაპიტნის ნომერი': row.captain_phone,
+      'კაპიტნის ელ-ფოსტა': row.captain_email,
+      ...(row.captain_social ? { 'კაპიტნის ლინკი': row.captain_social } : {}),
+      'ვიცე-კაპიტანი': row.vice_captain_name,
+      'გუნდის წევრები': row.other_members.join(', '),
+    };
+
     try {
       await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `ახალი გუნდი: ${row.team_name} — SectorHub`,
-          from_name: 'SectorHub Registration',
-          replyto: row.captain_email,
-          team_name: row.team_name,
-          captain_name: row.captain_name,
-          captain_phone: row.captain_phone,
-          captain_email: row.captain_email,
-          captain_social: row.captain_social || '-',
-          vice_captain_name: row.vice_captain_name,
-          other_members: row.other_members.join(', ') || '-',
-        }),
+        body: JSON.stringify(payload),
       });
     } catch (e) {
       console.error('Web3Forms notify:', e);
