@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { supabase } from '../supabase.js';
 import CopyButton from './CopyButton.jsx';
 
+const WEB3FORMS_KEY = '3cee2c63-214d-4ba1-ba68-98bc3d7d3b8f';
 const w2 = (s) => s.trim().split(/\s+/).filter(Boolean).length >= 2;
 const EMPTY = { team: '', cap: '', phone: '', email: '', social: '', vice: '' };
 
@@ -25,6 +26,30 @@ export default function RegistrationForm() {
     setBad((b) => ({ ...b, mem: (b.mem || []).map((x, j) => (j === i ? false : x)) }));
   };
   const cls = (k) => (bad[k] ? 'bad' : '');
+
+  const notifyEmail = async (row) => {
+    try {
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `ახალი გუნდი: ${row.team_name} — SectorHub`,
+          from_name: 'SectorHub Registration',
+          replyto: row.captain_email,
+          team_name: row.team_name,
+          captain_name: row.captain_name,
+          captain_phone: row.captain_phone,
+          captain_email: row.captain_email,
+          captain_social: row.captain_social || '-',
+          vice_captain_name: row.vice_captain_name,
+          other_members: row.other_members.join(', ') || '-',
+        }),
+      });
+    } catch (e) {
+      console.error('Web3Forms notify:', e);
+    }
+  };
 
   const submit = async () => {
     const ph = f.phone.replace(/\D/g, '');
@@ -63,6 +88,7 @@ export default function RegistrationForm() {
       console.error(e);
     }
     if (ok) {
+      await notifyEmail(row);
       setF(EMPTY);
       setMem(['']);
       setState('ok');
