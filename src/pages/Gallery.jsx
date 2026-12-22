@@ -142,7 +142,7 @@ export default function Gallery() {
           >
             <summary onClick={(e) => handleToggleAlbum(e, item.id)}>
               <span className="gal-sum-title">
-                <b>{item.title}</b>
+                <span className="gal-title-badge">{item.title}</span>
                 <span className="gal-date">{item.date}</span>
               </span>
               <span className="cv" aria-hidden="true">
@@ -196,18 +196,10 @@ export default function Gallery() {
           <div className="lb-shell" onClick={(e) => e.stopPropagation()}>
             <div className="lb-top">
               <div className="lb-meta">
-                <b>{activeAlbumMeta?.title}</b>
-                <span className="gal-date">{activeAlbumMeta?.date}</span>
+                <span className="gal-title-badge is-sm">{activeAlbumMeta?.title}</span>
+                <span className="gal-date is-sm">{activeAlbumMeta?.date}</span>
               </div>
               <div className="lb-actions">
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => handleDownload(activePhoto, lightbox.albumId)}
-                  disabled={downloading}
-                >
-                  {downloading ? 'იტვირთება...' : 'გადმოწერა'}
-                </button>
                 <button
                   type="button"
                   className="btn g"
@@ -220,17 +212,6 @@ export default function Gallery() {
             </div>
 
             <div className="lb-stage">
-              {activePhotos.length > 1 && (
-                <button
-                  type="button"
-                  className="lb-nav is-prev"
-                  onClick={showPrev}
-                  aria-label="წინა ფოტო"
-                >
-                  ‹
-                </button>
-              )}
-
               <div className="lb-frame">
                 <img
                   src={activePhoto.url}
@@ -238,17 +219,35 @@ export default function Gallery() {
                   className="lb-img"
                 />
               </div>
+            </div>
 
-              {activePhotos.length > 1 && (
-                <button
-                  type="button"
-                  className="lb-nav is-next"
-                  onClick={showNext}
-                  aria-label="შემდეგი ფოტო"
-                >
-                  ›
-                </button>
-              )}
+            <div className="lb-dock">
+              <button
+                type="button"
+                className="lb-nav"
+                onClick={showPrev}
+                disabled={activePhotos.length <= 1}
+                aria-label="წინა ფოტო"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                className="lb-dock-dl"
+                onClick={() => handleDownload(activePhoto, lightbox.albumId)}
+                disabled={downloading}
+              >
+                {downloading ? 'იტვირთება...' : 'გადმოწერა'}
+              </button>
+              <button
+                type="button"
+                className="lb-nav"
+                onClick={showNext}
+                disabled={activePhotos.length <= 1}
+                aria-label="შემდეგი ფოტო"
+              >
+                ›
+              </button>
             </div>
           </div>
         </div>
