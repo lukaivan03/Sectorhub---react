@@ -8,9 +8,9 @@ const ALBUMS = [
 ];
 
 export default function Gallery() {
-  const [openAlbum, setOpenAlbum] = useState('dec-21');
+  const [openAlbum, setOpenAlbum] = useState(null);
   const [albumsData, setAlbumsData] = useState({});
-  const [loadingMap, setLoadingMap] = useState({ 'dec-21': true });
+  const [loadingMap, setLoadingMap] = useState({});
   const [lightbox, setLightbox] = useState(null); // { albumId, index }
   const [downloading, setDownloading] = useState(false);
 
@@ -143,7 +143,7 @@ export default function Gallery() {
             <summary onClick={(e) => handleToggleAlbum(e, item.id)}>
               <span className="gal-sum-title">
                 <b>{item.title}</b>
-                <small>{item.date}</small>
+                <span className="gal-date">{item.date}</span>
               </span>
               <span className="cv" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -197,7 +197,7 @@ export default function Gallery() {
             <div className="lb-top">
               <div className="lb-meta">
                 <b>{activeAlbumMeta?.title}</b>
-                <span>{activeAlbumMeta?.date}</span>
+                <span className="gal-date">{activeAlbumMeta?.date}</span>
               </div>
               <div className="lb-actions">
                 <button
@@ -231,11 +231,13 @@ export default function Gallery() {
                 </button>
               )}
 
-              <img
-                src={activePhoto.url}
-                alt={activeAlbumMeta?.title ?? 'გალერეა'}
-                className="lb-img"
-              />
+              <div className="lb-frame">
+                <img
+                  src={activePhoto.url}
+                  alt={activeAlbumMeta?.title ?? 'გალერეა'}
+                  className="lb-img"
+                />
+              </div>
 
               {activePhotos.length > 1 && (
                 <button
