@@ -65,7 +65,6 @@ export default function Gallery() {
     [preloadImages]
   );
 
-  // საიტზე/გვერდზე შესვლისთანავე ჩაიტვირთოს ორივე ალბომის სია და ფოტოები
   useEffect(() => {
     ALBUMS.forEach((album) => {
       if (requestedRef.current.has(album.id)) return;
@@ -257,35 +256,34 @@ export default function Gallery() {
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              {activePhotos.length > 1 && (
-                <button
-                  type="button"
-                  className="lb-nav is-prev"
-                  onClick={showPrev}
-                  aria-label="წინა ფოტო"
-                >
-                  ‹
-                </button>
-              )}
-
               <div className="lb-frame">
                 <img
                   src={activePhoto.url}
                   alt={activeAlbumMeta?.title ?? 'გალერეა'}
                   className="lb-img"
                 />
-              </div>
 
-              {activePhotos.length > 1 && (
-                <button
-                  type="button"
-                  className="lb-nav is-next"
-                  onClick={showNext}
-                  aria-label="შემდეგი ფოტო"
-                >
-                  ›
-                </button>
-              )}
+                {activePhotos.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      className="lb-nav is-prev"
+                      onClick={showPrev}
+                      aria-label="წინა ფოტო"
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      className="lb-nav is-next"
+                      onClick={showNext}
+                      aria-label="შემდეგი ფოტო"
+                    >
+                      ›
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
 
             <div className="lb-dock">
