@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Wordmark } from './Icons.jsx';
 import logo from '../../logo.png';
 
@@ -18,6 +17,7 @@ export default function Header() {
           <Link to="/" className={on(pathname === '/')} onClick={top} style={{ whiteSpace: 'nowrap', fontSize: 13 }}>მთავარი</Link>
           <Link to="/tournament" className={on(pathname.startsWith('/tournament') || pathname.startsWith('/team'))} style={{ whiteSpace: 'nowrap', fontSize: 13 }}>ტურნირი</Link>
           <Link to="/championship" className={on(pathname === '/championship')} style={{ whiteSpace: 'nowrap', fontSize: 13 }}>ჩემპიონატი</Link>
+          <Link to="/gallery" className={on(pathname === '/gallery')} onClick={top} style={{ whiteSpace: 'nowrap', fontSize: 13 }}>გალერეა</Link>
           <Link to="/about" className={on(pathname === '/about')} onClick={top} style={{ whiteSpace: 'nowrap', fontSize: 13 }}>ჩვენს შესახებ</Link>
         </nav>
         <Link className="btn" to="/#reg">რეგისტრაცია</Link>
