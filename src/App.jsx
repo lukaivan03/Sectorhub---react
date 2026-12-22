@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx';
 import Tournament from './pages/Tournament.jsx';
 import Team from './pages/Team.jsx';
 import Championship from './pages/Championship.jsx';
+import Gallery from './pages/Gallery.jsx';
 import About from './pages/About.jsx';
 import Admin from './pages/Admin.jsx';
 import logo from '../logo.png';
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="/team/:k" element={<Team />} />
             <Route path="/team/:k/player/:playerId" element={<Team />} />
             <Route path="/championship" element={<Championship />} />
+            <Route path="/gallery" element={<Gallery />} />
             <Route path="/about" element={<About />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<Navigate to="/" replace />} />
