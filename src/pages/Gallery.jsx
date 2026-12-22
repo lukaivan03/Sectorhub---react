@@ -10,49 +10,69 @@ const ALBUMS = [
 export default function Gallery() {
   const [openAlbum, setOpenAlbum] = useState(null);
   const [albumsData, setAlbumsData] = useState({});
-  const [loadingMap, setLoadingMap] = useState({});
+  const [loadingMap, setLoadingMap] = useState({
+    'dec-21': true,
+    'nov-30': true,
+  });
   const [lightbox, setLightbox] = useState(null); // { albumId, index }
   const [downloading, setDownloading] = useState(false);
 
   const requestedRef = useRef(new Set());
+  const preloadedUrlsRef = useRef(new Set());
   const touchStartRef = useRef(null);
 
-  const loadAlbum = useCallback(async (albumId) => {
-    setLoadingMap((prev) => ({ ...prev, [albumId]: true }));
-
-    const { data, error } = await supabase.storage
-      .from(BUCKET)
-      .list(albumId, { limit: 200, sortBy: { column: 'name', order: 'asc' } });
-
-    if (error || !data) {
-      setAlbumsData((prev) => ({ ...prev, [albumId]: [] }));
-      setLoadingMap((prev) => ({ ...prev, [albumId]: false }));
-      return;
+  const preloadImages = useCallback((files) => {
+    for (const file of files) {
+      if (!file?.url || preloadedUrlsRef.current.has(file.url)) continue;
+      preloadedUrlsRef.current.add(file.url);
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = file.url;
     }
-
-    const files = data
-      .filter(
-        (f) =>
-          f.name &&
-          !f.name.startsWith('.') &&
-          /\.(jpe?g|png|webp)$/i.test(f.name)
-      )
-      .map((f) => {
-        const path = `${albumId}/${f.name}`;
-        const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path);
-        return { name: f.name, url: pub.publicUrl };
-      });
-
-    setAlbumsData((prev) => ({ ...prev, [albumId]: files }));
-    setLoadingMap((prev) => ({ ...prev, [albumId]: false }));
   }, []);
 
+  const loadAlbum = useCallback(
+    async (albumId) => {
+      setLoadingMap((prev) => ({ ...prev, [albumId]: true }));
+
+      const { data, error } = await supabase.storage
+        .from(BUCKET)
+        .list(albumId, { limit: 200, sortBy: { column: 'name', order: 'asc' } });
+
+      if (error || !data) {
+        setAlbumsData((prev) => ({ ...prev, [albumId]: [] }));
+        setLoadingMap((prev) => ({ ...prev, [albumId]: false }));
+        return;
+      }
+
+      const files = data
+        .filter(
+          (f) =>
+            f.name &&
+            !f.name.startsWith('.') &&
+            /\.(jpe?g|png|webp)$/i.test(f.name)
+        )
+        .map((f) => {
+          const path = `${albumId}/${f.name}`;
+          const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path);
+          return { name: f.name, url: pub.publicUrl };
+        });
+
+      setAlbumsData((prev) => ({ ...prev, [albumId]: files }));
+      setLoadingMap((prev) => ({ ...prev, [albumId]: false }));
+      preloadImages(files);
+    },
+    [preloadImages]
+  );
+
+  // საიტზე/გვერდზე შესვლისთანავე ჩაიტვირთოს ორივე ალბომის სია და ფოტოები
   useEffect(() => {
-    if (!openAlbum) return;
-    if (requestedRef.current.has(openAlbum)) return;
-    requestedRef.current.add(openAlbum);
-    loadAlbum(openAlbum);
-  }, [openAlbum, loadAlbum]);
+    ALBUMS.forEach((album) => {
+      if (requestedRef.current.has(album.id)) return;
+      requestedRef.current.add(album.id);
+      loadAlbum(album.id);
+    });
+  }, [loadAlbum]);
 
   useEffect(() => {
     document.body.style.overflow = '';
@@ -152,7 +172,7 @@ export default function Gallery() {
       {ALBUMS.map((item) => {
         const isOpen = openAlbum === item.id;
         const photos = albumsData[item.id] || [];
-        const isLoading = Boolean(loadingMap[item.id]);
+        const isLoading = Boolean(loadingMap[item.id]) && photos.length === 0;
 
         return (
           <details
@@ -195,7 +215,7 @@ export default function Gallery() {
                       <img
                         src={photo.url}
                         alt={`${item.title} — ${item.date}`}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                       />
                     </button>
