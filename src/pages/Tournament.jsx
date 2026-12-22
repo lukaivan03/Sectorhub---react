@@ -74,6 +74,17 @@ export default function Tournament() {
           ))}
         </div>
 
+        <div className="fmt-acc">
+          <Accordion title="📋 ფორმატი">
+            <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="it"><span className="sq">2</span><span><b>VAR-ის ჯიხური</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="br">შესვენება</div>
+            <div className="it"><span className="sq">3</span><span><b>სატიტულო გზა</b><small>10 კითხვა | ზოგადი კითხვა სპორტზე | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="it"><span className="sq">4</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი (გაიხსნება 3 კითხვა თანმიმდევრულად: რთული, საშუალო, მარტივი სირთულის) | 3/2/1 ქულიანი; დრო თითოეულზე 15 წამი</small></span></div>
+            <div className="mx">ქულების მაქსიმალური რაოდენობა - 60</div>
+          </Accordion>
+        </div>
+
         {T2_TEAMS.map((t) => (
           <Link className="tr" to={`/team/${slugToTeamId(t.n)}`} key={t.n}>
             <span className={`sq ${medal(t.k)}`}>{t.k}</span>
@@ -90,17 +101,6 @@ export default function Tournament() {
             </span>
           </Link>
         ))}
-
-        <div className="fmt-acc">
-          <Accordion title="ფორმატი">
-            <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
-            <div className="it"><span className="sq">2</span><span><b>VAR-ის ჯიხური</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
-            <div className="br">შესვენება</div>
-            <div className="it"><span className="sq">3</span><span><b>სატიტულო გზა</b><small>10 კითხვა | ზოგადი კითხვა სპორტზე | 1 წუთი | 1 ქულა</small></span></div>
-            <div className="it"><span className="sq">4</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი (გაიხსნება 3 კითხვა თანმიმდევრულად: რთული, საშუალო, მარტივი სირთულის) | 3/2/1 ქულიანი; დრო თითოეულზე 15 წამი</small></span></div>
-            <div className="mx">ქულების მაქსიმალური რაოდენობა - 60</div>
-          </Accordion>
-        </div>
       </Accordion>
 
       <div style={{ marginTop: 16 }}>
