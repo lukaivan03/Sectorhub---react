@@ -15,6 +15,7 @@ export default function Gallery() {
   const [downloading, setDownloading] = useState(false);
 
   const requestedRef = useRef(new Set());
+  const touchStartRef = useRef(null);
 
   const loadAlbum = useCallback(async (albumId) => {
     setLoadingMap((prev) => ({ ...prev, [albumId]: true }));
@@ -124,6 +125,26 @@ export default function Gallery() {
     setOpenAlbum((prev) => (prev === albumId ? null : albumId));
   }
 
+  function handleTouchStart(e) {
+    const t = e.touches?.[0];
+    if (!t) return;
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
+  }
+
+  function handleTouchEnd(e) {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || activePhotos.length <= 1) return;
+    const t = e.changedTouches?.[0];
+    if (!t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      if (dx < 0) showNext();
+      else showPrev();
+    }
+  }
+
   return (
     <section className="w pg on gallery-pg">
       <h1>გალერეა</h1>
@@ -211,7 +232,22 @@ export default function Gallery() {
               </div>
             </div>
 
-            <div className="lb-stage">
+            <div
+              className="lb-stage"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
+              {activePhotos.length > 1 && (
+                <button
+                  type="button"
+                  className="lb-nav is-prev"
+                  onClick={showPrev}
+                  aria-label="წინა ფოტო"
+                >
+                  ‹
+                </button>
+              )}
+
               <div className="lb-frame">
                 <img
                   src={activePhoto.url}
@@ -219,18 +255,20 @@ export default function Gallery() {
                   className="lb-img"
                 />
               </div>
+
+              {activePhotos.length > 1 && (
+                <button
+                  type="button"
+                  className="lb-nav is-next"
+                  onClick={showNext}
+                  aria-label="შემდეგი ფოტო"
+                >
+                  ›
+                </button>
+              )}
             </div>
 
             <div className="lb-dock">
-              <button
-                type="button"
-                className="lb-nav"
-                onClick={showPrev}
-                disabled={activePhotos.length <= 1}
-                aria-label="წინა ფოტო"
-              >
-                ‹
-              </button>
               <button
                 type="button"
                 className="lb-dock-dl"
@@ -238,15 +276,6 @@ export default function Gallery() {
                 disabled={downloading}
               >
                 {downloading ? 'იტვირთება...' : 'გადმოწერა'}
-              </button>
-              <button
-                type="button"
-                className="lb-nav"
-                onClick={showNext}
-                disabled={activePhotos.length <= 1}
-                aria-label="შემდეგი ფოტო"
-              >
-                ›
               </button>
             </div>
           </div>
