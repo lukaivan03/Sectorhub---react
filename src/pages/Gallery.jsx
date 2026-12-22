@@ -267,19 +267,23 @@ export default function Gallery() {
                   <>
                     <button
                       type="button"
-                      className="lb-nav is-prev"
+                      className="lb-arrow is-prev"
                       onClick={showPrev}
                       aria-label="წინა ფოტო"
                     >
-                      ‹
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 5l-7 7 7 7" />
+                      </svg>
                     </button>
                     <button
                       type="button"
-                      className="lb-nav is-next"
+                      className="lb-arrow is-next"
                       onClick={showNext}
                       aria-label="შემდეგი ფოტო"
                     >
-                      ›
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 5l7 7-7 7" />
+                      </svg>
                     </button>
                   </>
                 )}
