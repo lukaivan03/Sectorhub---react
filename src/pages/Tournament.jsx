@@ -32,7 +32,7 @@ const slugToTeamId = (name) => {
 };
 
 export default function Tournament() {
-  const [openTournament, setOpenTournament] = useState(null); // 't1' | 't2' | null
+  const [openTournament, setOpenTournament] = useState(null); // 't2' | 't1' | null
 
   const mean = avg(TEAMS.map((t) => t.s));
   const t2Mean = avg(T2_TEAMS.map((t) => t.s));
@@ -47,47 +47,6 @@ export default function Tournament() {
   return (
     <section className="pg on">
       <h1>ტურნირები</h1>
-
-      <Accordion
-        title="ტურნირი I — 30 ნოემბერი 2026"
-        open={openTournament === 't1'}
-        onToggle={handleToggle('t1')}
-      >
-        <div className="pin" style={{ margin: '8px 0' }}><Pin />PUB 44 · 4 რაუნდი · მაქსიმუმ 45 ქულა</div>
-        <div className="stat">
-          <Stat a="საშუალო ქულა" b={`${f1(mean)} / 45`} />
-          <Stat a="ეფექტურობა" b={`${((mean / 45) * 100).toFixed(1)}%`} />
-          <Stat a="საშ. რაუნდში" b={f1(mean / 4)} />
-          {RN.map((r, i) => (
-            <Stat key={r[0]} a={r[0]} b={f1(avg(TEAMS.map((t) => t.r[i])))} />
-          ))}
-        </div>
-
-        <div className="fmt-acc">
-          <Accordion title="📋 ფორმატი">
-            <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
-            <div className="it"><span className="sq">2</span><span><b>VAR</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
-            <div className="br">შესვენება</div>
-            <div className="it"><span className="sq">3</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი | მაქსიმუმ 15 ქულა</small></span></div>
-            <div className="it"><span className="sq">4</span><span><b>საფინალო სასტვენი</b><small>10 კითხვა | ფინალური რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
-            <div className="mx">ქულების მაქსიმალური რაოდენობა - 45</div>
-          </Accordion>
-        </div>
-
-        {TEAMS.map((t) => (
-          <Link className="tr" to={`/team/${t.k}`} key={t.k}>
-            <span className={`sq ${medal(t.k)}`}>{t.k}</span>
-            <span className="n">
-              <b>{t.n}</b>
-              <small>ვინ ვარ მე?: {t.r[0]}/10 · VAR: {t.r[1]}/10 · ჰეთ-თრიკი: {t.r[2]}/15 · სასტვენი: {t.r[3]}/10</small>
-            </span>
-            <span className="s">
-              <b>{t.s}/45</b>
-              <small>საშ. {f1(t.s / 4)} · {((t.s / 45) * 100).toFixed(1)}%</small>
-            </span>
-          </Link>
-        ))}
-      </Accordion>
 
       <Accordion
         title="ტურნირი II — 21 დეკემბერი 2026"
@@ -128,6 +87,47 @@ export default function Tournament() {
             <span className="s">
               <b>{t.s}/60</b>
               <small>საშ. {f1(t.s / 4)} · {((t.s / 60) * 100).toFixed(1)}%</small>
+            </span>
+          </Link>
+        ))}
+      </Accordion>
+
+      <Accordion
+        title="ტურნირი I — 30 ნოემბერი 2026"
+        open={openTournament === 't1'}
+        onToggle={handleToggle('t1')}
+      >
+        <div className="pin" style={{ margin: '8px 0' }}><Pin />PUB 44 · 4 რაუნდი · მაქსიმუმ 45 ქულა</div>
+        <div className="stat">
+          <Stat a="საშუალო ქულა" b={`${f1(mean)} / 45`} />
+          <Stat a="ეფექტურობა" b={`${((mean / 45) * 100).toFixed(1)}%`} />
+          <Stat a="საშ. რაუნდში" b={f1(mean / 4)} />
+          {RN.map((r, i) => (
+            <Stat key={r[0]} a={r[0]} b={f1(avg(TEAMS.map((t) => t.r[i])))} />
+          ))}
+        </div>
+
+        <div className="fmt-acc">
+          <Accordion title="📋 ფორმატი">
+            <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="it"><span className="sq">2</span><span><b>VAR</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="br">შესვენება</div>
+            <div className="it"><span className="sq">3</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი | მაქსიმუმ 15 ქულა</small></span></div>
+            <div className="it"><span className="sq">4</span><span><b>საფინალო სასტვენი</b><small>10 კითხვა | ფინალური რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="mx">ქულების მაქსიმალური რაოდენობა - 45</div>
+          </Accordion>
+        </div>
+
+        {TEAMS.map((t) => (
+          <Link className="tr" to={`/team/${t.k}`} key={t.k}>
+            <span className={`sq ${medal(t.k)}`}>{t.k}</span>
+            <span className="n">
+              <b>{t.n}</b>
+              <small>ვინ ვარ მე?: {t.r[0]}/10 · VAR: {t.r[1]}/10 · ჰეთ-თრიკი: {t.r[2]}/15 · სასტვენი: {t.r[3]}/10</small>
+            </span>
+            <span className="s">
+              <b>{t.s}/45</b>
+              <small>საშ. {f1(t.s / 4)} · {((t.s / 45) * 100).toFixed(1)}%</small>
             </span>
           </Link>
         ))}
