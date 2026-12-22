@@ -58,6 +58,8 @@ pre{white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);padd
 .hl{background:var(--ink3);border:1px solid var(--line);border-left:4px solid var(--lime);padding:14px 16px}.hl small{display:block;color:var(--lime);font-weight:700;font-size:13px;letter-spacing:.06em}.hl b{display:block;font-size:18px;margin-top:2px}
 .g2{display:grid;gap:16px}
 .card{background:var(--ink2);border:1px solid var(--line);padding:20px}
+.card .card{background:var(--ink);padding:14px 16px;margin-top:8px}
+.card .btn{min-height:40px;padding:0 14px;font-size:14px}
 .md{display:flex;gap:10px;margin:4px 0 16px}.md div{width:48px;height:48px;display:grid;place-items:center;font:800 20px Poppins;color:var(--ink)}
 .g1{background:var(--gold);color:var(--ink)}.g2c{background:var(--silver);color:var(--ink)}.g3{background:var(--bronze);color:var(--ink)}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0}
@@ -90,7 +92,7 @@ nav{order:0;width:auto;flex:1;justify-content:center;padding:0;gap:12px}nav a{ma
 .btn{font-size:16px}#wm{right:-60px;top:110px;width:480px}
 .fg{grid-template-columns:1fr 1fr}.fg .full{grid-column:1/-1}
 .bg{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr 1fr;gap:24px}
-.card{padding:28px}.in{padding:8px 24px 28px}summary{padding:12px 24px;min-height:72px}
+.card{padding:28px}.card .card{padding:16px 18px}.in{padding:8px 24px 28px}summary{padding:12px 24px;min-height:72px}
 .fee{padding:24px 28px}.md div{width:56px;height:56px;font-size:22px}
 .cd{gap:12px}.cd div{padding:26px 6px 18px}.cd small{font-size:14px}
 .tr{padding:16px 20px;gap:18px}.tr .n b{font-size:18px}.tr .n small{font-size:14px}.tr .s b{font-size:24px}.tr .s small{font-size:14px}
