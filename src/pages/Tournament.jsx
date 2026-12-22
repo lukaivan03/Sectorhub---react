@@ -63,7 +63,7 @@ export default function Tournament() {
         ))}
       </Accordion>
 
-      <Accordion title="ტურნირი II — 21 დეკემბერი 2026" open>
+      <Accordion title="ტურნირი II — 21 დეკემბერი 2026">
         <div className="pin" style={{ margin: '8px 0' }}><Pin />PUB 44 · {EVENT_TIME} · 4 რაუნდი · მაქსიმუმ 60 ქულა</div>
         <div className="stat">
           <Stat a="საშუალო ქულა" b={`${f1(t2Mean)} / 60`} />
@@ -91,12 +91,16 @@ export default function Tournament() {
           </Link>
         ))}
 
-        <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
-        <div className="it"><span className="sq">2</span><span><b>VAR-ის ჯიხური</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
-        <div className="br">შესვენება</div>
-        <div className="it"><span className="sq">3</span><span><b>სატიტულო გზა</b><small>10 კითხვა | ზოგადი კითხვა სპორტზე | 1 წუთი | 1 ქულა</small></span></div>
-        <div className="it"><span className="sq">4</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი (გაიხსნება 3 კითხვა თანმიმდევრულად: რთული, საშუალო, მარტივი სირთულის) | 3/2/1 ქულიანი; დრო თითოეულზე 15 წამი</small></span></div>
-        <div className="mx">ქულების მაქსიმალური რაოდენობა - 60</div>
+        <div className="fmt-acc">
+          <Accordion title="ფორმატი">
+            <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="it"><span className="sq">2</span><span><b>VAR-ის ჯიხური</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="br">შესვენება</div>
+            <div className="it"><span className="sq">3</span><span><b>სატიტულო გზა</b><small>10 კითხვა | ზოგადი კითხვა სპორტზე | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="it"><span className="sq">4</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი (გაიხსნება 3 კითხვა თანმიმდევრულად: რთული, საშუალო, მარტივი სირთულის) | 3/2/1 ქულიანი; დრო თითოეულზე 15 წამი</small></span></div>
+            <div className="mx">ქულების მაქსიმალური რაოდენობა - 60</div>
+          </Accordion>
+        </div>
       </Accordion>
 
       <div style={{ marginTop: 16 }}>
