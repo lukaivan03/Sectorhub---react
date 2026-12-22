@@ -83,8 +83,8 @@ export default function Tournament() {
           </Link>
         ))}
 
-        <div className="stat-foot">
-          <h3 className="stat-hd">ტურნირის სტატისტიკა</h3>
+        <div className="stat-box">
+          <div className="stat-box-hd">ტურნირის სტატისტიკა · საშუალო მაჩვენებლები</div>
           <div className="stat">
             <Stat a="საშუალო ქულა" b={`${f1(t2Mean)} / 60`} />
             <Stat a="ეფექტურობა" b={`${((t2Mean / 60) * 100).toFixed(1)}%`} />
@@ -128,8 +128,8 @@ export default function Tournament() {
           </Link>
         ))}
 
-        <div className="stat-foot">
-          <h3 className="stat-hd">ტურნირის სტატისტიკა</h3>
+        <div className="stat-box">
+          <div className="stat-box-hd">ტურნირის სტატისტიკა · საშუალო მაჩვენებლები</div>
           <div className="stat">
             <Stat a="საშუალო ქულა" b={`${f1(mean)} / 45`} />
             <Stat a="ეფექტურობა" b={`${((mean / 45) * 100).toFixed(1)}%`} />
