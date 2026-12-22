@@ -53,15 +53,7 @@ export default function Tournament() {
         open={openTournament === 't2'}
         onToggle={handleToggle('t2')}
       >
-        <div className="pin" style={{ margin: '8px 0' }}><Pin />PUB 44 · {EVENT_TIME} · 4 რაუნდი · მაქსიმუმ 60 ქულა</div>
-        <div className="stat">
-          <Stat a="საშუალო ქულა" b={`${f1(t2Mean)} / 60`} />
-          <Stat a="ეფექტურობა" b={`${((t2Mean / 60) * 100).toFixed(1)}%`} />
-          <Stat a="საშ. რაუნდში" b={f1(t2Mean / 4)} />
-          {T2_ROUNDS.map((r, i) => (
-            <Stat key={r[0]} a={r[0]} b={f1(avg(T2_TEAMS.map((t) => t.r[i])))} />
-          ))}
-        </div>
+        <div className="pin" style={{ margin: '8px 0 12px' }}><Pin />PUB 44 · {EVENT_TIME} · 4 რაუნდი · მაქსიმუმ 60 ქულა</div>
 
         <div className="fmt-acc">
           <Accordion title="📋 ფორმატი">
@@ -90,6 +82,15 @@ export default function Tournament() {
             </span>
           </Link>
         ))}
+
+        <div className="stat" style={{ marginTop: 14 }}>
+          <Stat a="საშუალო ქულა" b={`${f1(t2Mean)} / 60`} />
+          <Stat a="ეფექტურობა" b={`${((t2Mean / 60) * 100).toFixed(1)}%`} />
+          <Stat a="საშ. რაუნდში" b={f1(t2Mean / 4)} />
+          {T2_ROUNDS.map((r, i) => (
+            <Stat key={r[0]} a={r[0]} b={f1(avg(T2_TEAMS.map((t) => t.r[i])))} />
+          ))}
+        </div>
       </Accordion>
 
       <Accordion
@@ -97,15 +98,7 @@ export default function Tournament() {
         open={openTournament === 't1'}
         onToggle={handleToggle('t1')}
       >
-        <div className="pin" style={{ margin: '8px 0' }}><Pin />PUB 44 · 4 რაუნდი · მაქსიმუმ 45 ქულა</div>
-        <div className="stat">
-          <Stat a="საშუალო ქულა" b={`${f1(mean)} / 45`} />
-          <Stat a="ეფექტურობა" b={`${((mean / 45) * 100).toFixed(1)}%`} />
-          <Stat a="საშ. რაუნდში" b={f1(mean / 4)} />
-          {RN.map((r, i) => (
-            <Stat key={r[0]} a={r[0]} b={f1(avg(TEAMS.map((t) => t.r[i])))} />
-          ))}
-        </div>
+        <div className="pin" style={{ margin: '8px 0 12px' }}><Pin />PUB 44 · 4 რაუნდი · მაქსიმუმ 45 ქულა</div>
 
         <div className="fmt-acc">
           <Accordion title="📋 ფორმატი">
@@ -131,6 +124,15 @@ export default function Tournament() {
             </span>
           </Link>
         ))}
+
+        <div className="stat" style={{ marginTop: 14 }}>
+          <Stat a="საშუალო ქულა" b={`${f1(mean)} / 45`} />
+          <Stat a="ეფექტურობა" b={`${((mean / 45) * 100).toFixed(1)}%`} />
+          <Stat a="საშ. რაუნდში" b={f1(mean / 4)} />
+          {RN.map((r, i) => (
+            <Stat key={r[0]} a={r[0]} b={f1(avg(TEAMS.map((t) => t.r[i])))} />
+          ))}
+        </div>
       </Accordion>
 
       <div style={{ marginTop: 16 }}>
