@@ -1,93 +1,101 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { supabase } from '../supabase';
 
 const BUCKET = 'gallery';
 const ALBUMS = [
-  { id: 'dec-21', label: 'ტურნირი II (21 დეკემბერი)' },
-  { id: 'nov-30', label: 'ტურნირი I (30 ნოემბერი)' },
+  { id: 'dec-21', title: 'ტურნირი II', date: '21 დეკემბერი' },
+  { id: 'nov-30', title: 'ტურნირი I', date: '30 ნოემბერი' },
 ];
 
 export default function Gallery() {
-  const [album, setAlbum] = useState('dec-21');
-  const [photos, setPhotos] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [activeIndex, setActiveIndex] = useState(null);
+  const [openAlbum, setOpenAlbum] = useState('dec-21');
+  const [albumsData, setAlbumsData] = useState({});
+  const [loadingMap, setLoadingMap] = useState({ 'dec-21': true });
+  const [lightbox, setLightbox] = useState(null); // { albumId, index }
   const [downloading, setDownloading] = useState(false);
 
-  useEffect(() => {
-    let active = true;
-    setActiveIndex(null);
+  const requestedRef = useRef(new Set());
 
-    async function loadAlbum() {
-      setLoading(true);
-      const { data, error } = await supabase.storage
-        .from(BUCKET)
-        .list(album, { limit: 200, sortBy: { column: 'name', order: 'asc' } });
+  const loadAlbum = useCallback(async (albumId) => {
+    setLoadingMap((prev) => ({ ...prev, [albumId]: true }));
 
-      if (!active) return;
+    const { data, error } = await supabase.storage
+      .from(BUCKET)
+      .list(albumId, { limit: 200, sortBy: { column: 'name', order: 'asc' } });
 
-      if (error || !data) {
-        setPhotos([]);
-        setLoading(false);
-        return;
-      }
-
-      const files = data
-        .filter(
-          (f) =>
-            f.name &&
-            !f.name.startsWith('.') &&
-            /\.(jpe?g|png|webp)$/i.test(f.name)
-        )
-        .map((f) => {
-          const path = `${album}/${f.name}`;
-          const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path);
-          return { name: f.name, url: pub.publicUrl };
-        });
-
-      setPhotos(files);
-      setLoading(false);
+    if (error || !data) {
+      setAlbumsData((prev) => ({ ...prev, [albumId]: [] }));
+      setLoadingMap((prev) => ({ ...prev, [albumId]: false }));
+      return;
     }
 
-    loadAlbum();
-    return () => {
-      active = false;
-    };
-  }, [album]);
+    const files = data
+      .filter(
+        (f) =>
+          f.name &&
+          !f.name.startsWith('.') &&
+          /\.(jpe?g|png|webp)$/i.test(f.name)
+      )
+      .map((f) => {
+        const path = `${albumId}/${f.name}`;
+        const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path);
+        return { name: f.name, url: pub.publicUrl };
+      });
 
-  const activeAlbum = ALBUMS.find((item) => item.id === album);
-  const activePhoto = activeIndex !== null ? photos[activeIndex] : null;
-
-  const showPrev = useCallback(() => {
-    setActiveIndex((prev) =>
-      prev === null ? null : (prev - 1 + photos.length) % photos.length
-    );
-  }, [photos.length]);
-
-  const showNext = useCallback(() => {
-    setActiveIndex((prev) => (prev === null ? null : (prev + 1) % photos.length));
-  }, [photos.length]);
+    setAlbumsData((prev) => ({ ...prev, [albumId]: files }));
+    setLoadingMap((prev) => ({ ...prev, [albumId]: false }));
+  }, []);
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (!openAlbum) return;
+    if (requestedRef.current.has(openAlbum)) return;
+    requestedRef.current.add(openAlbum);
+    loadAlbum(openAlbum);
+  }, [openAlbum, loadAlbum]);
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+  useEffect(() => {
+    document.body.style.overflow = '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+
+  const activePhotos = lightbox ? albumsData[lightbox.albumId] || [] : [];
+  const activePhoto = lightbox ? activePhotos[lightbox.index] || null : null;
+  const activeAlbumMeta = lightbox
+    ? ALBUMS.find((a) => a.id === lightbox.albumId)
+    : null;
+
+  const showPrev = useCallback(() => {
+    if (!lightbox || activePhotos.length === 0) return;
+    setLightbox((prev) => ({
+      albumId: prev.albumId,
+      index: (prev.index - 1 + activePhotos.length) % activePhotos.length,
+    }));
+  }, [lightbox, activePhotos.length]);
+
+  const showNext = useCallback(() => {
+    if (!lightbox || activePhotos.length === 0) return;
+    setLightbox((prev) => ({
+      albumId: prev.albumId,
+      index: (prev.index + 1) % activePhotos.length,
+    }));
+  }, [lightbox, activePhotos.length]);
+
+  useEffect(() => {
+    if (!lightbox) return;
 
     function onKeyDown(e) {
-      if (e.key === 'Escape') setActiveIndex(null);
+      if (e.key === 'Escape') setLightbox(null);
       if (e.key === 'ArrowLeft') showPrev();
       if (e.key === 'ArrowRight') showNext();
     }
 
     window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [activeIndex, showPrev, showNext]);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightbox, showPrev, showNext]);
 
-  async function handleDownload(photo) {
+  async function handleDownload(photo, albumId) {
     if (!photo || downloading) return;
     setDownloading(true);
     try {
@@ -96,12 +104,12 @@ export default function Gallery() {
       const blob = await res.blob();
       const objectUrl = URL.createObjectURL(blob);
 
-      const link = document.createElement('a');
-      link.href = objectUrl;
-      link.download = `sectorhub-${album}-${photo.name}`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      const a = document.createElement('a');
+      a.href = objectUrl;
+      a.download = `sectorhub-${albumId}-${photo.name}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
 
       setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
     } catch {
@@ -111,96 +119,99 @@ export default function Gallery() {
     }
   }
 
+  function handleToggleAlbum(e, albumId) {
+    e.preventDefault();
+    setOpenAlbum((prev) => (prev === albumId ? null : albumId));
+  }
+
   return (
-    <section className="gallery-page">
-      <div className="gallery-header">
-        <div>
-          <span className="gallery-kicker">PUB 44 · ARCHIVE</span>
-          <h1>გალერეა</h1>
-          <p>SectorHub-ის ტურნირების კადრები PUB 44-დან.</p>
-        </div>
-        {!loading && photos.length > 0 && (
-          <div className="gallery-count">{photos.length} ფოტო</div>
-        )}
-      </div>
+    <section className="w pg on gallery-pg">
+      <h1>გალერეა</h1>
 
-      <div className="album-tabs" role="tablist" aria-label="ტურნირის ალბომები">
-        {ALBUMS.map((item) => (
-          <button
+      {ALBUMS.map((item) => {
+        const isOpen = openAlbum === item.id;
+        const photos = albumsData[item.id] || [];
+        const isLoading = Boolean(loadingMap[item.id]);
+
+        return (
+          <details
             key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={album === item.id}
-            aria-pressed={album === item.id}
-            className={`album-tab ${album === item.id ? 'is-active' : ''}`}
-            onClick={() => setAlbum(item.id)}
+            id={`album-${item.id}`}
+            className="gal-block"
+            open={isOpen}
           >
-            {item.label}
-          </button>
-        ))}
-      </div>
-
-      {loading ? (
-        <p className="gallery-status">იტვირთება...</p>
-      ) : photos.length === 0 ? (
-        <div className="gallery-empty">
-          <h3>ფოტოები მალე დაემატება</h3>
-          <p>{activeAlbum?.label} ალბომი მზადდება.</p>
-        </div>
-      ) : (
-        <div className="gallery-grid">
-          {photos.map((photo, index) => (
-            <button
-              key={photo.name}
-              type="button"
-              className="gallery-card"
-              onClick={() => setActiveIndex(index)}
-            >
-              <img
-                src={photo.url}
-                alt={`${activeAlbum?.label ?? 'გალერეა'} — კადრი ${index + 1}`}
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="gallery-card-bar">
-                <span>#{String(index + 1).padStart(2, '0')}</span>
-                <span className="gallery-card-cta">გადიდება</span>
+            <summary onClick={(e) => handleToggleAlbum(e, item.id)}>
+              <span className="gal-sum-title">
+                <b>{item.title}</b>
+                <small>{item.date}</small>
               </span>
-            </button>
-          ))}
-        </div>
-      )}
+              <span className="cv" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </span>
+            </summary>
+
+            <div className="in">
+              {isLoading ? (
+                <div className="gal-grid">
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <div key={i} className="gal-frame is-skel" />
+                  ))}
+                </div>
+              ) : photos.length === 0 ? (
+                <div className="br">ფოტოები მალე დაემატება</div>
+              ) : (
+                <div className="gal-grid">
+                  {photos.map((photo, index) => (
+                    <button
+                      key={photo.name}
+                      type="button"
+                      className="gal-frame"
+                      onClick={() => setLightbox({ albumId: item.id, index })}
+                      aria-label={`${item.title} — ${item.date}`}
+                    >
+                      <img
+                        src={photo.url}
+                        alt={`${item.title} — ${item.date}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </details>
+        );
+      })}
 
       {activePhoto && (
         <div
-          className="lightbox-backdrop"
+          className="lb-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label={activePhoto.name}
-          onClick={() => setActiveIndex(null)}
+          onClick={() => setLightbox(null)}
         >
-          <div className="lightbox-shell" onClick={(e) => e.stopPropagation()}>
-            <div className="lightbox-topbar">
-              <div className="lightbox-meta">
-                <strong>{activeAlbum?.label}</strong>
-                <span>
-                  {activeIndex + 1} / {photos.length}
-                </span>
+          <div className="lb-shell" onClick={(e) => e.stopPropagation()}>
+            <div className="lb-top">
+              <div className="lb-meta">
+                <b>{activeAlbumMeta?.title}</b>
+                <span>{activeAlbumMeta?.date}</span>
               </div>
-
-              <div className="lightbox-actions">
+              <div className="lb-actions">
                 <button
                   type="button"
-                  className="lightbox-btn is-primary"
-                  onClick={() => handleDownload(activePhoto)}
+                  className="btn"
+                  onClick={() => handleDownload(activePhoto, lightbox.albumId)}
                   disabled={downloading}
                 >
                   {downloading ? 'იტვირთება...' : 'გადმოწერა'}
                 </button>
                 <button
                   type="button"
-                  className="lightbox-btn"
-                  onClick={() => setActiveIndex(null)}
+                  className="btn g"
+                  onClick={() => setLightbox(null)}
                   aria-label="დახურვა"
                 >
                   ✕
@@ -208,11 +219,11 @@ export default function Gallery() {
               </div>
             </div>
 
-            <div className="lightbox-stage">
-              {photos.length > 1 && (
+            <div className="lb-stage">
+              {activePhotos.length > 1 && (
                 <button
                   type="button"
-                  className="lightbox-nav is-prev"
+                  className="lb-nav is-prev"
                   onClick={showPrev}
                   aria-label="წინა ფოტო"
                 >
@@ -222,14 +233,14 @@ export default function Gallery() {
 
               <img
                 src={activePhoto.url}
-                alt={`${activeAlbum?.label ?? 'გალერეა'} — კადრი ${activeIndex + 1}`}
-                className="lightbox-img"
+                alt={activeAlbumMeta?.title ?? 'გალერეა'}
+                className="lb-img"
               />
 
-              {photos.length > 1 && (
+              {activePhotos.length > 1 && (
                 <button
                   type="button"
-                  className="lightbox-nav is-next"
+                  className="lb-nav is-next"
                   onClick={showNext}
                   aria-label="შემდეგი ფოტო"
                 >
