@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabaseClient'; // შენი კლიენტის გზა
+import { supabase } from '../supabase';
 
 const BUCKET = 'gallery';
 const ALBUMS = [
@@ -30,7 +30,12 @@ export default function Gallery() {
       }
 
       const files = data
-        .filter((f) => f.name && !f.name.startsWith('.') && /\.(jpe?g|png|webp)$/i.test(f.name))
+        .filter(
+          (f) =>
+            f.name &&
+            !f.name.startsWith('.') &&
+            /\.(jpe?g|png|webp)$/i.test(f.name)
+        )
         .map((f) => {
           const path = `${album}/${f.name}`;
           const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path);
@@ -42,18 +47,30 @@ export default function Gallery() {
     }
 
     loadAlbum();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [album]);
 
+  const activeAlbum = ALBUMS.find((item) => item.id === album);
+
   return (
-    <section>
-      <div className="album-tabs">
+    <section className="gallery-page">
+      <div className="gallery-header">
+        <h1>გალერეა</h1>
+        <p>SectorHub-ის ტურნირების კადრები PUB 44-დან.</p>
+      </div>
+
+      <div className="album-tabs" role="tablist" aria-label="ტურნირის ალბომები">
         {ALBUMS.map((item) => (
           <button
             key={item.id}
             type="button"
-            onClick={() => setAlbum(item.id)}
+            role="tab"
+            aria-selected={album === item.id}
             aria-pressed={album === item.id}
+            className={album === item.id ? 'is-active' : ''}
+            onClick={() => setAlbum(item.id)}
           >
             {item.label}
           </button>
@@ -61,14 +78,28 @@ export default function Gallery() {
       </div>
 
       {loading ? (
-        <p>იტვირთება...</p>
+        <p className="gallery-status">იტვირთება...</p>
       ) : photos.length === 0 ? (
-        <p>ფოტოები მალე დაემატება</p>
+        <div className="gallery-empty">
+          <h3>ფოტოები მალე დაემატება</h3>
+          <p>{activeAlbum?.label} ალბომი მზადდება.</p>
+        </div>
       ) : (
         <div className="gallery-grid">
-          {photos.map((photo) => (
-            <a key={photo.name} href={photo.url} target="_blank" rel="noreferrer">
-              <img src={photo.url} alt={photo.name} loading="lazy" decoding="async" />
+          {photos.map((photo, index) => (
+            <a
+              key={photo.name}
+              href={photo.url}
+              target="_blank"
+              rel="noreferrer"
+              className="gallery-card"
+            >
+              <img
+                src={photo.url}
+                alt={`${activeAlbum?.label ?? 'გალერეა'} — კადრი ${index + 1}`}
+                loading="lazy"
+                decoding="async"
+              />
             </a>
           ))}
         </div>
