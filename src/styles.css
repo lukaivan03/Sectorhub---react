@@ -66,9 +66,11 @@ pre{white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);padd
 .stat div{background:var(--ink);border:1px solid var(--line);padding:12px 14px;min-width:0}.stat small{display:block;color:var(--soft);font-size:13px}
 .stat b{display:block;font-weight:700;font-size:clamp(18px,5vw,26px);line-height:1.3;overflow-wrap:anywhere}
 .stat.s3{grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}.s3 b{color:var(--lime)}
-.stat-box{margin-top:18px;padding:18px 16px;border:1px solid var(--lime);background:linear-gradient(180deg,rgba(198,255,46,.08),var(--ink2) 48%,var(--ink3))}
-.stat-box-hd{display:flex;align-items:center;margin-bottom:14px;padding:8px 12px;border-left:4px solid var(--lime);background:var(--ink);color:var(--snow);font:700 15px/1.35 'Noto Sans Georgian'}
-.stat-box .stat{margin:0}
+.stat-box{margin-top:16px;padding:12px;border:1px solid var(--line);background:var(--ink2)}
+.stat-box-hd{display:flex;align-items:center;margin-bottom:10px;padding:6px 10px;border-left:3px solid var(--lime);background:var(--ink3);color:var(--snow);font:700 14px/1.3 'Noto Sans Georgian'}
+.stat-box .stat{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.stat-box .stat div{padding:10px}
+.stat-box .stat b{font-size:clamp(16px,4.6vw,22px)}
 .sq{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--line);font:700 16px Poppins}
 .tr{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--ink);border:1px solid var(--line);margin-top:8px;min-height:64px}
 .tr:hover{border-color:var(--lime)}
@@ -101,7 +103,7 @@ nav{order:0;width:auto;flex:1;justify-content:center;padding:0;gap:12px}nav a{ma
 .tr{padding:16px 20px;gap:18px}.tr .n b{font-size:18px}.tr .n small{font-size:14px}.tr .s b{font-size:24px}.tr .s small{font-size:14px}
 .sq{width:44px;height:44px;font-size:18px}.it{padding:18px 22px;gap:20px}.it b{font-size:19px}.it small{font-size:15px}
 .stat{grid-template-columns:repeat(4,1fr);gap:12px}.stat div{padding:16px 18px}.stat small{font-size:14px}.stat.s3{gap:16px;grid-template-columns:repeat(3,1fr)}.mx{padding:22px 24px}
-.stat-box{padding:22px}.stat-box-hd{padding:10px 14px;margin-bottom:16px;font-size:16px}
+.stat-box{padding:18px}.stat-box-hd{padding:8px 12px;margin-bottom:14px;font-size:15px}.stat-box .stat{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .fw{flex-direction:row;align-items:center;justify-content:space-between}.fw .t{text-align:center;flex:1}
 }
 @media(min-width:1024px){
