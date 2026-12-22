@@ -29,7 +29,9 @@ export default function Home() {
           </div>
           <h1 className="ht">
             Sector<i>Hub</i>
-            <em>სპორტული ვიქტორინა</em>
+            <em style={{ color: 'var(--snow)', borderLeft: '4px solid var(--lime)', paddingLeft: 12 }}>
+              სპორტული ვიქტორინა
+            </em>
           </h1>
           <Link className="btn big" to="/#reg">დაარეგისტრირე გუნდი</Link>
         </div>
