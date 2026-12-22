@@ -5,7 +5,7 @@ import Countdown from '../components/Countdown.jsx';
 import RegistrationForm from '../components/RegistrationForm.jsx';
 import BankDetails from '../components/BankDetails.jsx';
 import { Pin } from '../components/Icons.jsx';
-import { EVENT_TIME, LINKS } from '../config.js';
+import { LINKS } from '../config.js';
 
 export default function Home() {
   const { hash, key } = useLocation();
@@ -24,7 +24,7 @@ export default function Home() {
       <div className="hero">
         <div>
           <div className="meta">
-            <span className="tag">21 დეკემბერი 2026 · ორშაბათი, {EVENT_TIME}</span>
+            <span className="tag">ტურნირის თარიღი მალე დაანონსდება</span>
             <span className="pin"><Pin />PUB 44</span>
           </div>
           <h1 className="ht">
