@@ -48,6 +48,18 @@ export default function Tournament() {
             <Stat key={r[0]} a={r[0]} b={f1(avg(TEAMS.map((t) => t.r[i])))} />
           ))}
         </div>
+
+        <div className="fmt-acc">
+          <Accordion title="📋 ფორმატი">
+            <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="it"><span className="sq">2</span><span><b>VAR</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="br">შესვენება</div>
+            <div className="it"><span className="sq">3</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი | მაქსიმუმ 15 ქულა</small></span></div>
+            <div className="it"><span className="sq">4</span><span><b>საფინალო სასტვენი</b><small>10 კითხვა | ფინალური რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
+            <div className="mx">ქულების მაქსიმალური რაოდენობა - 45</div>
+          </Accordion>
+        </div>
+
         {TEAMS.map((t) => (
           <Link className="tr" to={`/team/${t.k}`} key={t.k}>
             <span className={`sq ${medal(t.k)}`}>{t.k}</span>
@@ -91,13 +103,13 @@ export default function Tournament() {
             <span className="n">
               <b>{t.n}</b>
               <small>
-                ვინ ვარ მე?: {t.r[0]} · VAR-ის ჯიხური: {t.r[1]} · სატიტულო გზა: {t.r[2]} · ჰეთ-თრიკი: {t.r[3]}
+                ვინ ვარ მე?: {t.r[0]}/10 · VAR-ის ჯიხური: {t.r[1]}/10 · სატიტულო გზა: {t.r[2]}/10 · ჰეთ-თრიკი: {t.r[3]}/30
                 {t.bonus ? ` · ბონუსი +${t.bonus}` : ''}
               </small>
             </span>
             <span className="s">
-              <b>{t.s} ქულა</b>
-              <small>ჯამი {t.total} · საშ. {f1(t.s / 4)}</small>
+              <b>{t.s}/60</b>
+              <small>საშ. {f1(t.s / 4)} · {((t.s / 60) * 100).toFixed(1)}%</small>
             </span>
           </Link>
         ))}
