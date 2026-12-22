@@ -12,6 +12,7 @@ import logo from '../logo.png';
 
 export default function App() {
   const { pathname, hash } = useLocation();
+
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
@@ -26,6 +27,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/tournament" element={<Tournament />} />
             <Route path="/team/:k" element={<Team />} />
+            <Route path="/team/:k/player/:playerId" element={<Team />} />
             <Route path="/championship" element={<Championship />} />
             <Route path="/about" element={<About />} />
             <Route path="/admin" element={<Admin />} />
