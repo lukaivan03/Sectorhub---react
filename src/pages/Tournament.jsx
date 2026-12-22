@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Accordion from '../components/Accordion.jsx';
 import { Pin } from '../components/Icons.jsx';
@@ -31,14 +32,27 @@ const slugToTeamId = (name) => {
 };
 
 export default function Tournament() {
+  const [openTournament, setOpenTournament] = useState(null); // 't1' | 't2' | null
+
   const mean = avg(TEAMS.map((t) => t.s));
   const t2Mean = avg(T2_TEAMS.map((t) => t.s));
+
+  const handleToggle = (id) => (nextOpen) => {
+    setOpenTournament((prev) => {
+      if (nextOpen) return id;
+      return prev === id ? null : prev;
+    });
+  };
 
   return (
     <section className="pg on">
       <h1>ტურნირები</h1>
 
-      <Accordion title="ტურნირი I — 30 ნოემბერი 2026">
+      <Accordion
+        title="ტურნირი I — 30 ნოემბერი 2026"
+        open={openTournament === 't1'}
+        onToggle={handleToggle('t1')}
+      >
         <div className="pin" style={{ margin: '8px 0' }}><Pin />PUB 44 · 4 რაუნდი · მაქსიმუმ 45 ქულა</div>
         <div className="stat">
           <Stat a="საშუალო ქულა" b={`${f1(mean)} / 45`} />
@@ -75,7 +89,11 @@ export default function Tournament() {
         ))}
       </Accordion>
 
-      <Accordion title="ტურნირი II — 21 დეკემბერი 2026">
+      <Accordion
+        title="ტურნირი II — 21 დეკემბერი 2026"
+        open={openTournament === 't2'}
+        onToggle={handleToggle('t2')}
+      >
         <div className="pin" style={{ margin: '8px 0' }}><Pin />PUB 44 · {EVENT_TIME} · 4 რაუნდი · მაქსიმუმ 60 ქულა</div>
         <div className="stat">
           <Stat a="საშუალო ქულა" b={`${f1(t2Mean)} / 60`} />
