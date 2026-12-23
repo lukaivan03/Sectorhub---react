@@ -7,13 +7,31 @@ body{background:var(--ink);color:var(--snow);font:400 16px/1.55 'Noto Sans Georg
 a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
 .w{max-width:1152px;margin:auto;padding:0 16px}
 header{position:sticky;top:0;z-index:30;background:rgba(11,18,32,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.hb{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;min-height:56px}
+.hb{display:flex;align-items:center;gap:10px;min-height:58px}
 .lg{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;white-space:nowrap;margin-right:auto;min-height:44px}
 .lg img{width:28px;height:28px;object-fit:contain}.lg i,.ht i{font-style:normal;font-weight:300;color:var(--lime)}
-nav{order:3;width:100%;display:flex;gap:4px;padding-bottom:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:none;white-space:nowrap;min-height:44px;display:flex;align-items:center;padding:0 12px 0 0;margin-right:12px;font-weight:600;font-size:15px;color:var(--soft);border-bottom:2px solid transparent}
-nav a:hover{color:var(--lime)}nav a.on{color:var(--lime);border-color:var(--lime)}
+
+/* Header: მთავარი, ტურნირი, ძებნა + CTA + Burger drawer */
+.primary-nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.primary-nav::-webkit-scrollbar{display:none}
+.primary-nav a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 9px;font-weight:600;font-size:14.5px;color:var(--soft);border-bottom:2px solid transparent}
+.primary-nav a:hover,.primary-nav a.on{color:var(--lime);border-bottom-color:var(--lime)}
+.desktop-more-links{display:none}
+
+.header-cta{flex:none;white-space:nowrap;padding:0 14px;min-height:40px;font-size:14px}
+
+.burger-btn{flex:none;width:44px;height:44px;display:grid;place-items:center;background:var(--ink2);border:1px solid var(--line);color:var(--snow)}
+.burger-btn:hover,.burger-btn[aria-expanded="true"]{border-color:var(--lime);color:var(--lime)}
+.burger-lines{display:flex;flex-direction:column;gap:4px;width:18px}
+.burger-lines i{display:block;height:2px;width:100%;background:currentColor;font-style:normal}
+
+.mobile-drawer{border-top:1px solid var(--line);background:var(--ink2)}
+.mobile-drawer-inner{display:grid;gap:6px;padding:10px 16px 14px}
+.drawer-link{min-height:46px;display:flex;align-items:center;padding:0 14px;background:var(--ink);border:1px solid var(--line);color:var(--snow);font-weight:600}
+.drawer-link:hover,.drawer-link.on{border-color:var(--lime);color:var(--lime)}
+.drawer-link.is-register{border-color:var(--lime);color:var(--lime);font-weight:700}
+.drawer-link.is-register.on{background:var(--lime);color:var(--ink)}
+
 .btn{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lime);color:var(--ink);border:1px solid var(--lime);font:700 15px 'Noto Sans Georgian';text-align:center;line-height:1.2}
 .btn.o{background:none;color:var(--lime)}.btn.g{background:none;color:var(--snow);border-color:var(--line)}.btn.g:hover,.btn.o:hover{border-color:var(--lime)}
 .btn.big{min-height:52px;padding:0 28px;font-size:16px}
@@ -89,8 +107,24 @@ pre{white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);padd
 footer{border-top:1px solid var(--line);padding:28px 0 calc(36px + env(safe-area-inset-bottom,0px));position:relative;z-index:1;background:var(--ink)}
 .fw{display:flex;flex-direction:column;gap:20px;align-items:flex-start}.fw .t{color:var(--mut);font-size:14px}
 .so{display:flex;gap:10px}.so a{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;color:var(--snow)}.so a:hover{border-color:var(--lime);color:var(--lime)}.so svg{width:20px;height:20px}
-.at{width:100%;border-collapse:collapse;min-width:1150px}.at th,.at td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-align:top}.at th{color:var(--mut);font-weight:600}
+.at{width:100%;border-collapse:collapse;min-width:1150px}.at th,.at td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-top}.at th{color:var(--mut);font-weight:600}
 .tb{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}.tb input{flex:1;min-width:200px}
+
+/* Search page */
+.search-panel{background:var(--ink2);border:1px solid var(--line);padding:16px}
+.search-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.search-chip{min-height:38px;padding:0 12px;background:var(--ink);border:1px solid var(--line);color:var(--soft);font:600 13.5px 'Noto Sans Georgian'}
+.search-chip:hover,.search-chip.is-on{border-color:var(--lime);color:var(--lime);background:var(--ink3)}
+.search-meta{margin-top:12px;color:var(--mut);font-size:13.5px}
+.search-section{margin-top:24px}
+.search-players-grid{display:grid;gap:12px}
+.search-app-list{display:grid;gap:6px}
+.search-app-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--ink);border:1px solid var(--line)}
+.search-app-row:hover{border-color:var(--lime)}
+.search-app-row small{display:block;color:var(--mut);font-size:12px}
+.search-tour-card{display:block;margin-top:8px}
+.search-tour-card:hover{border-color:var(--lime)}
+.search-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
 /* Gallery accordion blocks (SectorHub lime-outline system) */
 .gallery-pg,.gal-block,.gal-panel{overflow-anchor:none}
@@ -164,10 +198,15 @@ details[open] .gal-title-badge:not(.is-sm){background:none;color:var(--snow);bor
 .player-stat small{display:block;color:var(--mut);font-size:12px;line-height:1.35}
 .player-stat b{display:block;margin-top:4px;color:var(--snow);font:700 clamp(16px,4.5vw,20px)/1.3 'Noto Sans Georgian',Poppins;overflow-wrap:anywhere}
 
+@media(max-width:420px){
+.lg{font-size:18px;gap:8px}
+.primary-nav a{padding:0 6px;font-size:13.5px}
+.header-cta{padding:0 10px;font-size:13px}
+}
+
 @media(min-width:768px){
 .w{padding:0 24px}.pg{padding:48px 0 72px}.mt{margin-top:56px}
 .hb{flex-wrap:nowrap;gap:24px;min-height:68px}.lg{margin-right:0;font-size:22px}.lg img{width:34px;height:34px}
-nav{order:0;width:auto;flex:1;justify-content:center;padding:0;gap:12px;overflow:visible}nav a{margin:0;padding:0 14px;font-size:16px}
 .btn{font-size:16px}#wm{right:-60px;top:110px;width:480px}
 .fg{grid-template-columns:1fr 1fr}.fg .full{grid-column:1/-1}
 .bg{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr 1fr;gap:24px}
@@ -192,6 +231,13 @@ nav{order:0;width:auto;flex:1;justify-content:center;padding:0;gap:12px;overflow
 .roster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .player-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 }
+
+@media(min-width:960px){
+.burger-btn,.mobile-drawer{display:none}
+.desktop-more-links{display:flex;align-items:center;gap:4px}
+.primary-nav a{padding:0 14px;font-size:15.5px}
+}
+
 @media(min-width:1024px){
 .w{padding:0 32px}.mt{margin-top:72px}
 .hero{grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}.ht{margin:24px 0 32px}.pg{padding-top:64px}
