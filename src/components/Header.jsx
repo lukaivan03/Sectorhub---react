@@ -73,40 +73,31 @@ export default function Header() {
   const navigate = useNavigate();
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
 
   const headerRef = useRef(null);
-  const searchInputRef = useRef(null);
-
   const top = () => window.scrollTo(0, 0);
   const on = (cond) => (cond ? 'on' : '');
 
   useEffect(() => {
     setMenuOpen(false);
-    setSearchOpen(false);
+    setQuery('');
   }, [pathname]);
 
   useEffect(() => {
-    if (searchOpen) {
-      requestAnimationFrame(() => searchInputRef.current?.focus());
-    }
-  }, [searchOpen]);
-
-  useEffect(() => {
-    if (!menuOpen && !searchOpen) return;
+    if (!menuOpen && !query) return;
 
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setMenuOpen(false);
-        setSearchOpen(false);
+        setQuery('');
       }
     };
 
     const onDown = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
         setMenuOpen(false);
-        setSearchOpen(false);
+        setQuery('');
       }
     };
 
@@ -118,7 +109,7 @@ export default function Header() {
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('touchstart', onDown);
     };
-  }, [menuOpen, searchOpen]);
+  }, [menuOpen, query]);
 
   const searchIndex = useMemo(() => {
     const items = [];
@@ -171,20 +162,8 @@ export default function Header() {
     });
 
     items.push(
-      {
-        id: 'tour-1',
-        title: 'ტურნირი I',
-        kind: 'ტურნირი',
-        meta: '30 ნოემბერი 2026 · Pub 44',
-        to: '/tournament',
-      },
-      {
-        id: 'tour-2',
-        title: 'ტურნირი II',
-        kind: 'ტურნირი',
-        meta: '21 დეკემბერი 2026 · Pub 44',
-        to: '/tournament',
-      }
+      { id: 'tour-1', title: 'ტურნირი I', kind: 'ტურნირი', meta: '30 ნოემბერი 2026', to: '/tournament' },
+      { id: 'tour-2', title: 'ტურნირი II', kind: 'ტურნირი', meta: '21 დეკემბერი 2026', to: '/tournament' }
     );
 
     [...RN, ...T2_ROUNDS].forEach(([rName, pts], idx) => {
@@ -192,7 +171,7 @@ export default function Header() {
         id: `round-${idx}-${rName}`,
         title: rName,
         kind: 'რაუნდი',
-        meta: `მაქს. ${pts} ქულა`,
+        meta: `${pts} ქულა`,
         to: '/tournament',
       });
     });
@@ -200,9 +179,9 @@ export default function Header() {
     return items;
   }, []);
 
+  const q = norm(query);
   const results = useMemo(() => {
-    const q = norm(query);
-    if (!q) return searchIndex.slice(0, 6);
+    if (!q) return [];
     return searchIndex
       .filter(
         (item) =>
@@ -211,11 +190,11 @@ export default function Header() {
           norm(item.meta).includes(q)
       )
       .slice(0, 8);
-  }, [query, searchIndex]);
+  }, [q, searchIndex]);
 
   const handleNavAction = (to) => {
     setMenuOpen(false);
-    setSearchOpen(false);
+    setQuery('');
     if (to === '/#reg') {
       const el = document.getElementById('reg');
       if (el) {
@@ -229,12 +208,9 @@ export default function Header() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const first = results[0];
-    setSearchOpen(false);
-    if (first) {
-      navigate(first.to);
-    } else {
-      navigate(`/search?q=${encodeURIComponent(query.trim())}`);
-    }
+    if (!first) return;
+    setQuery('');
+    navigate(first.to);
   };
 
   return (
@@ -257,10 +233,7 @@ export default function Header() {
               aria-expanded={menuOpen}
               aria-controls="header-menu-pop"
               aria-label={menuOpen ? 'მენიუს დახურვა' : 'მენიუს გახსნა'}
-              onClick={() => {
-                setMenuOpen((prev) => !prev);
-                setSearchOpen(false);
-              }}
+              onClick={() => setMenuOpen((prev) => !prev)}
             >
               <span className="burger-lines" aria-hidden="true">
                 <i />
@@ -313,51 +286,33 @@ export default function Header() {
             </Link>
           </span>
 
-          <button
-            type="button"
-            className={`sub-search-btn${searchOpen ? ' is-open' : ''}`}
-            aria-expanded={searchOpen}
-            aria-controls="header-search-pop"
-            aria-label="ძებნა"
-            onClick={() => {
-              setSearchOpen((prev) => !prev);
-              setMenuOpen(false);
-            }}
-          >
+          <form onSubmit={handleSubmit} className="inline-search" role="search">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <line x1="20" y1="20" x2="16.2" y2="16.2" />
             </svg>
-          </button>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="ძებნა..."
+              aria-label="ძებნა"
+            />
+            {query && (
+              <button
+                type="button"
+                className="inline-search-clear"
+                onClick={() => setQuery('')}
+                aria-label="გასუფთავება"
+              >
+                ✕
+              </button>
+            )}
+          </form>
         </nav>
 
-        {searchOpen && (
-          <div id="header-search-pop" className="pop-search">
-            <form onSubmit={handleSubmit} className="pop-search-form">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <line x1="20" y1="20" x2="16.2" y2="16.2" />
-              </svg>
-              <input
-                ref={searchInputRef}
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="მაგ: კატენაჩო, ლაშა გოდუაძე..."
-                aria-label="ძებნა გუნდებში და მოთამაშეებში"
-              />
-              {query && (
-                <button
-                  type="button"
-                  className="pop-clear"
-                  onClick={() => setQuery('')}
-                  aria-label="გასუფთავება"
-                >
-                  ✕
-                </button>
-              )}
-            </form>
-
+        {q.length > 0 && (
+          <div className="pop-search">
             <div className="pop-results">
               {results.length > 0 ? (
                 results.map((item) => (
@@ -365,10 +320,7 @@ export default function Header() {
                     key={item.id}
                     to={item.to}
                     className="pop-result"
-                    onClick={() => {
-                      setSearchOpen(false);
-                      setQuery('');
-                    }}
+                    onClick={() => setQuery('')}
                   >
                     <span className="pop-result-main">
                       <b>{item.title}</b>
