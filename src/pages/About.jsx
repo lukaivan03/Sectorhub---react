@@ -8,9 +8,9 @@ const BUCKET = 'gallery';
 const FOLDER = 'about';
 
 const FALLBACK_PHOTOS = [
-  { name: 'about-1', url: about1, alt: 'SectorHub ტურნირი PUB 44-ში' },
-  { name: 'about-2', url: about2, alt: 'SectorHub სპორტული ვიქტორინა' },
   { name: 'about-3', url: about3, alt: 'SectorHub ტურნირის საღამო' },
+  { name: 'about-2', url: about2, alt: 'SectorHub სპორტული ვიქტორინა' },
+  { name: 'about-1', url: about1, alt: 'SectorHub ტურნირი PUB 44-ში' },
 ];
 
 export default function About() {
@@ -34,6 +34,7 @@ export default function About() {
             /\.(jpe?g|png|webp)$/i.test(f.name)
         )
         .slice(0, 3)
+        .reverse()
         .map((f, idx) => {
           const path = `${FOLDER}/${f.name}`;
           const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path);
