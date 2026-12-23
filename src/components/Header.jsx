@@ -245,49 +245,7 @@ export default function Header() {
           <Wordmark />
         </Link>
 
-        <nav className="nav-clean" aria-label="მთავარი ნავიგაცია">
-          <Link to="/" className={on(pathname === '/')} onClick={() => handleNavAction('/')}>
-            მთავარი
-          </Link>
-          <Link
-            to="/tournament"
-            className={on(pathname.startsWith('/tournament') || pathname.startsWith('/team'))}
-            onClick={() => handleNavAction('/tournament')}
-          >
-            ტურნირი
-          </Link>
-
-          <span className="nav-desktop-extra">
-            <Link to="/championship" className={on(pathname === '/championship')} onClick={() => handleNavAction('/championship')}>
-              ჩემპიონატი
-            </Link>
-            <Link to="/gallery" className={on(pathname === '/gallery')} onClick={() => handleNavAction('/gallery')}>
-              გალერეა
-            </Link>
-            <Link to="/about" className={on(pathname === '/about')} onClick={() => handleNavAction('/about')}>
-              ჩვენს შესახებ
-            </Link>
-          </span>
-        </nav>
-
-        <div className="hd-actions">
-          <button
-            type="button"
-            className={`icon-search-btn${searchOpen ? ' is-open' : ''}`}
-            aria-expanded={searchOpen}
-            aria-controls="header-search-pop"
-            aria-label="ძებნა"
-            onClick={() => {
-              setSearchOpen((prev) => !prev);
-              setMenuOpen(false);
-            }}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <line x1="20" y1="20" x2="16.2" y2="16.2" />
-            </svg>
-          </button>
-
+        <div className="hd-right">
           <Link className="btn hd-reg" to="/#reg" onClick={() => handleNavAction('/#reg')}>
             რეგისტრაცია
           </Link>
@@ -330,6 +288,48 @@ export default function Header() {
             )}
           </div>
         </div>
+
+        <nav className="sub-nav" aria-label="ნავიგაცია">
+          <Link to="/" className={on(pathname === '/')} onClick={() => handleNavAction('/')}>
+            მთავარი
+          </Link>
+          <Link
+            to="/tournament"
+            className={on(pathname.startsWith('/tournament') || pathname.startsWith('/team'))}
+            onClick={() => handleNavAction('/tournament')}
+          >
+            ტურნირი
+          </Link>
+
+          <span className="nav-desktop-extra">
+            <Link to="/championship" className={on(pathname === '/championship')} onClick={() => handleNavAction('/championship')}>
+              ჩემპიონატი
+            </Link>
+            <Link to="/gallery" className={on(pathname === '/gallery')} onClick={() => handleNavAction('/gallery')}>
+              გალერეა
+            </Link>
+            <Link to="/about" className={on(pathname === '/about')} onClick={() => handleNavAction('/about')}>
+              ჩვენს შესახებ
+            </Link>
+          </span>
+
+          <button
+            type="button"
+            className={`sub-search-btn${searchOpen ? ' is-open' : ''}`}
+            aria-expanded={searchOpen}
+            aria-controls="header-search-pop"
+            aria-label="ძებნა"
+            onClick={() => {
+              setSearchOpen((prev) => !prev);
+              setMenuOpen(false);
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+          </button>
+        </nav>
 
         {searchOpen && (
           <div id="header-search-pop" className="pop-search">
