@@ -34,13 +34,12 @@ const slugToTeamId = (name) => {
 const TourTitle = ({ label, date }) => (
   <span className="tour-title-row">
     <span className="tour-pill">{label}</span>
-    <span className="tour-sep">—</span>
     <span className="tour-date">{date}</span>
   </span>
 );
 
 export default function Tournament() {
-  const [openTour, setOpenTour] = useState(null);
+  const [toggleCount, setToggleCount] = useState(0);
   const t2WrapRef = useRef(null);
   const t1WrapRef = useRef(null);
   const anchorRef = useRef(null);
@@ -59,19 +58,23 @@ export default function Tournament() {
     const afterTop = el.getBoundingClientRect().top;
     const diff = afterTop - snap.top;
     if (Math.abs(diff) > 1) {
-      const prevBehavior = document.documentElement.style.scrollBehavior;
-      document.documentElement.style.scrollBehavior = 'auto';
+      const html = document.documentElement;
+      const prevBehavior = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
       window.scrollBy(0, diff);
-      document.documentElement.style.scrollBehavior = prevBehavior;
+      html.style.scrollBehavior = prevBehavior;
     }
-  }, [openTour]);
+  }, [toggleCount]);
 
-  const handleTourToggle = (key, ref) => {
-    const el = ref.current;
-    if (el) {
-      anchorRef.current = { key, top: el.getBoundingClientRect().top };
-    }
-    setOpenTour((curr) => (curr === key ? null : key));
+  const lockScrollOnToggle = (e, key, wrapRef) => {
+    const hd = e.target.closest('.acc-hd, button, summary');
+    if (!hd || hd.closest('.fmt-acc')) return;
+
+    const el = wrapRef.current;
+    if (!el) return;
+
+    anchorRef.current = { key, top: el.getBoundingClientRect().top };
+    setToggleCount((c) => c + 1);
   };
 
   return (
@@ -80,15 +83,10 @@ export default function Tournament() {
 
       <div
         ref={t2WrapRef}
-        className={`tour-wrap ${openTour === 't2' ? 'is-open' : ''}`}
-        onClickCapture={(e) => {
-          const hd = e.target.closest('.acc-hd, button, summary');
-          if (hd && hd.closest('.tour-wrap') === t2WrapRef.current && !hd.closest('.fmt-acc')) {
-            handleTourToggle('t2', t2WrapRef);
-          }
-        }}
+        className="tour-wrap"
+        onClickCapture={(e) => lockScrollOnToggle(e, 't2', t2WrapRef)}
       >
-        <Accordion title={<TourTitle label="ტურნირი II" date="21 დეკემბერი 2026" />}>
+        <Accordion title={<TourTitle label="ტურნირი II" date="21 დეკემბერი" />}>
           <div className="pin" style={{ margin: '8px 0 12px' }}><Pin />PUB 44 · {EVENT_TIME} · 4 რაუნდი · მაქსიმუმ 60 ქულა</div>
 
           <div className="fmt-acc">
@@ -135,15 +133,10 @@ export default function Tournament() {
 
       <div
         ref={t1WrapRef}
-        className={`tour-wrap ${openTour === 't1' ? 'is-open' : ''}`}
-        onClickCapture={(e) => {
-          const hd = e.target.closest('.acc-hd, button, summary');
-          if (hd && hd.closest('.tour-wrap') === t1WrapRef.current && !hd.closest('.fmt-acc')) {
-            handleTourToggle('t1', t1WrapRef);
-          }
-        }}
+        className="tour-wrap"
+        onClickCapture={(e) => lockScrollOnToggle(e, 't1', t1WrapRef)}
       >
-        <Accordion title={<TourTitle label="ტურნირი I" date="30 ნოემბერი 2026" />}>
+        <Accordion title={<TourTitle label="ტურნირი I" date="30 ნოემბერი" />}>
           <div className="pin" style={{ margin: '8px 0 12px' }}><Pin />PUB 44 · 4 რაუნდი · მაქსიმუმ 45 ქულა</div>
 
           <div className="fmt-acc">
