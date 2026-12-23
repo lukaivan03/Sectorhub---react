@@ -20,6 +20,8 @@ export default function Gallery() {
   const requestedRef = useRef(new Set());
   const preloadedUrlsRef = useRef(new Set());
   const touchStartRef = useRef(null);
+  const summaryRefs = useRef({});
+  const pendingAnchorRef = useRef(null);
 
   const preloadImages = useCallback((files) => {
     for (const file of files) {
@@ -79,6 +81,27 @@ export default function Gallery() {
       document.body.style.overflow = '';
     };
   }, []);
+
+  // ალბომის გადართვის შემდეგ ეკრანის ნახტომის ჩაქრობა
+  useEffect(() => {
+    const anchor = pendingAnchorRef.current;
+    if (!anchor) return;
+    pendingAnchorRef.current = null;
+
+    const el = summaryRefs.current[anchor.albumId];
+    if (!el) return;
+
+    requestAnimationFrame(() => {
+      const nextTop = el.getBoundingClientRect().top;
+      const delta = nextTop - anchor.prevTop;
+      if (Math.abs(delta) > 2) {
+        window.scrollTo({
+          top: Math.max(0, window.scrollY + delta),
+          behavior: 'instant',
+        });
+      }
+    });
+  }, [openAlbum]);
 
   const activePhotos = lightbox ? albumsData[lightbox.albumId] || [] : [];
   const activePhoto = lightbox ? activePhotos[lightbox.index] || null : null;
@@ -141,6 +164,13 @@ export default function Gallery() {
 
   function handleToggleAlbum(e, albumId) {
     e.preventDefault();
+    const el = summaryRefs.current[albumId];
+    if (el) {
+      pendingAnchorRef.current = {
+        albumId,
+        prevTop: el.getBoundingClientRect().top,
+      };
+    }
     setOpenAlbum((prev) => (prev === albumId ? null : albumId));
   }
 
@@ -180,7 +210,12 @@ export default function Gallery() {
             className="gal-block"
             open={isOpen}
           >
-            <summary onClick={(e) => handleToggleAlbum(e, item.id)}>
+            <summary
+              ref={(node) => {
+                summaryRefs.current[item.id] = node;
+              }}
+              onClick={(e) => handleToggleAlbum(e, item.id)}
+            >
               <span className="gal-sum-title">
                 <span className="gal-title-badge">{item.title}</span>
                 <span className="gal-date">{item.date}</span>
@@ -192,7 +227,7 @@ export default function Gallery() {
               </span>
             </summary>
 
-            <div className="in">
+            <div className="in gal-panel">
               {isLoading ? (
                 <div className="gal-grid">
                   {Array.from({ length: 8 }).map((_, i) => (
