@@ -167,36 +167,39 @@ export default function Team() {
           ))}
         </div>
 
-        <div className="card">
-          <h2 style={{ fontSize: 20 }}>შემადგენლობა</h2>
+        <div className="roster-box" style={{ marginTop: 0 }}>
+          <h2 className="roster-head">შემადგენლობა</h2>
           {players.length > 0 ? (
             <>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 8, marginBottom: 14 }}>
-                {players.map((p) => (
-                  <button
-                    type="button"
-                    key={p.name}
-                    className={`btn ${activePlayer?.name === p.name ? '' : 'o'}`}
-                    style={{ justifyContent: 'space-between', padding: '0 12px' }}
-                    onClick={() => setSelectedName(p.name)}
-                  >
-                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
-                    {p.badge && <small style={{ fontSize: 11, opacity: 0.85 }}>{p.badge}</small>}
-                  </button>
-                ))}
+              <div className="roster-grid">
+                {players.map((p) => {
+                  const isActive = activePlayer?.name === p.name;
+                  return (
+                    <button
+                      type="button"
+                      key={p.name}
+                      aria-pressed={isActive}
+                      className={`roster-item${isActive ? ' is-active' : ''}`}
+                      onClick={() => setSelectedName(p.name)}
+                    >
+                      <span className="roster-name">{p.name}</span>
+                      {p.badge && <span className="roster-role">{p.badge}</span>}
+                    </button>
+                  );
+                })}
               </div>
 
               {activePlayer && (
-                <div className="card">
-                  <div className="rr" style={{ marginBottom: 10 }}>
-                    <b style={{ fontSize: 16 }}>{activePlayer.name}</b>
+                <div className="player-card">
+                  <div className="player-card-top">
+                    <b>{activePlayer.name}</b>
                     <span>{activePlayer.role}</span>
                   </div>
-                  <div className="stat" style={{ gridTemplateColumns: '1fr 1fr', margin: 0 }}>
-                    <div><small>ტურნირი</small><b>{history.length}</b></div>
-                    <div><small>Top 3 / ტიტული</small><b>{podiums} / {wins}</b></div>
-                    <div><small>გუნდური ქულა</small><b>{totalPoints}</b></div>
-                    <div><small>საუკეთესო</small><b>{bestRoundName}</b></div>
+                  <div className="player-stats">
+                    <div className="player-stat"><small>ტურნირი</small><b>{history.length}</b></div>
+                    <div className="player-stat"><small>Top 3 / ტიტული</small><b>{podiums} / {wins}</b></div>
+                    <div className="player-stat"><small>გუნდური ქულა</small><b>{totalPoints}</b></div>
+                    <div className="player-stat"><small>საუკეთესო</small><b>{bestRoundName}</b></div>
                   </div>
                 </div>
               )}
