@@ -1,30 +1,29 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../supabase';
-import about1 from '../IMG_8153.jpeg';
-import about2 from '../IMG_8147.jpeg';
-import about3 from '../IMG_8148.jpeg';
 
 const BUCKET = 'gallery';
 const FOLDER = 'about';
 
-const FALLBACK_PHOTOS = [
-  { name: 'about-3', url: about3, alt: 'SectorHub ტურნირის საღამო' },
-  { name: 'about-2', url: about2, alt: 'SectorHub სპორტული ვიქტორინა' },
-  { name: 'about-1', url: about1, alt: 'SectorHub ტურნირი PUB 44-ში' },
-];
-
 export default function About() {
-  const [photos, setPhotos] = useState(FALLBACK_PHOTOS);
+  const [photos, setPhotos] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
 
     async function loadAboutPhotos() {
+      setLoading(true);
       const { data, error } = await supabase.storage
         .from(BUCKET)
         .list(FOLDER, { limit: 20, sortBy: { column: 'name', order: 'asc' } });
 
-      if (!active || error || !data) return;
+      if (!active) return;
+
+      if (error || !data) {
+        setPhotos([]);
+        setLoading(false);
+        return;
+      }
 
       const files = data
         .filter(
@@ -38,16 +37,17 @@ export default function About() {
         .map((f, idx) => {
           const path = `${FOLDER}/${f.name}`;
           const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path);
+          const v = encodeURIComponent(f.updated_at || f.id || '1');
+          const sep = pub.publicUrl.includes('?') ? '&' : '?';
           return {
             name: f.name,
-            url: pub.publicUrl,
-            alt: FALLBACK_PHOTOS[idx]?.alt ?? 'SectorHub — PUB 44',
+            url: `${pub.publicUrl}${sep}v=${v}`,
+            alt: `SectorHub — ${idx + 1}`,
           };
         });
 
-      if (active && files.length > 0) {
-        setPhotos(files);
-      }
+      setPhotos(files);
+      setLoading(false);
     }
 
     loadAboutPhotos();
@@ -85,34 +85,42 @@ export default function About() {
             alignItems: 'start',
           }}
         >
-          {photos.map((photo) => (
-            <div
-              key={photo.name}
-              style={{
-                borderRadius: 0,
-                overflow: 'hidden',
-                border: '1px solid var(--line)',
-                background: 'var(--ink)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <img
-                src={photo.url}
-                alt={photo.alt}
-                loading="eager"
-                decoding="async"
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  maxHeight: '72dvh',
-                  objectFit: 'contain',
-                  display: 'block',
-                }}
-              />
-            </div>
-          ))}
+          {loading
+            ? Array.from({ length: 3 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="about-photo-card is-skel"
+                  style={{ minHeight: 260 }}
+                />
+              ))
+            : photos.map((photo) => (
+                <div
+                  key={photo.name}
+                  style={{
+                    borderRadius: 0,
+                    overflow: 'hidden',
+                    border: '1px solid var(--line)',
+                    background: 'var(--ink)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <img
+                    src={photo.url}
+                    alt={photo.alt}
+                    loading="eager"
+                    decoding="async"
+                    style={{
+                      width: '100%',
+                      height: 'auto',
+                      maxHeight: '72dvh',
+                      objectFit: 'contain',
+                      display: 'block',
+                    }}
+                  />
+                </div>
+              ))}
         </div>
       </div>
     </section>
