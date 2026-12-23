@@ -106,8 +106,8 @@ export default function Team() {
   const bestRoundName = rounds[bestIdx] ? rounds[bestIdx][0] : '—';
 
   const players = [
-    roster.captain && { name: roster.captain, role: 'კაპიტანი', badge: 'C' },
-    roster.vice && { name: roster.vice, role: 'ვიცე-კაპიტანი', badge: 'VC' },
+    roster.captain && { name: roster.captain, role: 'Captain', badge: 'Captain' },
+    roster.vice && { name: roster.vice, role: 'Vice-Captain', badge: 'Vice-Captain' },
     ...roster.members.map((name) => ({ name, role: 'მოთამაშე', badge: '' })),
   ].filter(Boolean);
 
