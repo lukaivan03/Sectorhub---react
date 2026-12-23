@@ -139,10 +139,10 @@ details[open] .gal-title-badge:not(.is-sm){background:var(--lime);color:var(--in
 /* Tournaments page: lime badge around "ტურნირი II / I" + larger unclipped date + scroll stability */
 .tournaments-pg,.tournaments-pg details,.tournaments-pg .in{overflow-anchor:none}
 .tournaments-pg details{scroll-margin-top:124px}
-.tour-title-row{display:flex;align-items:center;flex-wrap:nowrap;gap:14px;flex:1 1 auto;min-width:0;line-height:1.45;overflow:visible}
+.tour-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;flex:1 1 auto;min-width:0;line-height:1.45;overflow:visible}
 .tour-pill{display:inline-flex;align-items:center;flex:none;min-height:40px;padding:5px 12px;border:1px solid var(--lime);background:none;color:var(--snow);font:700 clamp(15.5px,4.2vw,20px)/1.45 'Noto Sans Georgian',Poppins;white-space:nowrap}
 .tournaments-pg details[open] > summary .tour-pill{background:none;color:var(--snow);border-color:var(--lime)}
-.tour-date{flex:none;color:var(--snow);font:700 clamp(15.5px,4.2vw,20px)/1.45 'Noto Sans Georgian',Poppins;white-space:nowrap}
+.tour-date{color:var(--snow);font:700 clamp(15.5px,4.2vw,20px)/1.45 'Noto Sans Georgian',Poppins}
 
 @media(min-width:768px){
 .w{padding:0 24px}.pg{padding:48px 0 72px}.mt{margin-top:56px}
