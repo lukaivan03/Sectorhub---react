@@ -31,32 +31,39 @@ const slugToTeamId = (name) => {
   return idx >= 0 ? TEAMS[idx].k : encodeURIComponent(name);
 };
 
+const TourTitle = ({ label, date }) => (
+  <span className="tour-title-row">
+    <span className="tour-pill">{label}</span>
+    <span className="tour-sep">—</span>
+    <span className="tour-date">{date}</span>
+  </span>
+);
+
 export default function Tournament() {
   const [openTour, setOpenTour] = useState(null);
-  const t2Ref = useRef(null);
-  const t1Ref = useRef(null);
+  const t2WrapRef = useRef(null);
+  const t1WrapRef = useRef(null);
 
   const mean = avg(TEAMS.map((t) => t.s));
   const t2Mean = avg(T2_TEAMS.map((t) => t.s));
 
-  const toggleTour = (key, ref) => {
+  const stabilizeScroll = (ref, key) => {
     const el = ref.current;
-    const headerOffset = 124;
     const prevTop = el ? el.getBoundingClientRect().top : 0;
+    const headerOffset = 124;
 
     setOpenTour((curr) => (curr === key ? null : key));
 
     requestAnimationFrame(() => {
       const node = ref.current;
       if (!node) return;
-      const nextTop = node.getBoundingClientRect().top;
-      const delta = nextTop - prevTop;
+      const delta = node.getBoundingClientRect().top - prevTop;
       if (Math.abs(delta) > 2) {
         window.scrollBy({ top: delta, behavior: 'instant' });
       }
-      const clampedTop = node.getBoundingClientRect().top;
-      if (clampedTop < 0) {
-        window.scrollBy({ top: clampedTop - headerOffset, behavior: 'instant' });
+      const clamped = node.getBoundingClientRect().top;
+      if (clamped < 0) {
+        window.scrollBy({ top: clamped - headerOffset, behavior: 'instant' });
       }
     });
   };
@@ -65,133 +72,111 @@ export default function Tournament() {
     <section className="pg on tournaments-pg">
       <h1>ტურნირები</h1>
 
-      <div ref={t2Ref} className={`tour-acc ${openTour === 't2' ? 'is-open' : ''}`}>
-        <div
-          className="tour-acc-hd"
-          role="button"
-          tabIndex={0}
-          aria-expanded={openTour === 't2'}
-          onClick={() => toggleTour('t2', t2Ref)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              toggleTour('t2', t2Ref);
-            }
-          }}
-        >
-          <span className="tour-acc-badge">ტურნირი II</span>
-          <span className="tour-acc-date">21 დეკემბერი 2026</span>
-          <span className="cv" aria-hidden="true">▾</span>
-        </div>
+      <div
+        ref={t2WrapRef}
+        className={`tour-wrap ${openTour === 't2' ? 'is-open' : ''}`}
+        onClickCapture={(e) => {
+          const btn = e.target.closest('.acc-hd, button, summary');
+          if (btn && btn.closest('.tour-wrap') === t2WrapRef.current && !btn.closest('.fmt-acc')) {
+            stabilizeScroll(t2WrapRef, 't2');
+          }
+        }}
+      >
+        <Accordion title={<TourTitle label="ტურნირი II" date="21 დეკემბერი 2026" />}>
+          <div className="pin" style={{ margin: '8px 0 12px' }}><Pin />PUB 44 · {EVENT_TIME} · 4 რაუნდი · მაქსიმუმ 60 ქულა</div>
 
-        {openTour === 't2' && (
-          <div className="tour-acc-body">
-            <div className="pin" style={{ margin: '8px 0 12px' }}><Pin />PUB 44 · {EVENT_TIME} · 4 რაუნდი · მაქსიმუმ 60 ქულა</div>
+          <div className="fmt-acc">
+            <Accordion title="📋 ფორმატი">
+              <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
+              <div className="it"><span className="sq">2</span><span><b>VAR-ის ჯიხური</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
+              <div className="br">შესვენება</div>
+              <div className="it"><span className="sq">3</span><span><b>სატიტულო გზა</b><small>10 კითხვა | ზოგადი კითხვა სპორტზე | 1 წუთი | 1 ქულა</small></span></div>
+              <div className="it"><span className="sq">4</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი (გაიხსნება 3 კითხვა თანმიმდევრულად: რთული, საშუალო, მარტივი სირთულის) | 3/2/1 ქულიანი; დრო თითოეულზე 15 წამი</small></span></div>
+              <div className="mx">ქულების მაქსიმალური რაოდენობა - 60</div>
+            </Accordion>
+          </div>
 
-            <div className="fmt-acc">
-              <Accordion title="📋 ფორმატი">
-                <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="it"><span className="sq">2</span><span><b>VAR-ის ჯიხური</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="br">შესვენება</div>
-                <div className="it"><span className="sq">3</span><span><b>სატიტულო გზა</b><small>10 კითხვა | ზოგადი კითხვა სპორტზე | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="it"><span className="sq">4</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი (გაიხსნება 3 კითხვა თანმიმდევრულად: რთული, საშუალო, მარტივი სირთულის) | 3/2/1 ქულიანი; დრო თითოეულზე 15 წამი</small></span></div>
-                <div className="mx">ქულების მაქსიმალური რაოდენობა - 60</div>
-              </Accordion>
-            </div>
+          {T2_TEAMS.map((t) => (
+            <Link className="tr" to={`/team/${slugToTeamId(t.n)}`} key={t.n}>
+              <span className={`sq ${medal(t.k)}`}>{t.k}</span>
+              <span className="n">
+                <b>{t.n}</b>
+                <small>
+                  ვინ ვარ მე?: {t.r[0]}/10 · VAR-ის ჯიხური: {t.r[1]}/10 · სატიტულო გზა: {t.r[2]}/10 · ჰეთ-თრიკი: {t.r[3]}/30
+                  {t.bonus ? ` · ბონუსი +${t.bonus}` : ''}
+                </small>
+              </span>
+              <span className="s">
+                <b>{t.s}/60</b>
+                <small>საშ. {f1(t.s / 4)} · {((t.s / 60) * 100).toFixed(1)}%</small>
+              </span>
+            </Link>
+          ))}
 
-            {T2_TEAMS.map((t) => (
-              <Link className="tr" to={`/team/${slugToTeamId(t.n)}`} key={t.n}>
-                <span className={`sq ${medal(t.k)}`}>{t.k}</span>
-                <span className="n">
-                  <b>{t.n}</b>
-                  <small>
-                    ვინ ვარ მე?: {t.r[0]}/10 · VAR-ის ჯიხური: {t.r[1]}/10 · სატიტულო გზა: {t.r[2]}/10 · ჰეთ-თრიკი: {t.r[3]}/30
-                    {t.bonus ? ` · ბონუსი +${t.bonus}` : ''}
-                  </small>
-                </span>
-                <span className="s">
-                  <b>{t.s}/60</b>
-                  <small>საშ. {f1(t.s / 4)} · {((t.s / 60) * 100).toFixed(1)}%</small>
-                </span>
-              </Link>
-            ))}
-
-            <div className="stat-box">
-              <div className="stat-box-hd">ტურნირის სტატისტიკა</div>
-              <div className="stat">
-                <Stat a="საშუალო ქულა" b={`${f1(t2Mean)} / 60`} />
-                <Stat a="ეფექტურობა" b={`${((t2Mean / 60) * 100).toFixed(1)}%`} />
-                <Stat a="საშ. რაუნდში" b={f1(t2Mean / 4)} />
-                {T2_ROUNDS.map((r, i) => (
-                  <Stat key={r[0]} a={r[0]} b={f1(avg(T2_TEAMS.map((t) => t.r[i])))} />
-                ))}
-              </div>
+          <div className="stat-box">
+            <div className="stat-box-hd">ტურნირის სტატისტიკა</div>
+            <div className="stat">
+              <Stat a="საშუალო ქულა" b={`${f1(t2Mean)} / 60`} />
+              <Stat a="ეფექტურობა" b={`${((t2Mean / 60) * 100).toFixed(1)}%`} />
+              <Stat a="საშ. რაუნდში" b={f1(t2Mean / 4)} />
+              {T2_ROUNDS.map((r, i) => (
+                <Stat key={r[0]} a={r[0]} b={f1(avg(T2_TEAMS.map((t) => t.r[i])))} />
+              ))}
             </div>
           </div>
-        )}
+        </Accordion>
       </div>
 
-      <div ref={t1Ref} className={`tour-acc ${openTour === 't1' ? 'is-open' : ''}`}>
-        <div
-          className="tour-acc-hd"
-          role="button"
-          tabIndex={0}
-          aria-expanded={openTour === 't1'}
-          onClick={() => toggleTour('t1', t1Ref)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              toggleTour('t1', t1Ref);
-            }
-          }}
-        >
-          <span className="tour-acc-badge">ტურნირი I</span>
-          <span className="tour-acc-date">30 ნოემბერი 2026</span>
-          <span className="cv" aria-hidden="true">▾</span>
-        </div>
+      <div
+        ref={t1WrapRef}
+        className={`tour-wrap ${openTour === 't1' ? 'is-open' : ''}`}
+        onClickCapture={(e) => {
+          const btn = e.target.closest('.acc-hd, button, summary');
+          if (btn && btn.closest('.tour-wrap') === t1WrapRef.current && !btn.closest('.fmt-acc')) {
+            stabilizeScroll(t1WrapRef, 't1');
+          }
+        }}
+      >
+        <Accordion title={<TourTitle label="ტურნირი I" date="30 ნოემბერი 2026" />}>
+          <div className="pin" style={{ margin: '8px 0 12px' }}><Pin />PUB 44 · 4 რაუნდი · მაქსიმუმ 45 ქულა</div>
 
-        {openTour === 't1' && (
-          <div className="tour-acc-body">
-            <div className="pin" style={{ margin: '8px 0 12px' }}><Pin />PUB 44 · 4 რაუნდი · მაქსიმუმ 45 ქულა</div>
+          <div className="fmt-acc">
+            <Accordion title="📋 ფორმატი">
+              <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
+              <div className="it"><span className="sq">2</span><span><b>VAR</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
+              <div className="br">შესვენება</div>
+              <div className="it"><span className="sq">3</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი | მაქსიმუმ 15 ქულა</small></span></div>
+              <div className="it"><span className="sq">4</span><span><b>საფინალო სასტვენი</b><small>10 კითხვა | ფინალური რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
+              <div className="mx">ქულების მაქსიმალური რაოდენობა - 45</div>
+            </Accordion>
+          </div>
 
-            <div className="fmt-acc">
-              <Accordion title="📋 ფორმატი">
-                <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="it"><span className="sq">2</span><span><b>VAR</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="br">შესვენება</div>
-                <div className="it"><span className="sq">3</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი | მაქსიმუმ 15 ქულა</small></span></div>
-                <div className="it"><span className="sq">4</span><span><b>საფინალო სასტვენი</b><small>10 კითხვა | ფინალური რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="mx">ქულების მაქსიმალური რაოდენობა - 45</div>
-              </Accordion>
-            </div>
+          {TEAMS.map((t) => (
+            <Link className="tr" to={`/team/${t.k}`} key={t.k}>
+              <span className={`sq ${medal(t.k)}`}>{t.k}</span>
+              <span className="n">
+                <b>{t.n}</b>
+                <small>ვინ ვარ მე?: {t.r[0]}/10 · VAR: {t.r[1]}/10 · ჰეთ-თრიკი: {t.r[2]}/15 · სასტვენი: {t.r[3]}/10</small>
+              </span>
+              <span className="s">
+                <b>{t.s}/45</b>
+                <small>საშ. {f1(t.s / 4)} · {((t.s / 45) * 100).toFixed(1)}%</small>
+              </span>
+            </Link>
+          ))}
 
-            {TEAMS.map((t) => (
-              <Link className="tr" to={`/team/${t.k}`} key={t.k}>
-                <span className={`sq ${medal(t.k)}`}>{t.k}</span>
-                <span className="n">
-                  <b>{t.n}</b>
-                  <small>ვინ ვარ მე?: {t.r[0]}/10 · VAR: {t.r[1]}/10 · ჰეთ-თრიკი: {t.r[2]}/15 · სასტვენი: {t.r[3]}/10</small>
-                </span>
-                <span className="s">
-                  <b>{t.s}/45</b>
-                  <small>საშ. {f1(t.s / 4)} · {((t.s / 45) * 100).toFixed(1)}%</small>
-                </span>
-              </Link>
-            ))}
-
-            <div className="stat-box">
-              <div className="stat-box-hd">ტურნირის სტატისტიკა</div>
-              <div className="stat">
-                <Stat a="საშუალო ქულა" b={`${f1(mean)} / 45`} />
-                <Stat a="ეფექტურობა" b={`${((mean / 45) * 100).toFixed(1)}%`} />
-                <Stat a="საშ. რაუნდში" b={f1(mean / 4)} />
-                {RN.map((r, i) => (
-                  <Stat key={r[0]} a={r[0]} b={f1(avg(TEAMS.map((t) => t.r[i])))} />
-                ))}
-              </div>
+          <div className="stat-box">
+            <div className="stat-box-hd">ტურნირის სტატისტიკა</div>
+            <div className="stat">
+              <Stat a="საშუალო ქულა" b={`${f1(mean)} / 45`} />
+              <Stat a="ეფექტურობა" b={`${((mean / 45) * 100).toFixed(1)}%`} />
+              <Stat a="საშ. რაუნდში" b={f1(mean / 4)} />
+              {RN.map((r, i) => (
+                <Stat key={r[0]} a={r[0]} b={f1(avg(TEAMS.map((t) => t.r[i])))} />
+              ))}
             </div>
           </div>
-        )}
+        </Accordion>
       </div>
 
       <div style={{ marginTop: 16 }}>
