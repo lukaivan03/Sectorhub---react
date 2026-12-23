@@ -136,13 +136,14 @@ details[open] .gal-title-badge:not(.is-sm){background:var(--lime);color:var(--in
 .lb-dock-dl:hover{background:var(--ink3);color:var(--snow)}
 .lb-dock-dl:disabled{opacity:.65;cursor:wait}
 
-/* Tournaments page: lime badge around "ტურნირი II / I" + larger unclipped date + scroll stability */
+/* Tournaments page: lime badge around "ტურნირი II / I" + right-aligned unclipped date + scroll stability */
 .tournaments-pg,.tournaments-pg details,.tournaments-pg .in{overflow-anchor:none}
 .tournaments-pg details{scroll-margin-top:124px}
-.tour-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;flex:1 1 auto;min-width:0;line-height:1.45;overflow:visible}
-.tour-pill{display:inline-flex;align-items:center;flex:none;min-height:40px;padding:5px 12px;border:1px solid var(--lime);background:none;color:var(--snow);font:700 clamp(15.5px,4.2vw,20px)/1.45 'Noto Sans Georgian',Poppins;white-space:nowrap}
+.tournaments-pg summary{gap:10px;padding:12px 14px}
+.tour-title-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;flex:1 1 auto;min-width:0;line-height:1.35}
+.tour-pill{display:inline-flex;align-items:center;flex:none;min-height:40px;padding:5px 12px;border:1px solid var(--lime);background:none;color:var(--snow);font:700 clamp(15px,4vw,19px)/1.35 'Noto Sans Georgian',Poppins;white-space:nowrap}
 .tournaments-pg details[open] > summary .tour-pill{background:none;color:var(--snow);border-color:var(--lime)}
-.tour-date{color:var(--snow);font:700 clamp(15.5px,4.2vw,20px)/1.45 'Noto Sans Georgian',Poppins}
+.tour-date{justify-self:end;text-align:right;color:var(--snow);font:700 clamp(14px,3.7vw,19px)/1.35 'Noto Sans Georgian',Poppins;overflow-wrap:anywhere}
 
 @media(min-width:768px){
 .w{padding:0 24px}.pg{padding:48px 0 72px}.mt{margin-top:56px}
@@ -167,6 +168,8 @@ nav{order:0;width:auto;flex:1;justify-content:center;padding:0;gap:12px;overflow
 .lb-arrow svg{width:40px;height:40px}
 .lb-arrow.is-prev{left:8px}
 .lb-arrow.is-next{right:8px}
+.tour-title-row{gap:14px}
+.tour-date{white-space:nowrap}
 }
 @media(min-width:1024px){
 .w{padding:0 32px}.mt{margin-top:72px}
