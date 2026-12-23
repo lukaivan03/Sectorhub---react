@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Accordion from '../components/Accordion.jsx';
 import { Pin } from '../components/Icons.jsx';
@@ -43,29 +43,35 @@ export default function Tournament() {
   const [openTour, setOpenTour] = useState(null);
   const t2WrapRef = useRef(null);
   const t1WrapRef = useRef(null);
+  const anchorRef = useRef(null);
 
   const mean = avg(TEAMS.map((t) => t.s));
   const t2Mean = avg(T2_TEAMS.map((t) => t.s));
 
-  const stabilizeScroll = (ref, key) => {
+  useLayoutEffect(() => {
+    const snap = anchorRef.current;
+    if (!snap) return;
+    anchorRef.current = null;
+
+    const el = snap.key === 't2' ? t2WrapRef.current : t1WrapRef.current;
+    if (!el) return;
+
+    const afterTop = el.getBoundingClientRect().top;
+    const diff = afterTop - snap.top;
+    if (Math.abs(diff) > 1) {
+      const prevBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollBy(0, diff);
+      document.documentElement.style.scrollBehavior = prevBehavior;
+    }
+  }, [openTour]);
+
+  const handleTourToggle = (key, ref) => {
     const el = ref.current;
-    const prevTop = el ? el.getBoundingClientRect().top : 0;
-    const headerOffset = 124;
-
+    if (el) {
+      anchorRef.current = { key, top: el.getBoundingClientRect().top };
+    }
     setOpenTour((curr) => (curr === key ? null : key));
-
-    requestAnimationFrame(() => {
-      const node = ref.current;
-      if (!node) return;
-      const delta = node.getBoundingClientRect().top - prevTop;
-      if (Math.abs(delta) > 2) {
-        window.scrollBy({ top: delta, behavior: 'instant' });
-      }
-      const clamped = node.getBoundingClientRect().top;
-      if (clamped < 0) {
-        window.scrollBy({ top: clamped - headerOffset, behavior: 'instant' });
-      }
-    });
   };
 
   return (
@@ -76,9 +82,9 @@ export default function Tournament() {
         ref={t2WrapRef}
         className={`tour-wrap ${openTour === 't2' ? 'is-open' : ''}`}
         onClickCapture={(e) => {
-          const btn = e.target.closest('.acc-hd, button, summary');
-          if (btn && btn.closest('.tour-wrap') === t2WrapRef.current && !btn.closest('.fmt-acc')) {
-            stabilizeScroll(t2WrapRef, 't2');
+          const hd = e.target.closest('.acc-hd, button, summary');
+          if (hd && hd.closest('.tour-wrap') === t2WrapRef.current && !hd.closest('.fmt-acc')) {
+            handleTourToggle('t2', t2WrapRef);
           }
         }}
       >
@@ -131,9 +137,9 @@ export default function Tournament() {
         ref={t1WrapRef}
         className={`tour-wrap ${openTour === 't1' ? 'is-open' : ''}`}
         onClickCapture={(e) => {
-          const btn = e.target.closest('.acc-hd, button, summary');
-          if (btn && btn.closest('.tour-wrap') === t1WrapRef.current && !btn.closest('.fmt-acc')) {
-            stabilizeScroll(t1WrapRef, 't1');
+          const hd = e.target.closest('.acc-hd, button, summary');
+          if (hd && hd.closest('.tour-wrap') === t1WrapRef.current && !hd.closest('.fmt-acc')) {
+            handleTourToggle('t1', t1WrapRef);
           }
         }}
       >
