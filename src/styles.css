@@ -38,7 +38,7 @@ h2{font-weight:800;line-height:1.25;font-size:clamp(22px,6vw,34px);margin-bottom
 .fee p{font:700 clamp(18px,5vw,26px)/1.45 'Noto Sans Georgian'}.fee em{font-style:normal;color:var(--lime);font-family:Poppins}
 .fee small{display:block;color:var(--mut);margin-top:8px;font-size:14px}
 details{background:var(--ink2);border:1px solid var(--line);margin-top:12px}details[open]{border-color:var(--lime)}
-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:12px 14px;font:700 clamp(17px,4.5vw,21px)/1.45 'Noto Sans Georgian';cursor:pointer}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:12px 16px;font:700 clamp(17px,4.5vw,21px)/1.45 'Noto Sans Georgian';cursor:pointer}
 summary::-webkit-details-marker{display:none}
 .cv{flex:none;width:32px;height:32px;border:1px solid var(--lime);display:grid;place-items:center}
 .cv svg{width:18px;height:18px;fill:none;stroke:var(--lime);stroke-width:2.5}
@@ -99,11 +99,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(36px + env(safe-area
 .gal-panel{animation:galFadeIn .22s ease-out}
 @keyframes galFadeIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .gal-sum-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
-.gal-title-badge{display:inline-flex;align-items:center;min-height:38px;padding:4px 14px;border:1px solid var(--lime);background:none;color:var(--lime);font:700 clamp(16px,4.2vw,18px)/1.4 'Noto Sans Georgian';letter-spacing:-.01em;white-space:nowrap;transition:background .15s,color .15s}
+.gal-title-badge{display:inline-flex;align-items:center;min-height:38px;padding:4px 14px;border:1px solid var(--lime);background:none;color:var(--lime);font:700 clamp(16px,4.2vw,18px)/1.45 'Noto Sans Georgian';letter-spacing:-.01em;white-space:nowrap;transition:background .15s,color .15s}
 details[open] .gal-title-badge:not(.is-sm){background:var(--lime);color:var(--ink)}
-.gal-title-badge.is-sm{min-height:32px;padding:2px 10px;font-size:14px;line-height:1.35}
-.gal-date{display:inline-flex;align-items:center;min-height:38px;padding:2px 4px;color:var(--snow);font:700 clamp(16px,4.2vw,18px)/1.4 'Noto Sans Georgian',Poppins;letter-spacing:.01em;white-space:nowrap}
-.gal-date.is-sm{min-height:32px;font-size:14px;line-height:1.35}
+.gal-title-badge.is-sm{min-height:32px;padding:2px 10px;font-size:14px;line-height:1.4}
+.gal-date{display:inline-flex;align-items:center;min-height:38px;padding:2px 4px;color:var(--snow);font:700 clamp(16px,4.2vw,18px)/1.45 'Noto Sans Georgian',Poppins;letter-spacing:.01em;white-space:nowrap}
+.gal-date.is-sm{min-height:32px;font-size:14px;line-height:1.4}
 .gal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
 .gal-frame{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:3px;background:var(--ink);border:1px solid var(--line);overflow:hidden;transition:border-color .15s}
 .gal-frame:hover,.gal-frame:focus-visible{border-color:var(--lime)}
@@ -136,14 +136,13 @@ details[open] .gal-title-badge:not(.is-sm){background:var(--lime);color:var(--in
 .lb-dock-dl:hover{background:var(--ink3);color:var(--snow)}
 .lb-dock-dl:disabled{opacity:.65;cursor:wait}
 
-/* Tournaments page: lime badge around "ტურნირი II / I" + single-line date + scroll stability */
+/* Tournaments page: lime badge around "ტურნირი II / I" + larger unclipped date + scroll stability */
 .tournaments-pg,.tournaments-pg details,.tournaments-pg .in{overflow-anchor:none}
 .tournaments-pg details{scroll-margin-top:124px}
-.tour-title-row{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;flex:1 1 auto;min-width:0;line-height:1.45;overflow:visible}
-.tour-pill{display:inline-flex;align-items:center;flex:none;min-height:38px;padding:4px 9px;border:1px solid var(--lime);background:none;color:var(--snow);font:700 clamp(14px,3.6vw,19px)/1.35 'Noto Sans Georgian',Poppins;white-space:nowrap}
+.tour-title-row{display:flex;align-items:center;flex-wrap:nowrap;gap:14px;flex:1 1 auto;min-width:0;line-height:1.45;overflow:visible}
+.tour-pill{display:inline-flex;align-items:center;flex:none;min-height:40px;padding:5px 12px;border:1px solid var(--lime);background:none;color:var(--snow);font:700 clamp(15.5px,4.2vw,20px)/1.45 'Noto Sans Georgian',Poppins;white-space:nowrap}
 .tournaments-pg details[open] > summary .tour-pill{background:none;color:var(--snow);border-color:var(--lime)}
-.tour-sep{flex:none;color:var(--mut);font-weight:700;line-height:1.45}
-.tour-date{flex:none;color:var(--snow);font:700 clamp(13px,3.4vw,19px)/1.45 'Noto Sans Georgian',Poppins;white-space:nowrap}
+.tour-date{flex:none;color:var(--snow);font:700 clamp(15.5px,4.2vw,20px)/1.45 'Noto Sans Georgian',Poppins;white-space:nowrap}
 
 @media(min-width:768px){
 .w{padding:0 24px}.pg{padding:48px 0 72px}.mt{margin-top:56px}
