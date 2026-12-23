@@ -79,19 +79,22 @@ export default function About() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
             gap: 16,
+            alignItems: 'start',
           }}
         >
           {photos.map((photo) => (
             <div
               key={photo.name}
               style={{
-                borderRadius: 12,
+                borderRadius: 0,
                 overflow: 'hidden',
-                border: '1px solid rgba(255,255,255,0.1)',
-                aspectRatio: '3 / 4',
-                background: 'rgba(255,255,255,0.03)',
+                border: '1px solid var(--line)',
+                background: 'var(--ink)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
             >
               <img
@@ -101,9 +104,9 @@ export default function About() {
                 decoding="async"
                 style={{
                   width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: 'center',
+                  height: 'auto',
+                  maxHeight: '72dvh',
+                  objectFit: 'contain',
                   display: 'block',
                 }}
               />
