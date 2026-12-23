@@ -99,9 +99,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(36px + env(safe-area
 .gal-panel{animation:galFadeIn .22s ease-out}
 @keyframes galFadeIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .gal-sum-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
-.gal-title-badge{display:inline-flex;align-items:center;min-height:38px;padding:4px 14px;border:1px solid var(--lime);background:none;color:var(--lime);font:700 clamp(16px,4.2vw,18px)/1.45 'Noto Sans Georgian';letter-spacing:-.01em;white-space:nowrap;transition:background .15s,color .15s}
-details[open] .gal-title-badge:not(.is-sm){background:var(--lime);color:var(--ink)}
-.gal-title-badge.is-sm{min-height:32px;padding:2px 10px;font-size:14px;line-height:1.4}
+.gal-title-badge{display:inline-flex;align-items:center;min-height:38px;padding:4px 14px;border:1px solid var(--lime);background:none;color:var(--snow);font:700 clamp(16px,4.2vw,18px)/1.45 'Noto Sans Georgian';letter-spacing:-.01em;white-space:nowrap;transition:background .15s,color .15s}
+details[open] .gal-title-badge:not(.is-sm){background:none;color:var(--snow);border-color:var(--lime)}
+.gal-title-badge.is-sm{min-height:32px;padding:2px 10px;font-size:14px;line-height:1.4;color:var(--snow)}
 .gal-date{display:inline-flex;align-items:center;min-height:38px;padding:2px 4px;color:var(--snow);font:700 clamp(16px,4.2vw,18px)/1.45 'Noto Sans Georgian',Poppins;letter-spacing:.01em;white-space:nowrap}
 .gal-date.is-sm{min-height:32px;font-size:14px;line-height:1.4}
 .gal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
