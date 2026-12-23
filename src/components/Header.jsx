@@ -30,7 +30,7 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
-  const handleDrawerLink = (to) => {
+  const handleNavAction = (to) => {
     setMenuOpen(false);
     if (to === '/#reg') {
       const el = document.getElementById('reg');
@@ -48,14 +48,36 @@ export default function Header() {
         <Link
           className="lg"
           to="/"
-          onClick={() => {
-            setMenuOpen(false);
-            top();
-          }}
+          onClick={() => handleNavAction('/')}
         >
           <img src={logo} alt="SectorHub" />
           <Wordmark />
         </Link>
+
+        <div className="header-right">
+          <Link
+            className="btn header-cta"
+            to="/#reg"
+            onClick={() => handleNavAction('/#reg')}
+          >
+            რეგისტრაცია
+          </Link>
+
+          <button
+            type="button"
+            className="burger-btn"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={menuOpen ? 'მენიუს დახურვა' : 'მენიუს გახსნა'}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span className="burger-lines" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          </button>
+        </div>
 
         <nav className="primary-nav" aria-label="მთავარი ნავიგაცია">
           <Link to="/" className={on(pathname === '/')} onClick={top}>
@@ -83,29 +105,6 @@ export default function Header() {
             </Link>
           </div>
         </nav>
-
-        <Link
-          className="btn header-cta"
-          to="/#reg"
-          onClick={() => handleDrawerLink('/#reg')}
-        >
-          რეგისტრაცია
-        </Link>
-
-        <button
-          type="button"
-          className="burger-btn"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav-drawer"
-          aria-label={menuOpen ? 'მენიუს დახურვა' : 'მენიუს გახსნა'}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <span className="burger-lines" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-        </button>
       </div>
 
       {menuOpen && (
@@ -118,7 +117,7 @@ export default function Header() {
                 className={`drawer-link${item.isRegister ? ' is-register' : ''}${
                   pathname === item.to ? ' on' : ''
                 }`}
-                onClick={() => handleDrawerLink(item.to)}
+                onClick={() => handleNavAction(item.to)}
               >
                 {item.label}
               </Link>
