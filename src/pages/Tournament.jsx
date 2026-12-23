@@ -86,7 +86,7 @@ export default function Tournament() {
         className="tour-wrap"
         onClickCapture={(e) => lockScrollOnToggle(e, 't2', t2WrapRef)}
       >
-        <Accordion title={<TourTitle label="ტურნირი II" date="21 დეკემბერი" />}>
+        <Accordion title={<TourTitle label="ტურნირი II" date="21 დეკემბერი 2026" />}>
           <div className="pin" style={{ margin: '8px 0 12px' }}><Pin />PUB 44 · {EVENT_TIME} · 4 რაუნდი · მაქსიმუმ 60 ქულა</div>
 
           <div className="fmt-acc">
@@ -136,7 +136,7 @@ export default function Tournament() {
         className="tour-wrap"
         onClickCapture={(e) => lockScrollOnToggle(e, 't1', t1WrapRef)}
       >
-        <Accordion title={<TourTitle label="ტურნირი I" date="30 ნოემბერი" />}>
+        <Accordion title={<TourTitle label="ტურნირი I" date="30 ნოემბერი 2026" />}>
           <div className="pin" style={{ margin: '8px 0 12px' }}><Pin />PUB 44 · 4 რაუნდი · მაქსიმუმ 45 ქულა</div>
 
           <div className="fmt-acc">
