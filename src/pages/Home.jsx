@@ -7,6 +7,26 @@ import BankDetails from '../components/BankDetails.jsx';
 import { Pin } from '../components/Icons.jsx';
 import { LINKS } from '../config.js';
 
+function CashIcon() {
+  return (
+    <svg className="prize-ico" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2.5" y="5.5" width="19" height="13" />
+      <circle cx="12" cy="12" r="2.7" />
+      <path d="M6 8.5h0.01M18 15.5h0.01" />
+    </svg>
+  );
+}
+
+function GiftIcon() {
+  return (
+    <svg className="prize-ico" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="8.5" width="18" height="12.5" />
+      <path d="M12 8.5V21M3 13h18" />
+      <path d="M12 8.5c-1.8 0-4.2-1.1-4.2-3a1.9 1.9 0 0 1 3.5-1.1L12 8.5Zm0 0c1.8 0 4.2-1.1 4.2-3a1.9 1.9 0 0 0-3.5-1.1L12 8.5Z" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const { hash, key } = useLocation();
   const [regOpen, setRegOpen] = useState(false);
@@ -74,17 +94,15 @@ export default function Home() {
           </div>
 
           <div className="prize-copy">
-            <p className="prize-lead">
-              <strong>ტოპ 3 გუნდი</strong> დაჯილდოვდება.
-            </p>
+            <p className="prize-lead">საუკეთესო 3 გუნდი დაჯილდოვდება.</p>
             <div className="prize-rows">
               <div className="prize-row">
                 <span>ფულადი პრიზი</span>
-                <b>I · II · III</b>
+                <CashIcon />
               </div>
               <div className="prize-row">
-                <span>სპონსორების საჩუქრები</span>
-                <b>პარტნიორები</b>
+                <span>სპონსორებისგან საჩუქრები</span>
+                <GiftIcon />
               </div>
             </div>
           </div>
