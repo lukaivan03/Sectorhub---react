@@ -60,10 +60,11 @@ const ROSTERS = {
 };
 
 const DRAWER_LINKS = [
+  { to: '/', label: 'მთავარი' },
+  { to: '/tournament', label: 'ტურნირი' },
   { to: '/championship', label: 'ჩემპიონატი' },
   { to: '/gallery', label: 'გალერეა' },
   { to: '/about', label: 'ჩვენს შესახებ' },
-  { to: '/#reg', label: 'რეგისტრაცია', isRegister: true },
 ];
 
 const norm = (s = '') => s.toLowerCase().trim();
@@ -272,10 +273,6 @@ export default function Header() {
         </Link>
 
         <div className="hd-right">
-          <Link className="btn hd-reg" to="/#reg" onClick={() => handleNavAction('/#reg')}>
-            რეგისტრაცია
-          </Link>
-
           <div className="menu-anchor">
             <button
               type="button"
@@ -299,9 +296,7 @@ export default function Header() {
                     key={item.to}
                     to={item.to}
                     role="menuitem"
-                    className={`pop-item${item.isRegister ? ' is-reg' : ''}${
-                      pathname === item.to ? ' on' : ''
-                    }`}
+                    className={`pop-item${pathname === item.to ? ' on' : ''}`}
                     onClick={() => handleNavAction(item.to)}
                   >
                     {item.label}
@@ -323,19 +318,18 @@ export default function Header() {
           >
             ტურნირი
           </Link>
+          <Link to="/championship" className={on(pathname === '/championship')} onClick={() => handleNavAction('/championship')}>
+            ჩემპიონატი
+          </Link>
+          <Link to="/gallery" className={on(pathname === '/gallery')} onClick={() => handleNavAction('/gallery')}>
+            გალერეა
+          </Link>
+          <Link to="/about" className={on(pathname === '/about')} onClick={() => handleNavAction('/about')}>
+            ჩვენს შესახებ
+          </Link>
+        </nav>
 
-          <span className="nav-desktop-extra">
-            <Link to="/championship" className={on(pathname === '/championship')} onClick={() => handleNavAction('/championship')}>
-              ჩემპიონატი
-            </Link>
-            <Link to="/gallery" className={on(pathname === '/gallery')} onClick={() => handleNavAction('/gallery')}>
-              გალერეა
-            </Link>
-            <Link to="/about" className={on(pathname === '/about')} onClick={() => handleNavAction('/about')}>
-              ჩვენს შესახებ
-            </Link>
-          </span>
-
+        <div className="hd-bottom">
           <form onSubmit={handleSubmit} className="inline-search" role="search">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
@@ -369,7 +363,11 @@ export default function Header() {
               </button>
             )}
           </form>
-        </nav>
+
+          <Link className="btn hd-reg" to="/#reg" onClick={() => handleNavAction('/#reg')}>
+            რეგისტრაცია
+          </Link>
+        </div>
 
         {q.length > 0 && (
           <div className="pop-search">
