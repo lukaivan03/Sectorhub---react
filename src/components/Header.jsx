@@ -76,6 +76,7 @@ export default function Header() {
   const [query, setQuery] = useState('');
 
   const headerRef = useRef(null);
+  const searchInputRef = useRef(null);
   const top = () => window.scrollTo(0, 0);
   const on = (cond) => (cond ? 'on' : '');
 
@@ -103,7 +104,7 @@ export default function Header() {
 
     window.addEventListener('keydown', onKey);
     document.addEventListener('mousedown', onDown);
-    document.addEventListener('touchstart', onDown);
+    document.addEventListener('touchstart', onDown, { passive: true });
     return () => {
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('mousedown', onDown);
@@ -213,6 +214,20 @@ export default function Header() {
     navigate(first.to);
   };
 
+  const handleSearchFocus = () => {
+    setMenuOpen(false);
+    const vv = window.visualViewport;
+    if (!vv) return;
+    requestAnimationFrame(() => {
+      if (document.documentElement.scrollLeft !== 0) {
+        document.documentElement.scrollLeft = 0;
+      }
+      if (document.body.scrollLeft !== 0) {
+        document.body.scrollLeft = 0;
+      }
+    });
+  };
+
   return (
     <header ref={headerRef}>
       <div className="w hb">
@@ -292,8 +307,15 @@ export default function Header() {
               <line x1="20" y1="20" x2="16.2" y2="16.2" />
             </svg>
             <input
+              ref={searchInputRef}
               type="search"
+              enterKeyHint="search"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="off"
+              spellCheck={false}
               value={query}
+              onFocus={handleSearchFocus}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="ძებნა..."
               aria-label="ძებნა"
@@ -302,7 +324,10 @@ export default function Header() {
               <button
                 type="button"
                 className="inline-search-clear"
-                onClick={() => setQuery('')}
+                onClick={() => {
+                  setQuery('');
+                  searchInputRef.current?.focus();
+                }}
                 aria-label="გასუფთავება"
               >
                 ✕
