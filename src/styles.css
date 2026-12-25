@@ -120,10 +120,10 @@ pre{white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);padd
 .g1{background:var(--gold);color:var(--ink)}.g2c{background:var(--silver);color:var(--ink)}.g3{background:var(--bronze);color:var(--ink)}
 
 .prize-copy{background:var(--ink);border:1px solid var(--line);padding:14px 12px}
-.prize-lead{color:var(--snow);font-size:clamp(13px,3.6vw,15px);font-weight:700;line-height:1.35;text-align:center;white-space:nowrap;margin-bottom:10px}
+.prize-lead{color:var(--snow);font-size:clamp(14px,3.95vw,16.5px);font-weight:700;letter-spacing:.01em;line-height:1.35;text-align:center;white-space:nowrap;margin-bottom:12px}
 .prize-rows{display:grid;gap:8px}
-.prize-row{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 42px;background:var(--ink2);border:1px solid var(--line);border-left:2px solid var(--lime)}
-.prize-row span{color:var(--snow);font-size:clamp(13.5px,3.7vw,16.5px);font-weight:700;line-height:1.25;text-align:center;white-space:nowrap}
+.prize-row{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 44px;background:var(--ink2);border:1px solid var(--line);border-left:2px solid var(--lime)}
+.prize-row span{color:var(--snow);font-size:clamp(14px,3.85vw,17px);font-weight:700;line-height:1.25;text-align:center;white-space:nowrap}
 .prize-ico{position:absolute;right:12px;width:19px;height:19px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0}
@@ -239,7 +239,8 @@ details[open] .gal-title-badge:not(.is-sm){background:none;color:var(--snow);bor
 .fee{padding:24px 28px}
 .prize-head::after{width:76px}
 .md{max-width:340px;gap:10px;margin:0 auto 20px}.md .g2c{height:86px}.md .g1{height:118px}.md .g3{height:68px}
-.prize-lead{font-size:16px}
+.prize-copy{padding:16px 14px}
+.prize-lead{font-size:17.5px}
 .prize-row span{font-size:18px}
 .cd{gap:12px}.cd div{padding:26px 6px 18px}.cd small{font-size:14px}
 .tr{padding:16px 20px;gap:18px}.tr .n b{font-size:18px}.tr .n small{font-size:14px}.tr .s b{font-size:24px}.tr .s small{font-size:14px}
