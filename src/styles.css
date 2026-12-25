@@ -100,8 +100,8 @@ pre{white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);padd
 .bk{background:var(--ink);border:1px solid var(--line);padding:14px 16px}.bk small{display:block;color:var(--mut);font-size:13px}
 .bk b{display:block;font:600 clamp(14px,4vw,18px) Poppins;word-break:break-all;margin:4px 0 12px}
 .hl{background:var(--ink3);border:1px solid var(--line);border-left:4px solid var(--lime);padding:14px 16px}.hl small{display:block;color:var(--lime);font-weight:700;font-size:13px;letter-spacing:.06em}.hl b{display:block;font-size:18px;margin-top:2px}
-.g2{display:grid;gap:16px}
-.card{background:var(--ink2);border:1px solid var(--line);padding:20px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%;min-width:0}
+.card{width:100%;min-width:0;max-width:100%;background:var(--ink2);border:1px solid var(--line);padding:20px;overflow:hidden}
 .card .card{background:var(--ink);padding:14px 16px;margin-top:8px}
 .card .btn{min-height:40px;padding:0 14px;font-size:14px}
 
@@ -110,7 +110,7 @@ pre{white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);padd
 .prize-head h2{margin-bottom:8px;text-align:center}
 .prize-head::after{content:'';display:block;width:64px;height:2px;background:var(--lime)}
 
-.md{display:flex;align-items:flex-end;justify-content:center;gap:8px;width:100%;max-width:300px;margin:0 auto 18px}
+.md{display:flex;align-items:flex-end;justify-content:center;gap:8px;width:100%;max-width:min(300px,100%);margin:0 auto 18px;overflow:hidden}
 .md div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;color:var(--ink);border:1px solid rgba(255,255,255,.16);text-align:center}
 .md b{font:800 clamp(18.5px,4.8vw,23.5px)/1.05 Poppins,sans-serif;letter-spacing:.04em}
 .md small{font:700 clamp(11.5px,3vw,13px)/1.15 'Noto Sans Georgian',sans-serif;opacity:.94}
@@ -119,11 +119,11 @@ pre{white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);padd
 .md .g3{order:3;height:58px;background:var(--bronze)}
 .g1{background:var(--gold);color:var(--ink)}.g2c{background:var(--silver);color:var(--ink)}.g3{background:var(--bronze);color:var(--ink)}
 
-.prize-copy{background:var(--ink);border:1px solid var(--line);padding:14px 12px}
-.prize-lead{color:var(--snow);font-size:clamp(13.5px,3.65vw,15px);font-weight:700;letter-spacing:.01em;line-height:1.35;text-align:center;white-space:nowrap;margin-bottom:10px}
-.prize-rows{display:grid;gap:8px}
-.prize-row{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 42px;background:var(--ink2);border:1px solid var(--line);border-left:2px solid var(--lime)}
-.prize-row span{color:var(--snow);font-size:clamp(14px,3.85vw,17px);font-weight:700;line-height:1.25;text-align:center;white-space:nowrap}
+.prize-copy{width:100%;min-width:0;background:var(--ink);border:1px solid var(--line);padding:14px 12px;overflow:hidden}
+.prize-lead{color:var(--snow);font-size:clamp(13px,3.5vw,15px);font-weight:700;letter-spacing:.01em;line-height:1.35;text-align:center;overflow-wrap:anywhere;margin-bottom:10px}
+.prize-rows{display:grid;gap:8px;min-width:0}
+.prize-row{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;min-width:0;padding:10px 42px;background:var(--ink2);border:1px solid var(--line);border-left:3px solid var(--lime);overflow:hidden}
+.prize-row span{color:var(--snow);font-size:clamp(13.5px,3.6vw,17px);font-weight:700;line-height:1.25;text-align:center;overflow-wrap:anywhere}
 .prize-ico{position:absolute;right:12px;width:19px;height:19px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0}
@@ -234,7 +234,7 @@ details[open] .gal-title-badge:not(.is-sm){background:none;color:var(--snow);bor
 .pop-search{left:auto;right:16px;width:420px}
 .btn{font-size:16px}#wm{right:-60px;top:110px;width:480px}
 .fg{grid-template-columns:1fr 1fr}.fg .full{grid-column:1/-1}
-.bg{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr 1fr;gap:24px}
+.bg{grid-template-columns:1fr 1fr}.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .card{padding:28px}.card .card{padding:16px 18px}.in{padding:8px 24px 28px}summary{padding:14px 24px;min-height:76px}
 .fee{padding:24px 28px}
 .prize-head::after{width:76px}
