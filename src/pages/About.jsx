@@ -4,6 +4,31 @@ import { supabase } from '../supabase';
 const BUCKET = 'gallery';
 const FOLDER = 'about';
 
+function AboutPhotoSlot({ photo, loading }) {
+  if (loading) {
+    return (
+      <figure className="about-media">
+        <div className="about-media-frame is-skel" style={{ minHeight: 240 }} />
+      </figure>
+    );
+  }
+
+  if (!photo) return null;
+
+  return (
+    <figure className="about-media">
+      <div className="about-media-frame">
+        <img
+          src={photo.url}
+          alt={photo.alt}
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </figure>
+  );
+}
+
 export default function About() {
   const [photos, setPhotos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -58,70 +83,27 @@ export default function About() {
 
   return (
     <section className="pg on">
-      <div className="card" style={{ marginBottom: 24 }}>
+      <div className="card about-card" style={{ marginBottom: 24 }}>
         <h1 style={{ marginBottom: 16 }}>ჩვენს შესახებ</h1>
 
-        <p style={{ color: 'var(--soft)', lineHeight: 1.75, marginBottom: 16 }}>
+        <p className="about-p">
           SectorHub თბილისის სპორტული ვიქტორინებისა და ტურნირების პლატფორმაა, რომელიც სპორტის მოყვარულებს აერთიანებს ცოცხალ, კარგად ორგანიზებულ და ინტელექტუალურ შეჯიბრებებში. ჩვენ ვქმნით გარემოს, სადაც გუნდური თამაში, სწრაფი აზროვნება და სპორტული კულტურა ერთ მთლიან გამოცდილებად იქცევა.
         </p>
+        <AboutPhotoSlot photo={photos[0]} loading={loading} />
 
-        <p style={{ color: 'var(--soft)', lineHeight: 1.75, marginBottom: 16 }}>
+        <p className="about-p">
           პროექტი შეიქმნა სურვილით, რომ სპორტული ცოდნა და გულშემატკივრობა მხოლოდ ტრიბუნის ან ეკრანის მიღმა არ დარჩენილიყო და მიეღო მკაფიო, აზარტული ფორმა. ჩვენი რაუნდები აგებულია ისე, რომ მოთამაშეებს დასჭირდეთ არა მხოლოდ მშრალი ფაქტები, არამედ დეტალებზე დაკვირვება, ლოგიკური კავშირების პოვნა და გუნდის შიგნით სწორი როლების განაწილება.
         </p>
+        <AboutPhotoSlot photo={photos[1]} loading={loading} />
 
-        <p style={{ color: 'var(--soft)', lineHeight: 1.75, marginBottom: 20 }}>
+        <p className="about-p">
           თითოეულ ტურნირზე თავს იყრიან სხვადასხვა სახეობის: ფეხბურთის, კალათბურთის, საბრძოლო სპორტების, რაგბის, ჩოგბურთის, ავტოსპორტისა თუ სხვა სახეობების მოყვარულები. შედეგი ყოველთვის ცოცხალი, დაძაბული და ემოციური საღამოა, სადაც თითოეულ ქულას ფასი აქვს და ფინალამდე ინტრიგა ბოლომდე ნარჩუნდება.
         </p>
 
-        <p style={{ color: 'var(--snow)', fontWeight: 600, lineHeight: 1.7, marginBottom: 24 }}>
+        <p className="about-p about-lead">
           შეკრიბე შენი გუნდი, დაიკავე მაგიდა და გაარკვიე, რამდენად ძლიერი ხარ სპორტში.
         </p>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: 16,
-            alignItems: 'start',
-          }}
-        >
-          {loading
-            ? Array.from({ length: 3 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="about-photo-card is-skel"
-                  style={{ minHeight: 260 }}
-                />
-              ))
-            : photos.map((photo) => (
-                <div
-                  key={photo.name}
-                  style={{
-                    borderRadius: 0,
-                    overflow: 'hidden',
-                    border: '1px solid var(--line)',
-                    background: 'var(--ink)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <img
-                    src={photo.url}
-                    alt={photo.alt}
-                    loading="eager"
-                    decoding="async"
-                    style={{
-                      width: '100%',
-                      height: 'auto',
-                      maxHeight: '72dvh',
-                      objectFit: 'contain',
-                      display: 'block',
-                    }}
-                  />
-                </div>
-              ))}
-        </div>
+        <AboutPhotoSlot photo={photos[2]} loading={loading} />
       </div>
     </section>
   );
