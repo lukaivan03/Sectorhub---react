@@ -59,7 +59,14 @@ export default function Home() {
           </div>
           <h1 className="ht">
             Sector<i>Hub</i>
-            <em style={{ color: 'var(--snow)', borderLeft: '4px solid var(--lime)', paddingLeft: 12 }}>
+            <em
+              style={{
+                color: 'var(--snow)',
+                borderLeft: '4px solid var(--lime)',
+                borderRadius: 4,
+                paddingLeft: 12,
+              }}
+            >
               სპორტული ვიქტორინა
             </em>
           </h1>
@@ -120,9 +127,19 @@ export default function Home() {
 
         <div className="card">
           <h2>ლოკაცია</h2>
-          <div className="pin" style={{ color: 'var(--snow)', fontSize: 20, marginBottom: 6 }}><Pin size={24} />PUB 44</div>
+          <a
+            className="pin"
+            href={LINKS.maps}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'var(--snow)', fontSize: 20, marginBottom: 6 }}
+          >
+            <Pin size={24} />PUB 44
+          </a>
           <p style={{ color: 'var(--soft)', marginBottom: 16 }}>ზანდუკელის ქ. 1/22, თბილისი</p>
-          <a className="btn o" target="_blank" rel="noopener noreferrer" href={LINKS.maps}>Google Maps-ში გახსნა</a>
+          <a className="btn o" target="_blank" rel="noopener noreferrer" href={LINKS.maps}>
+            Google Maps-ში გახსნა
+          </a>
         </div>
       </div>
     </section>
