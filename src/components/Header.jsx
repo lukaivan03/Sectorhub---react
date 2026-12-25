@@ -77,7 +77,7 @@ export default function Header() {
 
   const headerRef = useRef(null);
   const searchInputRef = useRef(null);
-  const top = () => window.scrollTo(0, 0);
+  const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   const on = (cond) => (cond ? 'on' : '');
 
   useEffect(() => {
@@ -199,7 +199,7 @@ export default function Header() {
     if (to === '/#reg') {
       const el = document.getElementById('reg');
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
     }
@@ -216,15 +216,14 @@ export default function Header() {
 
   const handleSearchFocus = () => {
     setMenuOpen(false);
-    const vv = window.visualViewport;
-    if (!vv) return;
+    const resetX = () => {
+      window.scrollTo({ top: window.scrollY, left: 0, behavior: 'auto' });
+      document.documentElement.scrollLeft = 0;
+      document.body.scrollLeft = 0;
+    };
     requestAnimationFrame(() => {
-      if (document.documentElement.scrollLeft !== 0) {
-        document.documentElement.scrollLeft = 0;
-      }
-      if (document.body.scrollLeft !== 0) {
-        document.body.scrollLeft = 0;
-      }
+      resetX();
+      setTimeout(resetX, 120);
     });
   };
 
