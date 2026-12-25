@@ -53,7 +53,7 @@ export default function Home() {
       </div>
 
       <div className="g2 mt">
-        <div className="card">
+        <div className="card prize-card">
           <h2>პრიზები</h2>
           <div className="md" aria-label="საპრიზო ადგილები">
             <div className="g2c">
@@ -69,7 +69,13 @@ export default function Home() {
               <small>ადგილი</small>
             </div>
           </div>
-          <p style={{ color: 'var(--soft)' }}>საუკეთესო 3 გუნდი დაჯილდოვდება ფულადი პრიზითა და სპონსორებისგან საჩუქრებით.</p>
+          <div className="prize-copy">
+            <p><b>ტოპ 3 გუნდი</b> მიიღებს ფულად პრიზს და სპონსორების საჩუქრებს.</p>
+            <div className="prize-tags">
+              <span>ფულადი პრიზი</span>
+              <span>სპონსორების საჩუქრები</span>
+            </div>
+          </div>
         </div>
         <div className="card">
           <h2>ლოკაცია</h2>
