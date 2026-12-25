@@ -47,7 +47,15 @@ export default function Home() {
         <div>
           <div className="meta">
             <span className="tag">ტურნირის თარიღი მალე დაანონსდება</span>
-            <span className="pin"><Pin />PUB 44</span>
+            <a
+              className="pin"
+              href={LINKS.maps}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="PUB 44 — Google Maps-ში გახსნა"
+            >
+              <Pin />PUB 44
+            </a>
           </div>
           <h1 className="ht">
             Sector<i>Hub</i>
