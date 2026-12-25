@@ -104,8 +104,17 @@ pre{white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);padd
 .card{background:var(--ink2);border:1px solid var(--line);padding:20px}
 .card .card{background:var(--ink);padding:14px 16px;margin-top:8px}
 .card .btn{min-height:40px;padding:0 14px;font-size:14px}
-.md{display:flex;gap:10px;margin:4px 0 16px}.md div{width:48px;height:48px;display:grid;place-items:center;font:800 20px Poppins;color:var(--ink)}
+
+/* Podium: II (left) - I (center, tallest) - III (right) */
+.md{display:flex;align-items:flex-end;gap:10px;margin:8px 0 16px;padding:12px;background:var(--ink);border:1px solid var(--line)}
+.md div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;color:var(--ink);border:1px solid rgba(255,255,255,.16);text-align:center}
+.md b{font:800 clamp(18px,5vw,24px)/1.05 Poppins,sans-serif;letter-spacing:.04em}
+.md small{font:700 clamp(11px,2.8vw,12.5px)/1.2 'Noto Sans Georgian',sans-serif;opacity:.92}
+.md .g2c{order:1;height:78px;background:var(--silver)}
+.md .g1{order:2;height:106px;background:var(--gold)}
+.md .g3{order:3;height:62px;background:var(--bronze)}
 .g1{background:var(--gold);color:var(--ink)}.g2c{background:var(--silver);color:var(--ink)}.g3{background:var(--bronze);color:var(--ink)}
+
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0}
 .stat div{background:var(--ink);border:1px solid var(--line);padding:12px 14px;min-width:0}.stat small{display:block;color:var(--soft);font-size:13px}
 .stat b{display:block;font-weight:700;font-size:clamp(18px,5vw,26px);line-height:1.3;overflow-wrap:anywhere}
@@ -216,7 +225,8 @@ details[open] .gal-title-badge:not(.is-sm){background:none;color:var(--snow);bor
 .fg{grid-template-columns:1fr 1fr}.fg .full{grid-column:1/-1}
 .bg{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr 1fr;gap:24px}
 .card{padding:28px}.card .card{padding:16px 18px}.in{padding:8px 24px 28px}summary{padding:14px 24px;min-height:76px}
-.fee{padding:24px 28px}.md div{width:56px;height:56px;font-size:22px}
+.fee{padding:24px 28px}
+.md{gap:12px;padding:14px}.md .g2c{height:90px}.md .g1{height:122px}.md .g3{height:70px}
 .cd{gap:12px}.cd div{padding:26px 6px 18px}.cd small{font-size:14px}
 .tr{padding:16px 20px;gap:18px}.tr .n b{font-size:18px}.tr .n small{font-size:14px}.tr .s b{font-size:24px}.tr .s small{font-size:14px}
 .sq{width:44px;height:44px;font-size:18px}.it{padding:18px 22px;gap:20px}.it b{font-size:19px}.it small{font-size:15px}
