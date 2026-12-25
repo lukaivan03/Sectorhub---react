@@ -94,7 +94,7 @@ export default function Home() {
           </div>
 
           <div className="prize-copy">
-            <p className="prize-lead">საუკეთესო 3 გუნდი დაჯილდოვდება.</p>
+            <p className="prize-lead">საუკეთესო 3 გუნდი დაჯილდოვდება</p>
             <div className="prize-rows">
               <div className="prize-row">
                 <span>ფულადი პრიზი</span>
