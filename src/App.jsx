@@ -18,6 +18,36 @@ export default function App() {
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
 
+  useEffect(() => {
+    let lastTouchEnd = 0;
+
+    const onTouchStart = (e) => {
+      if (e.touches.length > 1) e.preventDefault();
+    };
+
+    const onTouchEnd = (e) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    };
+
+    const onGesture = (e) => e.preventDefault();
+
+    document.addEventListener('touchstart', onTouchStart, { passive: false });
+    document.addEventListener('touchend', onTouchEnd, { passive: false });
+    document.addEventListener('gesturestart', onGesture, { passive: false });
+    document.addEventListener('gesturechange', onGesture, { passive: false });
+
+    return () => {
+      document.removeEventListener('touchstart', onTouchStart);
+      document.removeEventListener('touchend', onTouchEnd);
+      document.removeEventListener('gesturestart', onGesture);
+      document.removeEventListener('gesturechange', onGesture);
+    };
+  }, []);
+
   return (
     <>
       <Header />
