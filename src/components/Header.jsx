@@ -59,21 +59,12 @@ const ROSTERS = {
   },
 };
 
-const DRAWER_LINKS = [
-  { to: '/', label: 'მთავარი' },
-  { to: '/tournament', label: 'ტურნირი' },
-  { to: '/championship', label: 'ჩემპიონატი' },
-  { to: '/gallery', label: 'გალერეა' },
-  { to: '/about', label: 'ჩვენს შესახებ' },
-];
-
 const norm = (s = '') => s.toLowerCase().trim();
 
 export default function Header() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
-  const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
 
   const headerRef = useRef(null);
@@ -82,23 +73,18 @@ export default function Header() {
   const on = (cond) => (cond ? 'on' : '');
 
   useEffect(() => {
-    setMenuOpen(false);
     setQuery('');
   }, [pathname]);
 
   useEffect(() => {
-    if (!menuOpen && !query) return;
+    if (!query) return;
 
     const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setMenuOpen(false);
-        setQuery('');
-      }
+      if (e.key === 'Escape') setQuery('');
     };
 
     const onDown = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
-        setMenuOpen(false);
         setQuery('');
       }
     };
@@ -111,7 +97,7 @@ export default function Header() {
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('touchstart', onDown);
     };
-  }, [menuOpen, query]);
+  }, [query]);
 
   const searchIndex = useMemo(() => {
     const items = [];
@@ -231,7 +217,6 @@ export default function Header() {
   }, [q, searchIndex]);
 
   const handleNavAction = (to) => {
-    setMenuOpen(false);
     setQuery('');
     if (to === '/#reg') {
       const el = document.getElementById('reg');
@@ -252,7 +237,6 @@ export default function Header() {
   };
 
   const handleSearchFocus = () => {
-    setMenuOpen(false);
     const resetX = () => {
       window.scrollTo({ top: window.scrollY, left: 0, behavior: 'auto' });
       document.documentElement.scrollLeft = 0;
@@ -271,41 +255,6 @@ export default function Header() {
           <img src={logo} alt="SectorHub" />
           <Wordmark />
         </Link>
-
-        <div className="hd-right">
-          <div className="menu-anchor">
-            <button
-              type="button"
-              className={`burger-clean${menuOpen ? ' is-open' : ''}`}
-              aria-expanded={menuOpen}
-              aria-controls="header-menu-pop"
-              aria-label={menuOpen ? 'მენიუს დახურვა' : 'მენიუს გახსნა'}
-              onClick={() => setMenuOpen((prev) => !prev)}
-            >
-              <span className="burger-lines" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-            </button>
-
-            {menuOpen && (
-              <div id="header-menu-pop" className="pop-menu" role="menu">
-                {DRAWER_LINKS.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    role="menuitem"
-                    className={`pop-item${pathname === item.to ? ' on' : ''}`}
-                    onClick={() => handleNavAction(item.to)}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
 
         <nav className="sub-nav" aria-label="ნავიგაცია">
           <Link to="/" className={on(pathname === '/')} onClick={() => handleNavAction('/')}>
