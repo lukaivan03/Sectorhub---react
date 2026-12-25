@@ -54,7 +54,10 @@ export default function Home() {
 
       <div className="g2 mt">
         <div className="card prize-card">
-          <h2>პრიზები</h2>
+          <div className="prize-head">
+            <h2>პრიზები</h2>
+          </div>
+
           <div className="md" aria-label="საპრიზო ადგილები">
             <div className="g2c">
               <b>II</b>
@@ -69,14 +72,24 @@ export default function Home() {
               <small>ადგილი</small>
             </div>
           </div>
+
           <div className="prize-copy">
-            <p><b>ტოპ 3 გუნდი</b> მიიღებს ფულად პრიზს და სპონსორების საჩუქრებს.</p>
-            <div className="prize-tags">
-              <span>ფულადი პრიზი</span>
-              <span>სპონსორების საჩუქრები</span>
+            <p className="prize-lead">
+              <strong>ტოპ 3 გუნდი</strong> დაჯილდოვდება.
+            </p>
+            <div className="prize-rows">
+              <div className="prize-row">
+                <span>ფულადი პრიზი</span>
+                <b>I · II · III</b>
+              </div>
+              <div className="prize-row">
+                <span>სპონსორების საჩუქრები</span>
+                <b>პარტნიორები</b>
+              </div>
             </div>
           </div>
         </div>
+
         <div className="card">
           <h2>ლოკაცია</h2>
           <div className="pin" style={{ color: 'var(--snow)', fontSize: 20, marginBottom: 6 }}><Pin size={24} />PUB 44</div>
