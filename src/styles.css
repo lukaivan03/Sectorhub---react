@@ -7,14 +7,14 @@ body{background:var(--ink);color:var(--snow);font:400 16px/1.55 'Noto Sans Georg
 a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
 .w{max-width:1152px;margin:auto;padding:0 16px}
 
-/* Header: ზემოთ ლოგო + რეგისტრაცია + ბურგერი, ქვემოთ სუფთა ტექსტური ზოლი + გამჭვირვალე ძებნა */
+/* Header: ზემოთ ლოგო + ბურგერი, შუაში 5 ლინკი ერთ ხაზზე, ქვემოთ ძებნა + რეგისტრაცია */
 header{position:sticky;top:0;left:0;right:0;width:100%;z-index:40;background:rgba(11,18,32,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);transform:none}
 .hb{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-height:60px;padding-top:6px;padding-bottom:4px;min-width:0}
-.lg{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700;white-space:nowrap;margin-right:auto;min-height:44px}
+.lg{order:1;display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700;white-space:nowrap;margin-right:auto;min-height:44px}
 .lg img{width:26px;height:26px;object-fit:contain}.lg i,.ht i{font-style:normal;font-weight:300;color:var(--lime)}
 
-.hd-right{display:flex;align-items:center;gap:6px;flex:none}
-.hd-reg{min-height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}
+.hd-right{order:1;display:flex;align-items:center;gap:6px;flex:none}
+.hd-reg{min-height:36px;padding:0 12px;font-size:12.5px;white-space:nowrap}
 
 .menu-anchor{position:relative}
 .burger-clean{width:38px;height:38px;display:grid;place-items:center;background:transparent;border:0;color:var(--soft);transition:color .15s,background .15s}
@@ -28,14 +28,20 @@ header{position:sticky;top:0;left:0;right:0;width:100%;z-index:40;background:rgb
 .pop-item:hover,.pop-item.on{background:var(--ink3);color:var(--snow)}
 .pop-item.is-reg{color:var(--lime);border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
 
-/* Bottom clean nav row (no boxes around links, transparent inline search input) */
-.sub-nav{order:3;width:100%;max-width:100%;min-width:0;display:flex;align-items:center;gap:12px;padding:2px 0 4px}
-.sub-nav a{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:0;border:0;background:none;font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap;transition:color .15s}
+/* Middle row: 5 clean links on one compact line on mobile */
+.sub-nav{order:2;width:100%;max-width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 0 4px;overflow-x:auto;scrollbar-width:none}
+.sub-nav::-webkit-scrollbar{display:none}
+.sub-nav a{position:relative;display:inline-flex;align-items:center;min-height:32px;padding:0;border:0;background:none;font-size:11.5px;font-weight:600;color:var(--soft);white-space:nowrap;flex:0 0 auto;transition:color .15s}
 .sub-nav a:hover,.sub-nav a.on{color:var(--snow)}
 .sub-nav a.on::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--lime)}
-.nav-desktop-extra{display:none}
+.nav-desktop-extra{display:contents}
 
-.inline-search{margin-left:auto;flex:1 1 130px;min-width:0;max-width:185px;height:34px;display:flex;align-items:center;gap:6px;padding:0 8px;background:rgba(255,255,255,.03);border:1px solid rgba(244,246,250,.16);transition:border-color .15s,background .15s}
+/* Bottom row on mobile: search + registration */
+.hd-bottom{order:3;width:100%;min-width:0;display:flex;align-items:center;gap:8px;padding:4px 0 6px}
+.hd-bottom .inline-search{margin-left:0;flex:1 1 auto;max-width:none;height:36px}
+.hd-bottom .hd-reg{flex:none}
+
+.inline-search{flex:1 1 130px;min-width:0;height:36px;display:flex;align-items:center;gap:6px;padding:0 8px;background:rgba(255,255,255,.03);border:1px solid rgba(244,246,250,.16);transition:border-color .15s,background .15s}
 .inline-search:focus-within{background:rgba(255,255,255,.06);border-color:rgba(198,255,46,.55)}
 .inline-search svg{width:14px;height:14px;flex:none;fill:none;stroke:rgba(244,246,250,.55);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .inline-search input{flex:1;min-width:0;width:100%;height:32px;border:0;background:transparent;padding:0;color:var(--snow);font-size:16px;line-height:1.2}
@@ -72,6 +78,7 @@ h2{font-weight:800;line-height:1.25;font-size:clamp(22px,6vw,34px);margin-bottom
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .tag{display:inline-block;border:1px solid var(--lime);color:var(--lime);padding:6px 10px;font:600 13px Poppins,'Noto Sans Georgian';letter-spacing:.03em}
 .pin{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font:600 15px Poppins,'Noto Sans Georgian'}
+.pin:hover{color:var(--lime)}
 .ht{font:700 clamp(38px,12vw,68px)/1.08 Poppins,sans-serif;letter-spacing:-.02em;margin:20px 0 24px}
 .ht em{display:block;font:800 clamp(30px,8.6vw,52px)/1.15 'Noto Sans Georgian';font-style:normal;color:var(--lime);margin-top:4px}
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -227,10 +234,13 @@ details[open] .gal-title-badge:not(.is-sm){background:none;color:var(--snow);bor
 .w{padding:0 24px}.pg{padding:48px 0 72px}.mt{margin-top:56px}
 .hb{flex-wrap:nowrap;gap:22px;min-height:68px;padding-top:0;padding-bottom:0}
 .lg{margin-right:0;font-size:22px}.lg img{width:34px;height:34px}
-.hd-right{order:3}
-.sub-nav{order:2;width:auto;flex:1;justify-content:center;gap:22px;padding:0}
+.hd-right{order:4}
+.hd-reg{min-height:38px;padding:0 14px;font-size:13.5px}
+.sub-nav{order:2;width:auto;flex:1;justify-content:center;gap:22px;padding:0;overflow:visible}
+.sub-nav a{font-size:14px;min-height:36px}
 .nav-desktop-extra{display:flex;align-items:center;gap:22px}
-.inline-search{margin-left:8px;flex:0 0 220px;max-width:220px}
+.hd-bottom{order:3;width:auto;padding:0;gap:10px}
+.hd-bottom .inline-search{flex:0 0 220px;max-width:220px;height:34px}
 .pop-search{left:auto;right:16px;width:420px}
 .btn{font-size:16px}#wm{right:-60px;top:110px;width:480px}
 .fg{grid-template-columns:1fr 1fr}.fg .full{grid-column:1/-1}
