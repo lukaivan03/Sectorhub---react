@@ -2,15 +2,6 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EVENT_TIME, LINKS } from '../config.js';
 
-function PinIcon() {
-  return (
-    <svg className="pi" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 21s-6-5.35-6-11a6 6 0 1 1 12 0c0 5.65-6 11-6 11z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </svg>
-  );
-}
-
 function FormatIcon() {
   return (
     <svg className="pi" viewBox="0 0 24 24" aria-hidden="true">
@@ -82,7 +73,6 @@ function TournamentIIResults() {
       </h1>
       <div className="meta" style={{ marginBottom: 16 }}>
         <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
-          <PinIcon />
           21 დეკემბერი · 2026 · {EVENT_TIME} · PUB 44
         </a>
       </div>
@@ -154,7 +144,6 @@ function TournamentIResults() {
       </h1>
       <div className="meta" style={{ marginBottom: 16 }}>
         <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
-          <PinIcon />
           30 ნოემბერი · 2026 · 20:30 · PUB 44
         </a>
       </div>
