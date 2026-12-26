@@ -2,13 +2,23 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EVENT_TIME, LINKS } from '../config.js';
 import { TEAMS } from '../data.js';
-import { FormatIcon } from '../components/Icons.jsx';
 
 function PinIcon() {
   return (
     <svg className="pi" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 21s-6-5.35-6-11a6 6 0 1 1 12 0c0 5.65-6 11-6 11z" />
       <circle cx="12" cy="10" r="2.5" />
+    </svg>
+  );
+}
+
+function FormatIcon() {
+  return (
+    <svg className="pi" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="4" y="4" width="16" height="16" rx="2" />
+      <line x1="8" y1="9" x2="16" y2="9" />
+      <line x1="8" y1="13" x2="16" y2="13" />
+      <line x1="8" y1="17" x2="13" y2="17" />
     </svg>
   );
 }
