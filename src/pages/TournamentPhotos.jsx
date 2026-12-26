@@ -7,12 +7,12 @@ const BUCKET = 'gallery';
 const TOURNAMENT_META = {
   t2: {
     albumId: 'dec-21',
-    title: 'ტურნირი II — ფოტოები',
+    title: 'ტურნირი II',
     date: '21 დეკემბერი 2026 · PUB 44',
   },
   t1: {
     albumId: 'nov-30',
-    title: 'ტურნირი I — ფოტოები',
+    title: 'ტურნირი I',
     date: '30 ნოემბერი 2026 · PUB 44',
   },
 };
@@ -171,7 +171,10 @@ export default function TournamentPhotos() {
         </Link>
       </div>
 
-      <h1>{meta.title}</h1>
+      <div className="tour-page-head">
+        <h1 className="tour-page-title">{meta.title}</h1>
+        <span className="tour-page-tag">ფოტოები</span>
+      </div>
       <p className="about-p">{meta.date}</p>
 
       {loading ? (
@@ -213,7 +216,7 @@ export default function TournamentPhotos() {
           <div className="lb-shell" onClick={(e) => e.stopPropagation()}>
             <div className="lb-top">
               <div className="lb-meta">
-                <b>{meta.title}</b>
+                <b>{meta.title} — ფოტოები</b>
                 <span>{activeIndex + 1} / {photos.length}</span>
               </div>
               <div className="lb-actions">
