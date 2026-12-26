@@ -2,7 +2,16 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EVENT_TIME, VENUE, LINKS } from '../config.js';
 import { TEAMS } from '../data.js';
-import { PinIcon, FormatIcon } from '../components/Icons.jsx';
+import { FormatIcon } from '../components/Icons.jsx';
+
+function PinIcon() {
+  return (
+    <svg className="pi" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21s-6-5.35-6-11a6 6 0 1 1 12 0c0 5.65-6 11-6 11z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </svg>
+  );
+}
 
 const T2_TEAMS = [
   {
