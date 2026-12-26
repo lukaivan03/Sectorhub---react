@@ -59,26 +59,36 @@ export default function Header() {
   const navigate = useNavigate();
 
   const [query, setQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const headerRef = useRef(null);
   const searchInputRef = useRef(null);
   const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   const on = (cond) => (cond ? 'on' : '');
 
-  useEffect(() => {
+  const closeSearch = () => {
+    setSearchOpen(false);
     setQuery('');
+  };
+
+  useEffect(() => {
+    closeSearch();
   }, [pathname]);
 
   useEffect(() => {
-    if (!query) return;
+    if (!searchOpen) return;
+
+    const focusTimer = setTimeout(() => {
+      searchInputRef.current?.focus();
+    }, 30);
 
     const onKey = (e) => {
-      if (e.key === 'Escape') setQuery('');
+      if (e.key === 'Escape') closeSearch();
     };
 
     const onDown = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
-        setQuery('');
+        closeSearch();
       }
     };
 
@@ -86,11 +96,12 @@ export default function Header() {
     document.addEventListener('mousedown', onDown);
     document.addEventListener('touchstart', onDown, { passive: true });
     return () => {
+      clearTimeout(focusTimer);
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('touchstart', onDown);
     };
-  }, [query]);
+  }, [searchOpen]);
 
   const searchIndex = useMemo(() => {
     const items = [];
@@ -198,7 +209,7 @@ export default function Header() {
   }, [q, searchIndex]);
 
   const handleNavAction = (to) => {
-    setQuery('');
+    closeSearch();
     if (to === '/#reg') {
       const el = document.getElementById('reg');
       if (el) {
@@ -213,7 +224,7 @@ export default function Header() {
     e.preventDefault();
     const first = results[0];
     if (!first) return;
-    setQuery('');
+    closeSearch();
     navigate(first.to);
   };
 
@@ -244,6 +255,19 @@ export default function Header() {
         </Link>
 
         <div className="hd-right">
+          <button
+            type="button"
+            className={`hd-search-btn ${searchOpen ? 'is-open' : ''}`}
+            onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
+            aria-label="ძებნა"
+            aria-expanded={searchOpen}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+          </button>
+
           <Link className="btn hd-reg" to="/#reg" onClick={() => handleNavAction('/#reg')}>
             რეგისტრაცია
           </Link>
@@ -271,67 +295,62 @@ export default function Header() {
           </Link>
         </nav>
 
-        <div className="hd-bottom">
-          <form onSubmit={handleSubmit} className="inline-search" role="search">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <line x1="20" y1="20" x2="16.2" y2="16.2" />
-            </svg>
-            <input
-              ref={searchInputRef}
-              type="search"
-              enterKeyHint="search"
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              value={query}
-              onFocus={handleSearchFocus}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="ძებნა..."
-              aria-label="ძებნა"
-            />
-            {query && (
+        {searchOpen && (
+          <div className="pop-search">
+            <form onSubmit={handleSubmit} className="pop-search-form" role="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+              <input
+                ref={searchInputRef}
+                type="search"
+                enterKeyHint="search"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                value={query}
+                onFocus={handleSearchFocus}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="ძებნა..."
+                aria-label="ძებნა"
+              />
               <button
                 type="button"
                 className="inline-search-clear"
-                onClick={() => {
-                  setQuery('');
-                  searchInputRef.current?.focus();
-                }}
-                aria-label="გასუფთავება"
+                onClick={closeSearch}
+                aria-label="დახურვა"
               >
                 ✕
               </button>
-            )}
-          </form>
-        </div>
+            </form>
 
-        {q.length > 0 && (
-          <div className="pop-search">
-            <div className="pop-results">
-              {results.length > 0 ? (
-                results.map((item) => (
-                  <Link
-                    key={item.id}
-                    to={item.to}
-                    className="pop-result"
-                    onClick={() => setQuery('')}
-                  >
-                    <span className="pop-result-main">
-                      <span className="pop-result-title">
-                        {renderResultIcon(item.kind)}
-                        <b>{item.title}</b>
+            {q.length > 0 && (
+              <div className="pop-results">
+                {results.length > 0 ? (
+                  results.map((item) => (
+                    <Link
+                      key={item.id}
+                      to={item.to}
+                      className="pop-result"
+                      onClick={closeSearch}
+                    >
+                      <span className="pop-result-main">
+                        <span className="pop-result-title">
+                          {renderResultIcon(item.kind)}
+                          <b>{item.title}</b>
+                        </span>
+                        <small>{item.meta}</small>
                       </span>
-                      <small>{item.meta}</small>
-                    </span>
-                    <span className="pop-kind">{item.kind}</span>
-                  </Link>
-                ))
-              ) : (
-                <div className="pop-empty">შედეგი ვერ მოიძებნა</div>
-              )}
-            </div>
+                      <span className="pop-kind">{item.kind}</span>
+                    </Link>
+                  ))
+                ) : (
+                  <div className="pop-empty">შედეგი ვერ მოიძებნა</div>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>
