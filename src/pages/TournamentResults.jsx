@@ -23,90 +23,13 @@ function FormatIcon() {
 }
 
 const T2_TEAMS = [
-  {
-    k: 1,
-    n: 'კატენაჩო',
-    s: 41,
-    avg: '10.25',
-    pct: '68.3%',
-    r1: 8,
-    r2: 9,
-    r3: 3,
-    r4: 20,
-    note: '4/4 რაუნდში ლიდერთა ჯგუფში · საუკეთესო შედეგი ჰეთ-თრიკში',
-  },
-  {
-    k: 2,
-    n: 'AFC Richmond',
-    s: 40,
-    avg: '10.00',
-    pct: '66.7%',
-    r1: 7,
-    r2: 7,
-    r3: 7,
-    r4: 19,
-    note: 'სტაბილური ტემპი · მხოლოდ 1 ქულით ჩამორჩა პირველ ადგილს',
-  },
-  {
-    k: 3,
-    n: 'გარი ჰარისი',
-    s: 39,
-    avg: '9.75',
-    pct: '65.0%',
-    r1: 8,
-    r2: 8,
-    r3: 5,
-    r4: 18,
-    note: 'პოდიუმის ადგილი · ძლიერი სტარტი და ფინიში',
-  },
-  {
-    k: 4,
-    n: 'პირველი მერცხალი',
-    s: 30,
-    avg: '7.50',
-    pct: '50.0%',
-    r1: 6,
-    r2: 6,
-    r3: 5,
-    r4: 13,
-    note: 'ზუსტად 50% მაქსიმალური ქულის',
-  },
-  {
-    k: 5,
-    n: 'უქიმერიონი',
-    s: 19,
-    avg: '4.75',
-    pct: '31.7%',
-    r1: 1,
-    r2: 5,
-    r3: 5,
-    r4: 8,
-    note: 'პროგრესი ბოლო რაუნდებში',
-  },
-  {
-    k: 6,
-    n: 'Los Santos',
-    s: 17,
-    avg: '4.25',
-    pct: '28.3%',
-    r1: 4,
-    r2: 4,
-    r3: 4,
-    r4: 5,
-    note: 'თანაბარი ტემპი პირველ სამ რაუნდში',
-  },
-  {
-    k: 7,
-    n: 'Topscorers',
-    s: 15,
-    avg: '3.75',
-    pct: '25.0%',
-    r1: 4,
-    r2: 4,
-    r3: 5,
-    r4: 2,
-    note: 'სადებიუტო ტურნირი',
-  },
+  { k: 1, n: 'კატენაჩო', s: 41, avg: '10.25', pct: '68.3%', r1: 8, r2: 9, r3: 3, r4: 20 },
+  { k: 2, n: 'AFC Richmond', s: 40, avg: '10.00', pct: '66.7%', r1: 7, r2: 7, r3: 7, r4: 19 },
+  { k: 3, n: 'გარი ჰარისი', s: 39, avg: '9.75', pct: '65.0%', r1: 8, r2: 8, r3: 5, r4: 18 },
+  { k: 4, n: 'პირველი მერცხალი', s: 30, avg: '7.50', pct: '50.0%', r1: 6, r2: 6, r3: 5, r4: 13 },
+  { k: 5, n: 'უქიმერიონი', s: 19, avg: '4.75', pct: '31.7%', r1: 1, r2: 5, r3: 5, r4: 8 },
+  { k: 6, n: 'Los Santos', s: 17, avg: '4.25', pct: '28.3%', r1: 4, r2: 4, r3: 4, r4: 5 },
+  { k: 7, n: 'Topscorers', s: 15, avg: '3.75', pct: '25.0%', r1: 4, r2: 4, r3: 5, r4: 2 },
 ];
 
 const T1_TEAMS = [
@@ -147,14 +70,8 @@ function TournamentIIResults() {
       <div className="meta" style={{ marginBottom: 16 }}>
         <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
           <PinIcon />
-          PUB 44 · {EVENT_TIME} · 21 დეკემბერი 2026 · 4 რაუნდი · მაქსიმუმ 60 ქულა
+          21 დეკემბერი · 2026 · {EVENT_TIME} · PUB 44, მიხეილ ზანდუკელის ქ. 22
         </a>
-      </div>
-
-      <div className="stat s3">
-        <div><small>გუნდი</small><b>{T2_TEAMS.length}</b></div>
-        <div><small>რაუნდი</small><b>4</b></div>
-        <div><small>მაქს. ქულა</small><b>60</b></div>
       </div>
 
       <details
@@ -238,14 +155,8 @@ function TournamentIResults() {
       <div className="meta" style={{ marginBottom: 16 }}>
         <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
           <PinIcon />
-          PUB 44 · 20:30 · 30 ნოემბერი 2026 · 4 რაუნდი · მაქსიმუმ 40 ქულა
+          30 ნოემბერი · 2026 · 20:30 · PUB 44, მიხეილ ზანდუკელის ქ. 22
         </a>
-      </div>
-
-      <div className="stat s3">
-        <div><small>გუნდი</small><b>{T1_TEAMS.length}</b></div>
-        <div><small>რაუნდი</small><b>4</b></div>
-        <div><small>მაქს. ქულა</small><b>40</b></div>
       </div>
 
       <details
