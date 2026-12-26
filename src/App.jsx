@@ -4,6 +4,8 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import Tournament from './pages/Tournament.jsx';
+import TournamentResults from './pages/TournamentResults.jsx';
+import TournamentPhotos from './pages/TournamentPhotos.jsx';
 import Team from './pages/Team.jsx';
 import Championship from './pages/Championship.jsx';
 import Gallery from './pages/Gallery.jsx';
@@ -57,6 +59,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/tournament" element={<Tournament />} />
+            <Route path="/tournament/:tournamentId/results" element={<TournamentResults />} />
+            <Route path="/tournament/:tournamentId/photos" element={<TournamentPhotos />} />
             <Route path="/team/:k" element={<Team />} />
             <Route path="/team/:k/player/:playerId" element={<Team />} />
             <Route path="/championship" element={<Championship />} />
