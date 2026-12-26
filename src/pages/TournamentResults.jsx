@@ -1,184 +1,285 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import Accordion from '../components/Accordion.jsx';
-import { Pin } from '../components/Icons.jsx';
-import { EVENT_TIME, LINKS } from '../config.js';
-import { TEAMS, RN, f1, avg, medal } from '../data.js';
-
-const Stat = ({ a, b }) => (
-  <div><small>{a}</small><b>{b}</b></div>
-);
-
-const T2_ROUNDS = [
-  ['ვინ ვარ მე?', 10],
-  ['VAR-ის ჯიხური', 10],
-  ['სატიტულო გზა', 10],
-  ['ჰეთ-თრიკი', 30],
-];
+import { EVENT_TIME, VENUE, LINKS } from '../config.js';
+import { TEAMS } from '../data.js';
+import { PinIcon, FormatIcon } from '../components/Icons.jsx';
 
 const T2_TEAMS = [
-  { k: 1, n: 'კატენაჩო', r: [8, 9, 3, 20], total: 40, s: 41, bonus: 1 },
-  { k: 2, n: 'AFC Richmond', r: [7, 7, 7, 19], total: 40, s: 40, bonus: 0 },
-  { k: 3, n: 'გარი ჰარისი', r: [8, 8, 5, 18], total: 39, s: 39, bonus: 0 },
-  { k: 4, n: 'პირველი მერცხალი', r: [6, 6, 5, 13], total: 30, s: 30, bonus: 0 },
-  { k: 5, n: 'უქიმერიონი', r: [1, 5, 5, 8], total: 19, s: 19, bonus: 0 },
-  { k: 6, n: 'Los Santos', r: [4, 4, 4, 5], total: 17, s: 17, bonus: 0 },
-  { k: 7, n: 'Topscorers', r: [4, 4, 5, 2], total: 15, s: 15, bonus: 0 },
+  {
+    k: 1,
+    n: 'კატენაჩო',
+    s: 41,
+    avg: '10.25',
+    pct: '68.3%',
+    r1: 8,
+    r2: 11,
+    r3: 11,
+    r4: 11,
+    note: '4/4 რაუნდში ლიდერთა ჯგუფში · საუკეთესო შედეგი VAR-ის რაუნდში',
+  },
+  {
+    k: 2,
+    n: 'AFC Richmond',
+    s: 40,
+    avg: '10.00',
+    pct: '66.7%',
+    r1: 7,
+    r2: 11,
+    r3: 11,
+    r4: 11,
+    note: 'სტაბილური ტემპი ბოლო სამ რაუნდში · მხოლოდ 1 ქულით ჩამორჩა პირველ ადგილს',
+  },
+  {
+    k: 3,
+    n: 'გარი ჰარისი',
+    s: 39,
+    avg: '9.75',
+    pct: '65.0%',
+    r1: 8,
+    r2: 11,
+    r3: 11,
+    r4: 9,
+    note: 'პოდიუმის ადგილი · ძლიერი მე-2 და მე-3 რაუნდები',
+  },
+  {
+    k: 4,
+    n: 'პირველი მერცხალი',
+    s: 30,
+    avg: '7.50',
+    pct: '50.0%',
+    r1: 6,
+    r2: 9,
+    r3: 8,
+    r4: 7,
+    note: 'ზუსტად 50% მაქსიმალური ქულის',
+  },
+  {
+    k: 5,
+    n: 'უქიმერიონი',
+    s: 19,
+    avg: '4.75',
+    pct: '31.7%',
+    r1: 6,
+    r2: 2,
+    r3: 5,
+    r4: 6,
+    note: 'სადებიუტო ტურნირი',
+  },
+  {
+    k: 6,
+    n: 'Los Santos',
+    s: 17,
+    avg: '4.25',
+    pct: '28.3%',
+    r1: 3,
+    r2: 3,
+    r3: 6,
+    r4: 5,
+    note: 'პროგრესი მეორე ნახევარში',
+  },
+  {
+    k: 7,
+    n: 'Topscorers',
+    s: 15,
+    avg: '3.75',
+    pct: '25.0%',
+    r1: 4,
+    r2: 4,
+    r3: 3,
+    r4: 4,
+    note: 'სადებიუტო ტურნირი',
+  },
 ];
 
-const slugToTeamId = (name) => {
-  const idx = TEAMS.findIndex((t) => t.n.toLowerCase() === name.toLowerCase());
-  return idx >= 0 ? TEAMS[idx].k : encodeURIComponent(name);
-};
+const T2_ROUNDS = [
+  ['1', 'ვინ ვარ მე?', '10 კითხვა · მაქს. 10 ქულა · 1 ქულა თითოზე'],
+  ['2', 'VAR-ის რაუნდი', '12 კითხვა · მაქს. 12 ქულა · 1 ქულა თითოზე'],
+  ['3', 'დროის მანქანა', '12 კითხვა · მაქს. 12 ქულა · 1 ქულა თითოზე'],
+  ['4', 'ფსონების რაუნდი', '13 კითხვა · მაქს. 26 ქულა · ფსონი 1-დან 2-მდე'],
+];
+
+const T1_ROUNDS = [
+  ['1', 'ბლიცი', '10 კითხვა · მაქს. 10 ქულა'],
+  ['2', 'ლოგოები და ფორმები', '10 კითხვა · მაქს. 10 ქულა'],
+  ['3', 'მედია რაუნდი', '10 კითხვა · მაქს. 10 ქულა'],
+  ['4', 'კაპიტნების რაუნდი', '15 კითხვა · მაქს. 15 ქულა'],
+];
+
+function TournamentIIResults() {
+  const [formatOpen, setFormatOpen] = useState(false);
+
+  return (
+    <>
+      <div className="tour-page-head">
+        <h1 className="tour-page-title">ტურნირი II</h1>
+        <span className="tour-page-tag">შედეგები</span>
+      </div>
+      <div className="meta" style={{ marginBottom: 16 }}>
+        <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
+          <PinIcon />
+          {VENUE} · {EVENT_TIME} · 21 დეკემბერი 2026 · 4 რაუნდი · მაქსიმუმ 60 ქულა
+        </a>
+      </div>
+
+      <div className="stat s3">
+        <div><small>გუნდი</small><b>7</b></div>
+        <div><small>რაუნდი</small><b>4</b></div>
+        <div><small>მაქს. ქულა</small><b>60</b></div>
+      </div>
+
+      <details
+        className="card"
+        open={formatOpen}
+        onToggle={(e) => setFormatOpen(e.currentTarget.open)}
+        style={{ padding: 0, marginBottom: 16 }}
+      >
+        <summary style={{ minHeight: 58, padding: '12px 18px' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+            <FormatIcon />
+            <span>ფორმატი</span>
+          </span>
+          <span className="cv" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></svg>
+          </span>
+        </summary>
+        <div className="in" style={{ paddingTop: 4 }}>
+          {T2_ROUNDS.map(([n, t, d]) => (
+            <div className="it" key={n}>
+              <div className="sq">{n}</div>
+              <div><b>{t}</b><small>{d}</small></div>
+            </div>
+          ))}
+          <div className="mx">მაქსიმალური ქულა: 60</div>
+        </div>
+      </details>
+
+      <div className="card">
+        <h2>საბოლოო ცხრილი</h2>
+        {T2_TEAMS.map((t) => (
+          <Link className="tr" key={t.k} to={`/team/t2-${t.k}`}>
+            <div className={`sq ${t.k === 1 ? 'g1' : t.k === 2 ? 'g2c' : t.k === 3 ? 'g3' : ''}`}>
+              {t.k}
+            </div>
+            <div className="n">
+              <b>{t.n}</b>
+              <small>
+                ვინ ვარ მე?: {t.r1}/10 · VAR-ის რაუნდი: {t.r2}/12 · დროის მანქანა: {t.r3}/12 · ფსონები: {t.r4}
+              </small>
+            </div>
+            <div className="s">
+              <b>{t.s}/60</b>
+              <small>საშ. {t.avg} · {t.pct}</small>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      <div className="card mt">
+        <h2>სტატისტიკა</h2>
+        <div className="stat">
+          <div><small>საშუალო ქულა</small><b>29.43</b></div>
+          <div><small>უმაღლესი ქულა</small><b>41</b></div>
+          <div><small>მედიანა</small><b>30</b></div>
+          <div><small>სხვაობა (1-ლი vs ბოლო)</small><b>26</b></div>
+        </div>
+        <div className="stat-box">
+          <div className="stat-box-hd">რაუნდების საშუალო ქულები</div>
+          <div className="stat">
+            <div><small>ვინ ვარ მე?</small><b>6.14 / 10</b></div>
+            <div><small>VAR-ის რაუნდი</small><b>7.29 / 12</b></div>
+            <div><small>დროის მანქანა</small><b>7.43 / 12</b></div>
+            <div><small>ფსონების რაუნდი</small><b>8.57</b></div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function TournamentIResults() {
+  const [formatOpen, setFormatOpen] = useState(false);
+
+  return (
+    <>
+      <div className="tour-page-head">
+        <h1 className="tour-page-title">ტურნირი I</h1>
+        <span className="tour-page-tag">შედეგები</span>
+      </div>
+      <div className="meta" style={{ marginBottom: 16 }}>
+        <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
+          <PinIcon />
+          {VENUE} · 20:30 · 30 ნოემბერი 2026 · 4 რაუნდი · მაქსიმუმ 45 ქულა
+        </a>
+      </div>
+
+      <div className="stat s3">
+        <div><small>გუნდი</small><b>{TEAMS.length}</b></div>
+        <div><small>რაუნდი</small><b>4</b></div>
+        <div><small>მაქს. ქულა</small><b>45</b></div>
+      </div>
+
+      <details
+        className="card"
+        open={formatOpen}
+        onToggle={(e) => setFormatOpen(e.currentTarget.open)}
+        style={{ padding: 0, marginBottom: 16 }}
+      >
+        <summary style={{ minHeight: 58, padding: '12px 18px' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+            <FormatIcon />
+            <span>ფორმატი</span>
+          </span>
+          <span className="cv" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></svg>
+          </span>
+        </summary>
+        <div className="in" style={{ paddingTop: 4 }}>
+          {T1_ROUNDS.map(([n, t, d]) => (
+            <div className="it" key={n}>
+              <div className="sq">{n}</div>
+              <div><b>{t}</b><small>{d}</small></div>
+            </div>
+          ))}
+          <div className="mx">მაქსიმალური ქულა: 45</div>
+        </div>
+      </details>
+
+      <div className="card">
+        <h2>საბოლოო ცხრილი</h2>
+        {TEAMS.map((t) => (
+          <Link className="tr" key={t.k} to={`/team/${t.k}`}>
+            <div className={`sq ${t.k === 1 ? 'g1' : t.k === 2 ? 'g2c' : t.k === 3 ? 'g3' : ''}`}>
+              {t.k}
+            </div>
+            <div className="n">
+              <b>{t.n}</b>
+              <small>{t.r.map((x, i) => `R${i + 1}: ${x}`).join(' · ')}</small>
+            </div>
+            <div className="s">
+              <b>{t.s}/45</b>
+              <small>{t.p}%</small>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </>
+  );
+}
 
 export default function TournamentResults() {
   const { tournamentId } = useParams();
-  const isT2 = tournamentId !== 't1';
-
-  const [toggleCount, setToggleCount] = useState(0);
-  const wrapRef = useRef(null);
-  const anchorRef = useRef(null);
-
-  const mean = avg(TEAMS.map((t) => t.s));
-  const t2Mean = avg(T2_TEAMS.map((t) => t.s));
-
-  useLayoutEffect(() => {
-    const snap = anchorRef.current;
-    if (!snap) return;
-    anchorRef.current = null;
-
-    const el = wrapRef.current;
-    if (!el) return;
-
-    const afterTop = el.getBoundingClientRect().top;
-    const diff = afterTop - snap.top;
-    if (Math.abs(diff) > 1) {
-      const html = document.documentElement;
-      const prevBehavior = html.style.scrollBehavior;
-      html.style.scrollBehavior = 'auto';
-      window.scrollBy(0, diff);
-      html.style.scrollBehavior = prevBehavior;
-    }
-  }, [toggleCount]);
-
-  const lockScrollOnToggle = (e) => {
-    const hd = e.target.closest('.acc-hd, button, summary');
-    if (!hd || hd.closest('.fmt-acc')) return;
-    const el = wrapRef.current;
-    if (!el) return;
-    anchorRef.current = { top: el.getBoundingClientRect().top };
-    setToggleCount((c) => c + 1);
-  };
+  const key = tournamentId === 't1' ? 't1' : 't2';
 
   return (
     <section className="pg on tournaments-pg">
       <div className="tb">
         <Link className="btn g" to="/tournament">← ტურნირები</Link>
-        <Link className="btn o" to={`/tournament/${isT2 ? 't2' : 't1'}/photos`}>
+        <Link className="btn g" to={`/tournament/${key}/photos`}>
           ფოტოები
         </Link>
       </div>
 
-      <div ref={wrapRef} className="tour-wrap" onClickCapture={lockScrollOnToggle}>
-        {isT2 ? (
-          <>
-            <h1>ტურნირი II — შედეგები</h1>
-            <div className="pin" style={{ margin: '8px 0 12px' }}>
-              <Pin />PUB 44 · {EVENT_TIME} · 21 დეკემბერი 2026 · 4 რაუნდი · მაქსიმუმ 60 ქულა
-            </div>
-
-            <div className="fmt-acc">
-              <Accordion title="📋 ფორმატი">
-                <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="it"><span className="sq">2</span><span><b>VAR-ის ჯიხური</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="br">შესვენება</div>
-                <div className="it"><span className="sq">3</span><span><b>სატიტულო გზა</b><small>10 კითხვა | ზოგადი კითხვა სპორტზე | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="it"><span className="sq">4</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი (გაიხსნება 3 კითხვა თანმიმდევრულად: რთული, საშუალო, მარტივი სირთულის) | 3/2/1 ქულიანი; დრო თითოეულზე 15 წამი</small></span></div>
-                <div className="mx">ქულების მაქსიმალური რაოდენობა - 60</div>
-              </Accordion>
-            </div>
-
-            {T2_TEAMS.map((t) => (
-              <Link className="tr" to={`/team/${slugToTeamId(t.n)}`} key={t.n}>
-                <span className={`sq ${medal(t.k)}`}>{t.k}</span>
-                <span className="n">
-                  <b>{t.n}</b>
-                  <small>
-                    ვინ ვარ მე?: {t.r[0]}/10 · VAR-ის ჯიხური: {t.r[1]}/10 · სატიტულო გზა: {t.r[2]}/10 · ჰეთ-თრიკი: {t.r[3]}/30
-                    {t.bonus ? ` · ბონუსი +${t.bonus}` : ''}
-                  </small>
-                </span>
-                <span className="s">
-                  <b>{t.s}/60</b>
-                  <small>საშ. {f1(t.s / 4)} · {((t.s / 60) * 100).toFixed(1)}%</small>
-                </span>
-              </Link>
-            ))}
-
-            <div className="stat-box">
-              <div className="stat-box-hd">ტურნირის სტატისტიკა</div>
-              <div className="stat">
-                <Stat a="საშუალო ქულა" b={`${f1(t2Mean)} / 60`} />
-                <Stat a="ეფექტურობა" b={`${((t2Mean / 60) * 100).toFixed(1)}%`} />
-                <Stat a="საშ. რაუნდში" b={f1(t2Mean / 4)} />
-                {T2_ROUNDS.map((r, i) => (
-                  <Stat key={r[0]} a={r[0]} b={f1(avg(T2_TEAMS.map((t) => t.r[i])))} />
-                ))}
-              </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <h1>ტურნირი I — შედეგები</h1>
-            <div className="pin" style={{ margin: '8px 0 12px' }}>
-              <Pin />PUB 44 · 30 ნოემბერი 2026 · 4 რაუნდი · მაქსიმუმ 45 ქულა
-            </div>
-
-            <div className="fmt-acc">
-              <Accordion title="📋 ფორმატი">
-                <div className="it"><span className="sq">1</span><span><b>ვინ ვარ მე?</b><small>10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="it"><span className="sq">2</span><span><b>VAR</b><small>10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="br">შესვენება</div>
-                <div className="it"><span className="sq">3</span><span><b>ჰეთ-თრიკი</b><small>10 კითხვა | მინიშნების რაუნდი | მაქსიმუმ 15 ქულა</small></span></div>
-                <div className="it"><span className="sq">4</span><span><b>საფინალო სასტვენი</b><small>10 კითხვა | ფინალური რაუნდი | 1 წუთი | 1 ქულა</small></span></div>
-                <div className="mx">ქულების მაქსიმალური რაოდენობა - 45</div>
-              </Accordion>
-            </div>
-
-            {TEAMS.map((t) => (
-              <Link className="tr" to={`/team/${t.k}`} key={t.k}>
-                <span className={`sq ${medal(t.k)}`}>{t.k}</span>
-                <span className="n">
-                  <b>{t.n}</b>
-                  <small>ვინ ვარ მე?: {t.r[0]}/10 · VAR: {t.r[1]}/10 · ჰეთ-თრიკი: {t.r[2]}/15 · სასტვენი: {t.r[3]}/10</small>
-                </span>
-                <span className="s">
-                  <b>{t.s}/45</b>
-                  <small>საშ. {f1(t.s / 4)} · {((t.s / 45) * 100).toFixed(1)}%</small>
-                </span>
-              </Link>
-            ))}
-
-            <div className="stat-box">
-              <div className="stat-box-hd">ტურნირის სტატისტიკა</div>
-              <div className="stat">
-                <Stat a="საშუალო ქულა" b={`${f1(mean)} / 45`} />
-                <Stat a="ეფექტურობა" b={`${((mean / 45) * 100).toFixed(1)}%`} />
-                <Stat a="საშ. რაუნდში" b={f1(mean / 4)} />
-                {RN.map((r, i) => (
-                  <Stat key={r[0]} a={r[0]} b={f1(avg(TEAMS.map((t) => t.r[i])))} />
-                ))}
-              </div>
-            </div>
-          </>
-        )}
-      </div>
-
-      <div style={{ marginTop: 16 }}>
-        <a className="btn o" target="_blank" rel="noopener noreferrer" href={LINKS.rules}>
-          SectorHub - დებულება
-        </a>
-      </div>
+      {key === 't1' ? <TournamentIResults /> : <TournamentIIResults />}
     </section>
   );
 }
