@@ -44,16 +44,26 @@ const T1_TEAMS = [
   { k: 9, n: 'Topscorers', r: [1, 3, 6, 2], s: 12, p: 30.0 },
 ];
 
-const T2_ROUNDS = [
-  ['1', 'ვინ ვარ მე?', '10 კითხვა · მაქს. 10 ქულა'],
-  ['2', 'VAR-ის ჯიხური', '10 კითხვა · მაქს. 10 ქულა'],
-  ['3', 'სატიტულო გზა', '10 კითხვა · მაქს. 10 ქულა'],
-  ['4', 'ჰეთ-თრიკი', '10 კითხვა · მაქს. 30 ქულა'],
+const T2_ROUNDS_BEFORE_BREAK = [
+  ['1', 'ვინ ვარ მე?', '10 კითხვა | გამოიცანი სპორტსმენი | 1 წუთი | 1 ქულა'],
+  ['2', 'VAR-ის ჯიხური', '10 კითხვა | ფოტო რაუნდი | 1 წუთი | 1 ქულა'],
 ];
 
-const T1_ROUNDS = [
+const T2_ROUNDS_AFTER_BREAK = [
+  ['3', 'სატიტულო გზა', '10 კითხვა | ზოგადი კითხვა სპორტზე | 1 წუთი | 1 ქულა'],
+  [
+    '4',
+    'ჰეთ თრიკი',
+    '10 კითხვა | მინიშნების რაუნდი (გაიხსნება 3 კითხვა თანმიმდევრულად: რთული, საშუალო, მარტივი სირთულის) | 3/2/1 ქულიანი; დრო თითოეულზე 15 წამი',
+  ],
+];
+
+const T1_ROUNDS_BEFORE_BREAK = [
   ['1', 'ვინ ვარ მე?', '10 კითხვა · მაქს. 10 ქულა'],
   ['2', 'VAR', '10 კითხვა · მაქს. 10 ქულა'],
+];
+
+const T1_ROUNDS_AFTER_BREAK = [
   ['3', 'ჰეთ-თრიკი', '5 კითხვა · მაქს. 10 ქულა'],
   ['4', 'საფინალო სასტვენი', '10 კითხვა · მაქს. 10 ქულა'],
 ];
@@ -63,14 +73,13 @@ function TournamentIIResults() {
 
   return (
     <>
-      <div className="tour-page-head">
-        <h1 className="tour-page-title">ტურნირი II</h1>
-        <span className="tour-page-tag">შედეგები</span>
-      </div>
+      <h1 className="tour-page-title" style={{ marginBottom: 10 }}>
+        ტურნირი II — შედეგები
+      </h1>
       <div className="meta" style={{ marginBottom: 16 }}>
         <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
           <PinIcon />
-          21 დეკემბერი · 2026 · {EVENT_TIME} · PUB 44, მიხეილ ზანდუკელის ქ. 22
+          21 დეკემბერი · 2026 · {EVENT_TIME} · PUB 44
         </a>
       </div>
 
@@ -90,13 +99,20 @@ function TournamentIIResults() {
           </span>
         </summary>
         <div className="in" style={{ paddingTop: 4 }}>
-          {T2_ROUNDS.map(([n, t, d]) => (
+          {T2_ROUNDS_BEFORE_BREAK.map(([n, t, d]) => (
             <div className="it" key={n}>
               <div className="sq">{n}</div>
               <div><b>{t}</b><small>{d}</small></div>
             </div>
           ))}
-          <div className="mx">მაქსიმალური ქულა: 60</div>
+          <div className="br">შესვენება</div>
+          {T2_ROUNDS_AFTER_BREAK.map(([n, t, d]) => (
+            <div className="it" key={n}>
+              <div className="sq">{n}</div>
+              <div><b>{t}</b><small>{d}</small></div>
+            </div>
+          ))}
+          <div className="mx">ქულების მაქსიმალური რაოდენობა - 60</div>
         </div>
       </details>
 
@@ -110,7 +126,7 @@ function TournamentIIResults() {
             <div className="n">
               <b>{t.n}</b>
               <small>
-                ვინ ვარ მე?: {t.r1} · VAR-ის ჯიხური: {t.r2} · სატიტულო გზა: {t.r3} · ჰეთ-თრიკი: {t.r4}
+                ვინ ვარ მე?: {t.r1} · VAR-ის ჯიხური: {t.r2} · სატიტულო გზა: {t.r3} · ჰეთ თრიკი: {t.r4}
               </small>
             </div>
             <div className="s">
@@ -129,14 +145,13 @@ function TournamentIResults() {
 
   return (
     <>
-      <div className="tour-page-head">
-        <h1 className="tour-page-title">ტურნირი I</h1>
-        <span className="tour-page-tag">შედეგები</span>
-      </div>
+      <h1 className="tour-page-title" style={{ marginBottom: 10 }}>
+        ტურნირი I — შედეგები
+      </h1>
       <div className="meta" style={{ marginBottom: 16 }}>
         <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
           <PinIcon />
-          30 ნოემბერი · 2026 · 20:30 · PUB 44, მიხეილ ზანდუკელის ქ. 22
+          30 ნოემბერი · 2026 · 20:30 · PUB 44
         </a>
       </div>
 
@@ -156,7 +171,14 @@ function TournamentIResults() {
           </span>
         </summary>
         <div className="in" style={{ paddingTop: 4 }}>
-          {T1_ROUNDS.map(([n, t, d]) => (
+          {T1_ROUNDS_BEFORE_BREAK.map(([n, t, d]) => (
+            <div className="it" key={n}>
+              <div className="sq">{n}</div>
+              <div><b>{t}</b><small>{d}</small></div>
+            </div>
+          ))}
+          <div className="br">შესვენება</div>
+          {T1_ROUNDS_AFTER_BREAK.map(([n, t, d]) => (
             <div className="it" key={n}>
               <div className="sq">{n}</div>
               <div><b>{t}</b><small>{d}</small></div>
