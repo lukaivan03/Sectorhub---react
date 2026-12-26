@@ -213,10 +213,15 @@ details[open] .gal-title-badge:not(.is-sm){background:none;color:var(--snow);bor
 .tour-card-meta h2{margin:0 0 6px;font-size:clamp(22px,5.6vw,30px);font-weight:800;color:var(--snow)}
 .tour-card-meta p{color:var(--mut);font-size:14.5px;line-height:1.45}
 .tour-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tour-card-actions .tour-results-btn{background:var(--ink2);color:var(--snow);border:1.5px solid var(--lime)}
-.tour-card-actions .tour-results-btn:hover{background:rgba(198,255,46,.12);border-color:var(--lime)}
+.tour-results-btn{background:var(--ink2);color:var(--snow);border:1.5px solid var(--lime)}
+.tour-results-btn:hover{background:rgba(198,255,46,.12);border-color:var(--lime)}
 .tour-card-actions .btn.g{background:var(--ink);border-color:var(--line);color:var(--snow)}
 .tour-card-actions .btn.g:hover{border-color:var(--lime);color:var(--lime)}
+
+/* Single tournament subpage header (Results / Photos on one line) */
+.tour-page-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;min-width:0}
+.tour-page-title{margin:0;font-weight:800;line-height:1.15;letter-spacing:-.02em;font-size:clamp(19px,5.1vw,38px);white-space:nowrap;min-width:0}
+.tour-page-tag{flex:none;color:var(--lime);font:800 clamp(16px,4.3vw,26px)/1.15 'Noto Sans Georgian',Poppins;white-space:nowrap}
 
 /* Tournaments page */
 .tournaments-pg,.tournaments-pg details,.tournaments-pg .in{overflow-anchor:none}
