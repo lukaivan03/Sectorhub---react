@@ -1,7 +1,7 @@
-    import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { TEAMS, RN } from '../data.js';
-import { Wordmark } from './Icons.jsx';
+import { Wordmark, TeamIcon, PlayerIcon } from './Icons.jsx';
 import logo from '../../logo.png';
 
 const T2_ROUNDS = [
@@ -248,6 +248,12 @@ export default function Header() {
     });
   };
 
+  const renderResultIcon = (kind) => {
+    if (kind === 'გუნდი') return <TeamIcon size={18} />;
+    if (kind === 'მოთამაშე') return <PlayerIcon size={18} />;
+    return null;
+  };
+
   return (
     <header ref={headerRef}>
       <div className="w hb">
@@ -332,7 +338,10 @@ export default function Header() {
                     onClick={() => setQuery('')}
                   >
                     <span className="pop-result-main">
-                      <b>{item.title}</b>
+                      <span className="pop-result-title">
+                        {renderResultIcon(item.kind)}
+                        <b>{item.title}</b>
+                      </span>
                       <small>{item.meta}</small>
                     </span>
                     <span className="pop-kind">{item.kind}</span>
