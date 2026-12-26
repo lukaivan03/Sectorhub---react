@@ -7,7 +7,7 @@ body{background:var(--ink);color:var(--snow);font:400 16px/1.55 'Noto Sans Georg
 a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
 .w{max-width:1152px;margin:auto;padding:0 16px}
 
-/* Header: ზემოთ ლოგო + ლუპა + რეგისტრაცია, ქვემოთ 5 ლინკი ერთ ხაზზე */
+/* Header: ზემოთ ლოგო + ლუპა + რეგისტრაცია, ქვემოთ 4 ლინკი ერთ ხაზზე */
 header{position:sticky;top:0;left:0;right:0;width:100%;z-index:40;background:rgba(11,18,32,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);transform:none}
 .hb{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;min-height:60px;padding-top:8px;padding-bottom:8px;min-width:0}
 .lg{order:1;display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700;white-space:nowrap;margin-right:auto;min-height:42px}
@@ -23,10 +23,10 @@ header{position:sticky;top:0;left:0;right:0;width:100%;z-index:40;background:rgb
 .hb > .hd-reg:hover,
 .hb .hd-right .hd-reg:hover{background:rgba(198,255,46,.12)}
 
-/* Second row: 5 clean links on one compact line on mobile */
-.sub-nav{order:3;width:100%;max-width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 0 4px;overflow-x:auto;scrollbar-width:none}
+/* Second row: 4 clean links on one line on mobile */
+.sub-nav{order:3;width:100%;max-width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 4px;overflow-x:auto;scrollbar-width:none}
 .sub-nav::-webkit-scrollbar{display:none}
-.sub-nav a{position:relative;display:inline-flex;align-items:center;min-height:32px;padding:0;border:0;background:none;font-size:11.5px;font-weight:600;color:var(--soft);white-space:nowrap;flex:0 0 auto;transition:color .15s}
+.sub-nav a{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:0;border:0;background:none;font-size:clamp(12.5px,3.65vw,15px);font-weight:700;letter-spacing:-.01em;color:var(--soft);white-space:nowrap;flex:0 0 auto;transition:color .15s}
 .sub-nav a:hover,.sub-nav a.on{color:var(--snow)}
 .sub-nav a.on::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:2.5px;border-radius:2px;background:var(--lime)}
 .nav-desktop-extra{display:contents}
@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(36px + env(safe-area
 /* About page centered media slots */
 .about-card{max-width:780px;margin:0 auto}
 .about-card h1{display:flex;flex-direction:column;align-items:center;text-align:center}
-.about-card h1::after{content:'';display:block;width:64px;height:2.5px;border-radius:2px;background:var(--lime);margin-top:10px}
+.about-card h1::after{content:'';display:block;width:64px;height:2.5px;border-radius:2px;background:var(--line);margin-top:10px}
 .about-p{color:var(--soft);font-size:clamp(15.5px,4.2vw,17.5px);line-height:1.75;margin-bottom:16px}
 .about-lead{color:var(--snow);font-weight:600;margin-bottom:20px}
 .about-media{width:100%;max-width:620px;margin:12px auto 24px}
@@ -214,6 +214,8 @@ details[open] .gal-title-badge:not(.is-sm){background:none;color:var(--snow);bor
 .tour-card-meta h2{margin:0 0 6px;font-size:clamp(22px,5.6vw,30px);font-weight:800;color:var(--snow)}
 .tour-card-meta p{color:var(--mut);font-size:14.5px;line-height:1.45}
 .tour-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tour-card-actions .tour-results-btn{background:var(--ink2);color:var(--snow);border:1.5px solid var(--lime)}
+.tour-card-actions .tour-results-btn:hover{background:rgba(198,255,46,.12);border-color:var(--lime)}
 .tour-card-actions .btn.g{background:var(--ink);border-color:var(--line);color:var(--snow)}
 .tour-card-actions .btn.g:hover{border-color:var(--lime);color:var(--lime)}
 
@@ -251,8 +253,8 @@ details[open] .gal-title-badge:not(.is-sm){background:none;color:var(--snow);bor
 .lg{margin-right:0;font-size:22px}.lg img{width:34px;height:34px}
 .hd-right{order:3;margin-left:0}
 .hd-reg{min-height:38px;padding:0 16px;font-size:13.5px}
-.sub-nav{order:2;width:auto;flex:1;justify-content:center;gap:22px;padding:0;overflow:visible}
-.sub-nav a{font-size:14px;min-height:36px}
+.sub-nav{order:2;width:auto;flex:1;justify-content:center;gap:28px;padding:0;overflow:visible}
+.sub-nav a{font-size:17px;min-height:40px}
 .nav-desktop-extra{display:flex;align-items:center;gap:22px}
 .pop-search{left:auto;right:16px;width:420px}
 .btn{font-size:16px}#wm{right:-60px;top:110px;width:480px}
