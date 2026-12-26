@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { EVENT_TIME, VENUE, LINKS } from '../config.js';
+import { EVENT_TIME, LINKS } from '../config.js';
 import { TEAMS } from '../data.js';
 import { FormatIcon } from '../components/Icons.jsx';
 
@@ -126,7 +126,7 @@ function TournamentIIResults() {
       <div className="meta" style={{ marginBottom: 16 }}>
         <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
           <PinIcon />
-          {VENUE} · {EVENT_TIME} · 21 დეკემბერი 2026 · 4 რაუნდი · მაქსიმუმ 60 ქულა
+          PUB 44 · {EVENT_TIME} · 21 დეკემბერი 2026 · 4 რაუნდი · მაქსიმუმ 60 ქულა
         </a>
       </div>
 
@@ -217,7 +217,7 @@ function TournamentIResults() {
       <div className="meta" style={{ marginBottom: 16 }}>
         <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
           <PinIcon />
-          {VENUE} · 20:30 · 30 ნოემბერი 2026 · 4 რაუნდი · მაქსიმუმ 45 ქულა
+          PUB 44 · 20:30 · 30 ნოემბერი 2026 · 4 რაუნდი · მაქსიმუმ 45 ქულა
         </a>
       </div>
 
