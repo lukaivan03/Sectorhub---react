@@ -23,10 +23,9 @@ header{position:sticky;top:0;left:0;right:0;width:100%;z-index:40;background:rgb
 .hb > .hd-reg:hover,
 .hb .hd-right .hd-reg:hover{background:rgba(198,255,46,.12)}
 
-/* Second row: 4 clean links on one line on mobile */
-.sub-nav{order:3;width:100%;max-width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 4px;overflow-x:auto;scrollbar-width:none}
-.sub-nav::-webkit-scrollbar{display:none}
-.sub-nav a{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:0;border:0;background:none;font-size:clamp(12.5px,3.65vw,15px);font-weight:700;letter-spacing:-.01em;color:var(--soft);white-space:nowrap;flex:0 0 auto;transition:color .15s}
+/* Second row: 4 links fixed on one line, no scroll */
+.sub-nav{order:3;width:100%;max-width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:2px 0 4px;overflow:hidden}
+.sub-nav a{position:relative;display:inline-flex;align-items:center;min-height:34px;padding:0;border:0;background:none;font-size:clamp(11.8px,3.25vw,14px);font-weight:700;letter-spacing:-.02em;color:var(--soft);white-space:nowrap;flex:0 0 auto;transition:color .15s}
 .sub-nav a:hover,.sub-nav a.on{color:var(--snow)}
 .sub-nav a.on::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:2.5px;border-radius:2px;background:var(--lime)}
 .nav-desktop-extra{display:contents}
