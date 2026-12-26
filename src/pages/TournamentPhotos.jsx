@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { LINKS } from '../config.js';
 import { supabase } from '../supabase';
 
 const BUCKET = 'gallery';
@@ -7,15 +8,13 @@ const BUCKET = 'gallery';
 const TOURNAMENT_META = {
   t2: {
     albumId: 'dec-21',
-    title: 'ტურნირი II',
-    tag: 'ფოტოები',
-    date: '21 დეკემბერი · 2026 · 20:30 · PUB 44, მიხეილ ზანდუკელის ქ. 22',
+    title: 'ტურნირი II — ფოტოები',
+    date: '21 დეკემბერი · 2026 · 20:30 · PUB 44',
   },
   t1: {
     albumId: 'nov-30',
-    title: 'ტურნირი I',
-    tag: 'ფოტოები',
-    date: '30 ნოემბერი · 2026 · 20:30 · PUB 44, მიხეილ ზანდუკელის ქ. 22',
+    title: 'ტურნირი I — ფოტოები',
+    date: '30 ნოემბერი · 2026 · 20:30 · PUB 44',
   },
 };
 
@@ -168,16 +167,19 @@ export default function TournamentPhotos() {
     <section className="w pg on gallery-pg">
       <div className="tb">
         <Link className="btn g" to="/tournament">← ტურნირები</Link>
-        <Link className="btn tour-results-btn" to={`/tournament/${key}/results`}>
+        <Link className="btn g" to={`/tournament/${key}/results`}>
           შედეგები
         </Link>
       </div>
 
-      <div className="tour-page-head">
-        <h1 className="tour-page-title">{meta.title}</h1>
-        <span className="tour-page-tag">{meta.tag}</span>
+      <h1 className="tour-page-title" style={{ marginBottom: 10 }}>
+        {meta.title}
+      </h1>
+      <div className="meta" style={{ marginBottom: 16 }}>
+        <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
+          {meta.date}
+        </a>
       </div>
-      <p className="about-p">{meta.date}</p>
 
       {loading ? (
         <div className="gal-grid">
@@ -218,7 +220,7 @@ export default function TournamentPhotos() {
           <div className="lb-shell" onClick={(e) => e.stopPropagation()}>
             <div className="lb-top">
               <div className="lb-meta">
-                <b>{meta.title} — {meta.tag}</b>
+                <b>{meta.title}</b>
                 <span>{activeIndex + 1} / {photos.length}</span>
               </div>
               <div className="lb-actions">
