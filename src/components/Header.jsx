@@ -287,9 +287,6 @@ export default function Header() {
           <Link to="/championship" className={on(pathname === '/championship')} onClick={() => handleNavAction('/championship')}>
             ჩემპიონატი
           </Link>
-          <Link to="/gallery" className={on(pathname === '/gallery')} onClick={() => handleNavAction('/gallery')}>
-            გალერეა
-          </Link>
           <Link to="/about" className={on(pathname === '/about')} onClick={() => handleNavAction('/about')}>
             ჩვენს შესახებ
           </Link>
