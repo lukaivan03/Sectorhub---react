@@ -29,7 +29,7 @@ export default function Tournament() {
               <p>{t.meta}</p>
             </div>
             <div className="tour-card-actions">
-              <Link className="btn" to={`/tournament/${t.id}/results`}>
+              <Link className="btn tour-results-btn" to={`/tournament/${t.id}/results`}>
                 შედეგები
               </Link>
               <Link className="btn g" to={`/tournament/${t.id}/photos`}>
