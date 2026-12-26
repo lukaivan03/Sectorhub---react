@@ -1,15 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { TEAMS, RN } from '../data.js';
+import { TEAMS } from '../data.js';
 import { Wordmark, TeamIcon, PlayerIcon } from './Icons.jsx';
 import logo from '../../logo.png';
-
-const T2_ROUNDS = [
-  ['ვინ ვარ მე?', 10],
-  ['VAR-ის ჯიხური', 10],
-  ['სატიტულო გზა', 10],
-  ['ჰეთ-თრიკი', 30],
-];
 
 const T2_TEAMS = [
   { k: 1, n: 'კატენაჩო', s: 41 },
@@ -160,16 +153,6 @@ export default function Header() {
       { id: 'tour-2', title: 'ტურნირი II', kind: 'ტურნირი', meta: '21 დეკემბერი 2026', to: '/tournament' }
     );
 
-    [...RN, ...T2_ROUNDS].forEach(([rName, pts], idx) => {
-      items.push({
-        id: `round-${idx}-${rName}`,
-        title: rName,
-        kind: 'რაუნდი',
-        meta: `${pts} ქულა`,
-        to: '/tournament',
-      });
-    });
-
     return items;
   }, []);
 
@@ -196,9 +179,7 @@ export default function Header() {
           ? 0
           : item.kind === 'მოთამაშე'
           ? 1
-          : item.kind === 'ტურნირი'
-          ? 2
-          : 3;
+          : 2;
 
       return { item, rank, kindOrder, title };
     };
