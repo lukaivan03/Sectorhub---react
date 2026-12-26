@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EVENT_TIME, LINKS } from '../config.js';
-import { TEAMS } from '../data.js';
 
 function PinIcon() {
   return (
@@ -31,10 +30,10 @@ const T2_TEAMS = [
     avg: '10.25',
     pct: '68.3%',
     r1: 8,
-    r2: 11,
-    r3: 11,
-    r4: 11,
-    note: '4/4 რაუნდში ლიდერთა ჯგუფში · საუკეთესო შედეგი VAR-ის რაუნდში',
+    r2: 9,
+    r3: 3,
+    r4: 20,
+    note: '4/4 რაუნდში ლიდერთა ჯგუფში · საუკეთესო შედეგი ჰეთ-თრიკში',
   },
   {
     k: 2,
@@ -43,10 +42,10 @@ const T2_TEAMS = [
     avg: '10.00',
     pct: '66.7%',
     r1: 7,
-    r2: 11,
-    r3: 11,
-    r4: 11,
-    note: 'სტაბილური ტემპი ბოლო სამ რაუნდში · მხოლოდ 1 ქულით ჩამორჩა პირველ ადგილს',
+    r2: 7,
+    r3: 7,
+    r4: 19,
+    note: 'სტაბილური ტემპი · მხოლოდ 1 ქულით ჩამორჩა პირველ ადგილს',
   },
   {
     k: 3,
@@ -55,10 +54,10 @@ const T2_TEAMS = [
     avg: '9.75',
     pct: '65.0%',
     r1: 8,
-    r2: 11,
-    r3: 11,
-    r4: 9,
-    note: 'პოდიუმის ადგილი · ძლიერი მე-2 და მე-3 რაუნდები',
+    r2: 8,
+    r3: 5,
+    r4: 18,
+    note: 'პოდიუმის ადგილი · ძლიერი სტარტი და ფინიში',
   },
   {
     k: 4,
@@ -67,9 +66,9 @@ const T2_TEAMS = [
     avg: '7.50',
     pct: '50.0%',
     r1: 6,
-    r2: 9,
-    r3: 8,
-    r4: 7,
+    r2: 6,
+    r3: 5,
+    r4: 13,
     note: 'ზუსტად 50% მაქსიმალური ქულის',
   },
   {
@@ -78,11 +77,11 @@ const T2_TEAMS = [
     s: 19,
     avg: '4.75',
     pct: '31.7%',
-    r1: 6,
-    r2: 2,
+    r1: 1,
+    r2: 5,
     r3: 5,
-    r4: 6,
-    note: 'სადებიუტო ტურნირი',
+    r4: 8,
+    note: 'პროგრესი ბოლო რაუნდებში',
   },
   {
     k: 6,
@@ -90,11 +89,11 @@ const T2_TEAMS = [
     s: 17,
     avg: '4.25',
     pct: '28.3%',
-    r1: 3,
-    r2: 3,
-    r3: 6,
+    r1: 4,
+    r2: 4,
+    r3: 4,
     r4: 5,
-    note: 'პროგრესი მეორე ნახევარში',
+    note: 'თანაბარი ტემპი პირველ სამ რაუნდში',
   },
   {
     k: 7,
@@ -104,24 +103,36 @@ const T2_TEAMS = [
     pct: '25.0%',
     r1: 4,
     r2: 4,
-    r3: 3,
-    r4: 4,
+    r3: 5,
+    r4: 2,
     note: 'სადებიუტო ტურნირი',
   },
 ];
 
+const T1_TEAMS = [
+  { k: 1, n: 'კატენაჩო', r: [10, 4, 9, 6], s: 29, p: 72.5 },
+  { k: 2, n: 'გარი ჰარისი', r: [8, 4, 9, 7], s: 28, p: 70.0 },
+  { k: 3, n: 'AFC Richmond', r: [8, 5, 6, 8], s: 27, p: 67.5 },
+  { k: 4, n: 'კაიზერსლაუტერნი', r: [5, 4, 5, 7], s: 21, p: 52.5 },
+  { k: 5, n: 'Grape Village Warriors', r: [7, 3, 6, 2], s: 18, p: 45.0 },
+  { k: 6, n: 'Fc Lone', r: [3, 5, 4, 5], s: 17, p: 42.5 },
+  { k: 7, n: 'ლოს სანტოსი', r: [6, 3, 1, 6], s: 16, p: 40.0 },
+  { k: 8, n: "Class of '27", r: [4, 5, 3, 3], s: 15, p: 37.5 },
+  { k: 9, n: 'Topscorers', r: [1, 3, 6, 2], s: 12, p: 30.0 },
+];
+
 const T2_ROUNDS = [
-  ['1', 'ვინ ვარ მე?', '10 კითხვა · მაქს. 10 ქულა · 1 ქულა თითოზე'],
-  ['2', 'VAR-ის რაუნდი', '12 კითხვა · მაქს. 12 ქულა · 1 ქულა თითოზე'],
-  ['3', 'დროის მანქანა', '12 კითხვა · მაქს. 12 ქულა · 1 ქულა თითოზე'],
-  ['4', 'ფსონების რაუნდი', '13 კითხვა · მაქს. 26 ქულა · ფსონი 1-დან 2-მდე'],
+  ['1', 'ვინ ვარ მე?', '10 კითხვა · მაქს. 10 ქულა'],
+  ['2', 'VAR-ის ჯიხური', '10 კითხვა · მაქს. 10 ქულა'],
+  ['3', 'სატიტულო გზა', '10 კითხვა · მაქს. 10 ქულა'],
+  ['4', 'ჰეთ-თრიკი', '10 კითხვა · მაქს. 30 ქულა'],
 ];
 
 const T1_ROUNDS = [
-  ['1', 'ბლიცი', '10 კითხვა · მაქს. 10 ქულა'],
-  ['2', 'ლოგოები და ფორმები', '10 კითხვა · მაქს. 10 ქულა'],
-  ['3', 'მედია რაუნდი', '10 კითხვა · მაქს. 10 ქულა'],
-  ['4', 'კაპიტნების რაუნდი', '15 კითხვა · მაქს. 15 ქულა'],
+  ['1', 'ვინ ვარ მე?', '10 კითხვა · მაქს. 10 ქულა'],
+  ['2', 'VAR', '10 კითხვა · მაქს. 10 ქულა'],
+  ['3', 'ჰეთ-თრიკი', '5 კითხვა · მაქს. 10 ქულა'],
+  ['4', 'საფინალო სასტვენი', '10 კითხვა · მაქს. 10 ქულა'],
 ];
 
 function TournamentIIResults() {
@@ -141,7 +152,7 @@ function TournamentIIResults() {
       </div>
 
       <div className="stat s3">
-        <div><small>გუნდი</small><b>7</b></div>
+        <div><small>გუნდი</small><b>{T2_TEAMS.length}</b></div>
         <div><small>რაუნდი</small><b>4</b></div>
         <div><small>მაქს. ქულა</small><b>60</b></div>
       </div>
@@ -182,7 +193,7 @@ function TournamentIIResults() {
             <div className="n">
               <b>{t.n}</b>
               <small>
-                ვინ ვარ მე?: {t.r1}/10 · VAR-ის რაუნდი: {t.r2}/12 · დროის მანქანა: {t.r3}/12 · ფსონები: {t.r4}
+                ვინ ვარ მე?: {t.r1} · VAR-ის ჯიხური: {t.r2} · სატიტულო გზა: {t.r3} · ჰეთ-თრიკი: {t.r4}
               </small>
             </div>
             <div className="s">
@@ -196,7 +207,7 @@ function TournamentIIResults() {
       <div className="card mt">
         <h2>სტატისტიკა</h2>
         <div className="stat">
-          <div><small>საშუალო ქულა</small><b>29.43</b></div>
+          <div><small>საშუალო ქულა</small><b>28.71</b></div>
           <div><small>უმაღლესი ქულა</small><b>41</b></div>
           <div><small>მედიანა</small><b>30</b></div>
           <div><small>სხვაობა (1-ლი vs ბოლო)</small><b>26</b></div>
@@ -204,10 +215,10 @@ function TournamentIIResults() {
         <div className="stat-box">
           <div className="stat-box-hd">რაუნდების საშუალო ქულები</div>
           <div className="stat">
-            <div><small>ვინ ვარ მე?</small><b>6.14 / 10</b></div>
-            <div><small>VAR-ის რაუნდი</small><b>7.29 / 12</b></div>
-            <div><small>დროის მანქანა</small><b>7.43 / 12</b></div>
-            <div><small>ფსონების რაუნდი</small><b>8.57</b></div>
+            <div><small>ვინ ვარ მე?</small><b>5.43</b></div>
+            <div><small>VAR-ის ჯიხური</small><b>6.14</b></div>
+            <div><small>სატიტულო გზა</small><b>4.86</b></div>
+            <div><small>ჰეთ-თრიკი</small><b>12.14</b></div>
           </div>
         </div>
       </div>
@@ -227,14 +238,14 @@ function TournamentIResults() {
       <div className="meta" style={{ marginBottom: 16 }}>
         <a className="pin" target="_blank" rel="noopener noreferrer" href={LINKS.map}>
           <PinIcon />
-          PUB 44 · 20:30 · 30 ნოემბერი 2026 · 4 რაუნდი · მაქსიმუმ 45 ქულა
+          PUB 44 · 20:30 · 30 ნოემბერი 2026 · 4 რაუნდი · მაქსიმუმ 40 ქულა
         </a>
       </div>
 
       <div className="stat s3">
-        <div><small>გუნდი</small><b>{TEAMS.length}</b></div>
+        <div><small>გუნდი</small><b>{T1_TEAMS.length}</b></div>
         <div><small>რაუნდი</small><b>4</b></div>
-        <div><small>მაქს. ქულა</small><b>45</b></div>
+        <div><small>მაქს. ქულა</small><b>40</b></div>
       </div>
 
       <details
@@ -259,13 +270,13 @@ function TournamentIResults() {
               <div><b>{t}</b><small>{d}</small></div>
             </div>
           ))}
-          <div className="mx">მაქსიმალური ქულა: 45</div>
+          <div className="mx">მაქსიმალური ქულა: 40</div>
         </div>
       </details>
 
       <div className="card">
         <h2>საბოლოო ცხრილი</h2>
-        {TEAMS.map((t) => (
+        {T1_TEAMS.map((t) => (
           <Link className="tr" key={t.k} to={`/team/${t.k}`}>
             <div className={`sq ${t.k === 1 ? 'g1' : t.k === 2 ? 'g2c' : t.k === 3 ? 'g3' : ''}`}>
               {t.k}
@@ -275,7 +286,7 @@ function TournamentIResults() {
               <small>{t.r.map((x, i) => `R${i + 1}: ${x}`).join(' · ')}</small>
             </div>
             <div className="s">
-              <b>{t.s}/45</b>
+              <b>{t.s}/40</b>
               <small>{t.p}%</small>
             </div>
           </Link>
