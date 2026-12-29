@@ -382,14 +382,13 @@ export default function Admin() {
         }
 
         .sh-l4-members {
-          font-size: 10.5px;
-          line-height: 1.45;
+          font-size: 9.8px;
+          line-height: 1.4;
           color: #ffffff;
           background: rgba(11, 18, 32, .9);
           border: 1px solid rgba(154, 166, 189, .24);
           border-radius: 9px;
-          padding: 7px 8px;
-          white-space: normal;
+          padding: 7px 7px;
           overflow-wrap: anywhere;
         }
         .sh-l4-members-list {
@@ -402,21 +401,26 @@ export default function Admin() {
         }
         .sh-l4-members-row {
           display: grid;
-          grid-template-columns: 18px minmax(0, 1fr);
+          grid-template-columns: 15px minmax(0, 1fr);
           align-items: baseline;
-          gap: 3px;
+          gap: 2px;
         }
         .sh-l4-members-idx {
           color: #9aa6bd;
           font-weight: 700;
-          font-size: 10px;
+          font-size: 9.5px;
           font-variant-numeric: tabular-nums;
+        }
+        .sh-l4-members-text {
+          min-width: 0;
+          overflow-wrap: anywhere;
         }
         .sh-l4-role {
           color: #ccff33;
-          font-size: 9px;
+          font-size: 8.5px;
           font-weight: 700;
-          margin-left: 4px;
+          margin-left: 3px;
+          white-space: nowrap;
         }
 
         .sh-l4-status {
@@ -608,7 +612,7 @@ function RosterList({ slots, bold = false }) {
       {slots.map((s, i) => (
         <div className="sh-l4-members-row" key={i}>
           <span className="sh-l4-members-idx">{i + 1}.</span>
-          <span>
+          <span className="sh-l4-members-text">
             {bold ? <b>{s.name}</b> : s.name}
             {s.role && <span className="sh-l4-role">· {s.role}</span>}
           </span>
