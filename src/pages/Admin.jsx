@@ -56,17 +56,27 @@ function SectorHubLogo({ size = 24 }) {
   );
 }
 
-function getTeamMembersList(r) {
-  const list = [];
-  if (r.captain_name) list.push(`${r.captain_name} (კაპ.)`);
-  if (r.vice_captain_name) list.push(`${r.vice_captain_name} (ვიცე-კაპ.)`);
-  if (Array.isArray(r.other_members)) {
-    for (const m of r.other_members) {
-      const clean = String(m || '').trim();
-      if (clean) list.push(clean);
-    }
+/**
+ * განაცხადის სტრუქტურის მიხედვით (მაქსიმუმ 6 მოთამაშე):
+ * 1. კაპიტანი
+ * 2. ვიცე-კაპიტანი
+ * 3-6. დანარჩენი წევრები (other_members)
+ */
+function getRosterSlots(r) {
+  const slots = [];
+  const cap = String(r.captain_name || '').trim();
+  const vice = String(r.vice_captain_name || '').trim();
+  const others = Array.isArray(r.other_members)
+    ? r.other_members.map((m) => String(m || '').trim()).filter(Boolean)
+    : [];
+
+  slots.push({ role: 'კაპიტანი', name: cap || '—' });
+  slots.push({ role: 'ვიცე-კაპ.', name: vice || '—' });
+
+  for (let i = 0; i < 4; i++) {
+    slots.push({ role: 'მოთამაშე', name: others[i] || '—' });
   }
-  return list;
+  return slots;
 }
 
 export default function Admin() {
@@ -117,12 +127,12 @@ export default function Admin() {
         .sh-l4-logout {
           flex: none;
           min-height: 32px;
-          padding: 0 11px;
-          border-radius: 16px;
-          border: 1px solid rgba(154, 166, 189, .38);
+          padding: 0 12px;
+          border-radius: 12px;
+          border: 1.5px solid rgba(154, 166, 189, .45);
           background: rgba(17, 26, 44, .92);
           color: #f3f5f9;
-          font-size: 11px;
+          font-size: 11.5px;
           font-weight: 700;
           white-space: nowrap;
           cursor: pointer;
@@ -138,8 +148,8 @@ export default function Admin() {
         .sh-l4-search {
           flex: 1;
           min-width: 0;
-          height: 34px;
-          border-radius: 17px;
+          height: 35px;
+          border-radius: 14px;
           border: 1px solid rgba(154, 166, 189, .32);
           background: rgba(17, 26, 44, .92);
           padding: 0 12px;
@@ -147,25 +157,29 @@ export default function Admin() {
           color: #ffffff;
         }
 
-        .sh-l4-tabs {
+        .sh-l4-views {
           display: flex;
-          flex-wrap: wrap;
+          flex-wrap: nowrap;
           gap: 4px;
+          overflow-x: auto;
+          scrollbar-width: none;
         }
+        .sh-l4-views::-webkit-scrollbar { display: none; }
+
         .sh-l4-divider {
           height: 1px;
           background: rgba(154, 166, 189, .28);
-          margin: 8px 0;
+          margin: 9px 0;
         }
 
         .sh-l4-chip {
           flex: none;
           min-height: 29px;
-          padding: 0 8px;
-          border-radius: 14px;
+          padding: 0 7.5px;
+          border-radius: 12px;
           border: 1.5px solid rgba(154, 166, 189, .32);
           background: rgba(17, 26, 44, .92);
-          font-size: 10.5px;
+          font-size: 10px;
           font-weight: 700;
           color: #ffffff;
           white-space: nowrap;
@@ -177,15 +191,39 @@ export default function Admin() {
           border-color: #ccff33;
         }
 
+        .sh-l4-pay-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .sh-l4-pay-chip {
+          flex: 1 1 auto;
+          min-height: 37px;
+          padding: 0 11px;
+          border-radius: 13px;
+          border: 1.5px solid rgba(154, 166, 189, .38);
+          background: rgba(17, 26, 44, .94);
+          font-size: 13.5px;
+          font-weight: 800;
+          color: #ffffff;
+          white-space: nowrap;
+          cursor: pointer;
+        }
+        .sh-l4-pay-chip[aria-pressed="true"] {
+          background: rgba(204, 255, 51, .16);
+          color: #ccff33;
+          border-color: #ccff33;
+        }
+
         .sh-l4-csv {
           flex: none;
-          min-height: 34px;
-          padding: 0 11px;
-          border-radius: 17px;
+          min-height: 35px;
+          padding: 0 12px;
+          border-radius: 12px;
           border: 1.5px solid #ccff33;
-          background: rgba(204, 255, 51, .12);
+          background: rgba(11, 18, 32, .9);
           color: #ccff33;
-          font-size: 11px;
+          font-size: 11.5px;
           font-weight: 800;
           white-space: nowrap;
           cursor: pointer;
@@ -208,7 +246,7 @@ export default function Admin() {
         .sh-l4-card {
           position: relative;
           overflow: hidden;
-          background: rgba(17, 26, 44, .94);
+          background: rgba(17, 26, 44, .95);
           border: 1.5px solid #ccff33;
           border-radius: 4px 22px 4px 22px;
           padding: 0 9px 9px;
@@ -217,12 +255,15 @@ export default function Admin() {
           gap: 6px;
           backdrop-filter: blur(4px);
         }
+
+        /* ზედა მარჯვენა „რეგისტრაცია“ ღილაკის სტილში */
         .sh-l4-name {
           border: 0;
-          background: #ccff33;
-          color: #0b1220;
+          border-bottom: 1.5px solid #ccff33;
+          background: rgba(11, 18, 32, .96);
+          color: #ccff33;
           margin: 0 -9px;
-          padding: 8px 10px;
+          padding: 9px 11px;
           border-radius: 4px 20px 0 0;
           font-weight: 800;
           font-size: 12.5px;
@@ -231,6 +272,10 @@ export default function Admin() {
           cursor: pointer;
           overflow-wrap: anywhere;
         }
+        .sh-l4-name:hover {
+          background: rgba(204, 255, 51, .14);
+        }
+
         .sh-l4-num {
           display: flex;
           align-items: baseline;
@@ -290,7 +335,7 @@ export default function Admin() {
           font-size: 10px;
           line-height: 1.45;
           color: #ffffff;
-          background: rgba(11, 18, 32, .86);
+          background: rgba(11, 18, 32, .88);
           border: 1px solid rgba(243, 245, 249, .16);
           border-radius: 9px;
           padding: 6px 7px;
@@ -302,11 +347,17 @@ export default function Admin() {
           padding-left: 16px;
         }
         .sh-l4-members-list li {
-          margin-bottom: 1px;
+          margin-bottom: 2px;
+        }
+        .sh-l4-role {
+          color: #ccff33;
+          font-size: 9px;
+          font-weight: 700;
+          margin-left: 4px;
         }
 
         .sh-l4-status {
-          min-height: 30px;
+          min-height: 31px;
           border-radius: 15px;
           border: 1.5px solid #ffb454;
           background: transparent;
@@ -321,20 +372,22 @@ export default function Admin() {
           background: rgba(204, 255, 51, .12);
           color: #ccff33;
         }
+
         .sh-l4-backdrop {
           position: fixed;
           inset: 0;
-          z-index: 50;
-          background: rgba(0, 0, 0, .68);
+          z-index: 60;
+          background: rgba(4, 8, 16, .76);
+          backdrop-filter: blur(5px);
           display: flex;
-          align-items: flex-end;
+          align-items: center;
           justify-content: center;
           padding: 12px;
         }
         .sh-l4-sheet {
           width: 100%;
           max-width: 520px;
-          max-height: 84vh;
+          max-height: 88vh;
           overflow: auto;
           background: #111a2c;
           border: 1.5px solid #ccff33;
@@ -344,6 +397,43 @@ export default function Admin() {
           flex-direction: column;
           gap: 10px;
           color: #f3f5f9;
+        }
+        .sh-l4-sheet-top {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 10px;
+          border-bottom: 1px solid rgba(204, 255, 51, .28);
+          padding-bottom: 10px;
+        }
+        .sh-l4-close {
+          border: 1.5px solid #ccff33;
+          background: rgba(11, 18, 32, .9);
+          color: #ccff33;
+          border-radius: 10px;
+          padding: 5px 10px;
+          font-size: 11.5px;
+          font-weight: 800;
+          cursor: pointer;
+        }
+        .sh-l4-meta-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .sh-l4-meta-box {
+          background: rgba(11, 18, 32, .85);
+          border: 1px solid rgba(243, 245, 249, .14);
+          border-radius: 10px;
+          padding: 8px 10px;
+          font-size: 12px;
+          overflow-wrap: anywhere;
+        }
+        .sh-l4-meta-box small {
+          display: block;
+          font-size: 10px;
+          color: #9aa6bd;
+          margin-bottom: 2px;
         }
       `}</style>
 
@@ -521,7 +611,7 @@ function Panel() {
     const body = shown
       .map((r) =>
         CSV_COLS.map((h) =>
-          esc(h === 'other_members' ? (r[h] || []).join('; ') : r[h])
+          esc(h === 'other_members' ? (r[h] || []).slice(0, 4).join('; ') : r[h])
         ).join(',')
       )
       .join('\n');
@@ -585,21 +675,20 @@ function Panel() {
       );
     }
 
-    const members = getTeamMembersList(r);
-    const copyValue = members.map((m, i) => `${i + 1}. ${m}`).join('\n');
+    const slots = getRosterSlots(r);
+    const copyValue = slots.map((s, i) => `${i + 1}. ${s.name} (${s.role})`).join('\n');
 
     return (
       <>
         <div className="sh-l4-members">
-          {members.length ? (
-            <ol className="sh-l4-members-list">
-              {members.map((m, i) => (
-                <li key={i}>{m}</li>
-              ))}
-            </ol>
-          ) : (
-            'წევრები არ არის'
-          )}
+          <ol className="sh-l4-members-list">
+            {slots.map((s, i) => (
+              <li key={i}>
+                {s.name}
+                {s.role !== 'მოთამაშე' && <span className="sh-l4-role">· {s.role}</span>}
+              </li>
+            ))}
+          </ol>
         </div>
         <div className="sh-l4-field">
           <span />
@@ -616,7 +705,10 @@ function Panel() {
     );
   };
 
-  const selectedMembers = selected ? getTeamMembersList(selected) : [];
+  const selectedSlots = selected ? getRosterSlots(selected) : [];
+  const selectedIndex = selected
+    ? shown.findIndex((x) => x.id === selected.id) + 1
+    : 0;
 
   return (
     <>
@@ -632,7 +724,7 @@ function Panel() {
         </button>
       </div>
 
-      <div className="sh-l4-tabs">
+      <div className="sh-l4-views">
         {VIEWS.map(([k, label]) => (
           <button
             key={k}
@@ -648,10 +740,10 @@ function Panel() {
 
       <div className="sh-l4-divider" />
 
-      <div className="sh-l4-tabs">
+      <div className="sh-l4-pay-row">
         <button
           type="button"
-          className="sh-l4-chip"
+          className="sh-l4-pay-chip"
           aria-pressed={payFilter === 'all'}
           onClick={() => setPayFilter('all')}
         >
@@ -659,7 +751,7 @@ function Panel() {
         </button>
         <button
           type="button"
-          className="sh-l4-chip"
+          className="sh-l4-pay-chip"
           aria-pressed={payFilter === 'unpaid'}
           onClick={() => setPayFilter('unpaid')}
         >
@@ -667,7 +759,7 @@ function Panel() {
         </button>
         <button
           type="button"
-          className="sh-l4-chip"
+          className="sh-l4-pay-chip"
           aria-pressed={payFilter === 'paid'}
           onClick={() => setPayFilter('paid')}
         >
@@ -725,41 +817,86 @@ function Panel() {
           onClick={() => setSelected(null)}
         >
           <div className="sh-l4-sheet" onClick={(e) => e.stopPropagation()}>
-            <strong style={{ fontSize: 19, color: '#ccff33' }}>{selected.team_name}</strong>
-            <div><b>კაპიტანი:</b> {selected.captain_name || '-'}</div>
-            <div><b>ტელეფონი:</b> {selected.captain_phone || '-'}</div>
-            <div><b>ელ-ფოსტა:</b> {selected.captain_email || '-'}</div>
-            <div><b>ბმული:</b> {selected.captain_social || '-'}</div>
-            <div><b>ვიცე-კაპიტანი:</b> {selected.vice_captain_name || '-'}</div>
-            <div>
-              <b>განაცხადი ({selectedMembers.length}):</b>
-              {selectedMembers.length ? (
-                <ol className="sh-l4-members-list" style={{ marginTop: 4 }}>
-                  {selectedMembers.map((m, i) => (
-                    <li key={i}>{m}</li>
-                  ))}
-                </ol>
-              ) : (
-                ' -'
-              )}
-            </div>
-            <div>
-              <b>თარიღი:</b>{' '}
-              {selected.created_at
-                ? new Date(selected.created_at).toLocaleString('ka-GE')
-                : '-'}
+            <div className="sh-l4-sheet-top">
+              <div>
+                <div style={{ fontSize: 11, color: '#9aa6bd', fontWeight: 700 }}>
+                  გუნდი #{String(selectedIndex || 1).padStart(2, '0')} ·{' '}
+                  <span style={{ color: selected.status === 'paid' ? '#ccff33' : '#ffb454' }}>
+                    {selected.status === 'paid' ? 'გადახდილია' : 'გადაუხდელია'}
+                  </span>
+                </div>
+                <strong style={{ fontSize: 20, color: '#ccff33' }}>
+                  {selected.team_name}
+                </strong>
+              </div>
+              <button
+                type="button"
+                className="sh-l4-close"
+                onClick={() => setSelected(null)}
+              >
+                ✕ დახურვა
+              </button>
             </div>
 
-            <label style={{ marginTop: 4 }}>სტატუსი</label>
+            <div className="sh-l4-meta-grid">
+              <div className="sh-l4-meta-box">
+                <small>კაპიტანი</small>
+                <b>{selected.captain_name || '-'}</b>
+              </div>
+              <div className="sh-l4-meta-box">
+                <small>ვიცე-კაპიტანი</small>
+                <b>{selected.vice_captain_name || '-'}</b>
+              </div>
+              <div className="sh-l4-meta-box">
+                <small>ტელეფონი</small>
+                <a href={`tel:${selected.captain_phone}`} style={{ color: '#fff', textDecoration: 'none' }}>
+                  {selected.captain_phone || '-'}
+                </a>
+              </div>
+              <div className="sh-l4-meta-box">
+                <small>ელ-ფოსტა</small>
+                <a href={`mailto:${selected.captain_email}`} style={{ color: '#fff', textDecoration: 'none' }}>
+                  {selected.captain_email || '-'}
+                </a>
+              </div>
+              <div className="sh-l4-meta-box">
+                <small>საკომუნიკაციო ლინკი</small>
+                <b>{selected.captain_social || '-'}</b>
+              </div>
+              <div className="sh-l4-meta-box">
+                <small>რეგისტრაციის თარიღი</small>
+                <b>
+                  {selected.created_at
+                    ? new Date(selected.created_at).toLocaleString('ka-GE')
+                    : '-'}
+                </b>
+              </div>
+            </div>
+
+            <div className="sh-l4-members" style={{ padding: '10px 12px', fontSize: 12.5 }}>
+              <div style={{ color: '#ccff33', fontWeight: 800, marginBottom: 6 }}>
+                განაცხადი (1–6)
+              </div>
+              <ol className="sh-l4-members-list">
+                {selectedSlots.map((s, i) => (
+                  <li key={i}>
+                    <b>{s.name}</b>
+                    <span className="sh-l4-role">· {s.role}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <label style={{ marginTop: 2 }}>გადახდის სტატუსი</label>
             <select
               value={selected.status || 'pending'}
               onChange={(e) => updateStatus(selected, e.target.value)}
             >
-              <option value="pending">pending</option>
-              <option value="paid">paid</option>
+              <option value="pending">გადაუხდელია (pending)</option>
+              <option value="paid">გადახდილია (paid)</option>
             </select>
 
-            <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
+            <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
               <button
                 type="button"
                 className="btn g"
