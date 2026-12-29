@@ -25,25 +25,24 @@ const VIEWS = [
 ];
 
 const LOGO_SVG_INNER =
-  `<circle cx="100" cy="100" r="94" fill="#0b1220"/>` +
-  `<path d="M106 16 A84 84 0 0 1 180 59 L144 80 A42 42 0 0 0 106 58 Z" fill="#b8ff00"/>` +
-  `<path d="M184 68 A84 84 0 0 1 184 132 L148 111 A42 42 0 0 0 148 89 Z" fill="#ffffff"/>` +
-  `<path d="M180 141 A84 84 0 0 1 106 184 L106 142 A42 42 0 0 0 144 120 Z" fill="#ffffff"/>` +
-  `<path d="M94 184 A84 84 0 0 1 20 141 L56 120 A42 42 0 0 0 94 142 Z" fill="#ffffff"/>` +
-  `<path d="M16 132 A84 84 0 0 1 16 68 L52 89 A42 42 0 0 0 52 111 Z" fill="#ffffff"/>` +
-  `<path d="M20 59 A84 84 0 0 1 94 16 L94 58 A42 42 0 0 0 56 80 Z" fill="#ffffff"/>` +
-  `<circle cx="100" cy="100" r="47" fill="#0b1220"/>` +
-  `<circle cx="100" cy="100" r="32" fill="#ffffff"/>` +
-  `<polygon points="100,82 117,94 111,115 89,115 83,94" fill="#0b1220"/>` +
-  `<line x1="100" y1="82" x2="100" y2="68" stroke="#0b1220" stroke-width="5" stroke-linecap="round"/>` +
-  `<line x1="117" y1="94" x2="131" y2="90" stroke="#0b1220" stroke-width="5" stroke-linecap="round"/>` +
-  `<line x1="111" y1="115" x2="120" y2="127" stroke="#0b1220" stroke-width="5" stroke-linecap="round"/>` +
-  `<line x1="89" y1="115" x2="80" y2="127" stroke="#0b1220" stroke-width="5" stroke-linecap="round"/>` +
-  `<line x1="83" y1="94" x2="69" y2="90" stroke="#0b1220" stroke-width="5" stroke-linecap="round"/>`;
+  `<path d="M120 12 A108 108 0 0 1 213.5 66 L176 87.6 A65 65 0 0 0 120 55 Z" fill="#b8ff00"/>` +
+  `<path d="M219.5 76.4 A108 108 0 0 1 219.5 163.6 L182 142 A65 65 0 0 0 182 98 Z" fill="#ffffff"/>` +
+  `<path d="M213.5 174 A108 108 0 0 1 120 228 L120 185 A65 65 0 0 0 176 152.4 Z" fill="#ffffff"/>` +
+  `<path d="M109.6 228 A108 108 0 0 1 26.5 174 L64 152.4 A65 65 0 0 0 109.6 185 Z" fill="#ffffff"/>` +
+  `<path d="M20.5 163.6 A108 108 0 0 1 20.5 76.4 L58 98 A65 65 0 0 0 58 142 Z" fill="#ffffff"/>` +
+  `<path d="M26.5 66 A108 108 0 0 1 109.6 12 L109.6 55 A65 65 0 0 0 64 87.6 Z" fill="#ffffff"/>` +
+  `<circle cx="120" cy="120" r="57" fill="#0b1220"/>` +
+  `<circle cx="120" cy="120" r="39" fill="#ffffff"/>` +
+  `<polygon points="120,97 141,112 133,137 107,137 99,112" fill="#0b1220"/>` +
+  `<line x1="120" y1="97" x2="120" y2="81" stroke="#0b1220" stroke-width="5.5" stroke-linecap="round"/>` +
+  `<line x1="141" y1="112" x2="157" y2="107" stroke="#0b1220" stroke-width="5.5" stroke-linecap="round"/>` +
+  `<line x1="133" y1="137" x2="143" y2="151" stroke="#0b1220" stroke-width="5.5" stroke-linecap="round"/>` +
+  `<line x1="107" y1="137" x2="97" y2="151" stroke="#0b1220" stroke-width="5.5" stroke-linecap="round"/>` +
+  `<line x1="99" y1="112" x2="83" y2="107" stroke="#0b1220" stroke-width="5.5" stroke-linecap="round"/>`;
 
 const BG_WATERMARK =
   `radial-gradient(circle at 50% 45%, rgba(11,18,32,.36) 0%, rgba(11,18,32,.88) 72%, rgba(11,18,32,.97) 100%),` +
-  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg opacity='0.14'%3E${encodeURIComponent(LOGO_SVG_INNER)}%3C/g%3E%3C/svg%3E")`;
+  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cg opacity='0.14'%3E${encodeURIComponent(LOGO_SVG_INNER)}%3C/g%3E%3C/svg%3E")`;
 
 function CopyIcon() {
   return (
@@ -55,22 +54,21 @@ function CopyIcon() {
 
 function SectorHubLogo({ size = 26 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 200 200" aria-hidden="true" style={{ flex: 'none', borderRadius: '50%' }}>
-      <circle cx="100" cy="100" r="94" fill="#0b1220" />
-      <path d="M106 16 A84 84 0 0 1 180 59 L144 80 A42 42 0 0 0 106 58 Z" fill="#b8ff00" />
-      <path d="M184 68 A84 84 0 0 1 184 132 L148 111 A42 42 0 0 0 148 89 Z" fill="#ffffff" />
-      <path d="M180 141 A84 84 0 0 1 106 184 L106 142 A42 42 0 0 0 144 120 Z" fill="#ffffff" />
-      <path d="M94 184 A84 84 0 0 1 20 141 L56 120 A42 42 0 0 0 94 142 Z" fill="#ffffff" />
-      <path d="M16 132 A84 84 0 0 1 16 68 L52 89 A42 42 0 0 0 52 111 Z" fill="#ffffff" />
-      <path d="M20 59 A84 84 0 0 1 94 16 L94 58 A42 42 0 0 0 56 80 Z" fill="#ffffff" />
-      <circle cx="100" cy="100" r="47" fill="#0b1220" />
-      <circle cx="100" cy="100" r="32" fill="#ffffff" />
-      <polygon points="100,82 117,94 111,115 89,115 83,94" fill="#0b1220" />
-      <line x1="100" y1="82" x2="100" y2="68" stroke="#0b1220" strokeWidth="5" strokeLinecap="round" />
-      <line x1="117" y1="94" x2="131" y2="90" stroke="#0b1220" strokeWidth="5" strokeLinecap="round" />
-      <line x1="111" y1="115" x2="120" y2="127" stroke="#0b1220" strokeWidth="5" strokeLinecap="round" />
-      <line x1="89" y1="115" x2="80" y2="127" stroke="#0b1220" strokeWidth="5" strokeLinecap="round" />
-      <line x1="83" y1="94" x2="69" y2="90" stroke="#0b1220" strokeWidth="5" strokeLinecap="round" />
+    <svg width={size} height={size} viewBox="0 0 240 240" aria-hidden="true" style={{ flex: 'none', display: 'block' }}>
+      <path d="M120 12 A108 108 0 0 1 213.5 66 L176 87.6 A65 65 0 0 0 120 55 Z" fill="#b8ff00" />
+      <path d="M219.5 76.4 A108 108 0 0 1 219.5 163.6 L182 142 A65 65 0 0 0 182 98 Z" fill="#ffffff" />
+      <path d="M213.5 174 A108 108 0 0 1 120 228 L120 185 A65 65 0 0 0 176 152.4 Z" fill="#ffffff" />
+      <path d="M109.6 228 A108 108 0 0 1 26.5 174 L64 152.4 A65 65 0 0 0 109.6 185 Z" fill="#ffffff" />
+      <path d="M20.5 163.6 A108 108 0 0 1 20.5 76.4 L58 98 A65 65 0 0 0 58 142 Z" fill="#ffffff" />
+      <path d="M26.5 66 A108 108 0 0 1 109.6 12 L109.6 55 A65 65 0 0 0 64 87.6 Z" fill="#ffffff" />
+      <circle cx="120" cy="120" r="57" fill="#0b1220" />
+      <circle cx="120" cy="120" r="39" fill="#ffffff" />
+      <polygon points="120,97 141,112 133,137 107,137 99,112" fill="#0b1220" />
+      <line x1="120" y1="97" x2="120" y2="81" stroke="#0b1220" strokeWidth="5.5" strokeLinecap="round" />
+      <line x1="141" y1="112" x2="157" y2="107" stroke="#0b1220" strokeWidth="5.5" strokeLinecap="round" />
+      <line x1="133" y1="137" x2="143" y2="151" stroke="#0b1220" strokeWidth="5.5" strokeLinecap="round" />
+      <line x1="107" y1="137" x2="97" y2="151" stroke="#0b1220" strokeWidth="5.5" strokeLinecap="round" />
+      <line x1="99" y1="112" x2="83" y2="107" stroke="#0b1220" strokeWidth="5.5" strokeLinecap="round" />
     </svg>
   );
 }
@@ -97,7 +95,7 @@ function getRosterSlots(r) {
 
   for (let i = 0; i < 4; i++) {
     slots.push({
-      role: `${i + 3}-ე`,
+      role: '',
       name: rawList[i] || '—',
     });
   }
@@ -639,7 +637,7 @@ function Panel() {
     const body = shown
       .map((r) =>
         CSV_COLS.map((h) =>
-          esc(h === 'other_members' ? getRosterSlots(r).map((s) => `${s.name} (${s.role})`).join('; ') : r[h])
+          esc(h === 'other_members' ? getRosterSlots(r).map((s) => s.name).join('; ') : r[h])
         ).join(',')
       )
       .join('\n');
@@ -704,7 +702,7 @@ function Panel() {
     }
 
     const slots = getRosterSlots(r);
-    const copyValue = slots.map((s, i) => `${i + 1}. ${s.name} · ${s.role}`).join('\n');
+    const copyValue = slots.map((s, i) => `${i + 1}. ${s.name}`).join('\n');
 
     return (
       <>
@@ -713,7 +711,7 @@ function Panel() {
             {slots.map((s, i) => (
               <li key={i}>
                 <span>{s.name}</span>
-                <span className="sh-l4-role">· {s.role}</span>
+                {s.role && <span className="sh-l4-role">· {s.role}</span>}
               </li>
             ))}
           </ol>
@@ -909,7 +907,7 @@ function Panel() {
                 {selectedSlots.map((s, i) => (
                   <li key={i}>
                     <b>{s.name}</b>
-                    <span className="sh-l4-role">· {s.role}</span>
+                    {s.role && <span className="sh-l4-role">· {s.role}</span>}
                   </li>
                 ))}
               </ol>
