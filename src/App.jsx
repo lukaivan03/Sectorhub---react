@@ -12,6 +12,8 @@ import Gallery from './pages/Gallery.jsx';
 import About from './pages/About.jsx';
 import Admin from './pages/Admin.jsx';
 import logo from '../logo.png';
+import { prefetchAboutPhotos } from './utils/aboutCache.js';
+import { prefetchTournamentPhotos } from './utils/tournamentPhotosCache.js';
 
 export default function App() {
   const { pathname, hash } = useLocation();
@@ -19,6 +21,12 @@ export default function App() {
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
+
+  useEffect(() => {
+    prefetchAboutPhotos();
+    prefetchTournamentPhotos('t2', { preloadLimit: 6 });
+    prefetchTournamentPhotos('t1', { preloadLimit: 4 });
+  }, []);
 
   useEffect(() => {
     let lastTouchEnd = 0;
