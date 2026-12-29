@@ -56,7 +56,7 @@ function CopyIcon() {
 
 function CheckIcon({ size = 13 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12.5l4.5 4.5L19 7" />
     </svg>
   );
@@ -64,7 +64,7 @@ function CheckIcon({ size = 13 }) {
 
 function CrossIcon({ size = 12 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   );
@@ -200,10 +200,11 @@ export default function Admin() {
 
         .sh-l4-views {
           display: flex;
-          flex-wrap: nowrap;
-          gap: 4px;
+          align-items: center;
+          gap: 3px;
           overflow-x: auto;
           scrollbar-width: none;
+          padding-right: 2px;
         }
         .sh-l4-views::-webkit-scrollbar { display: none; }
 
@@ -214,13 +215,14 @@ export default function Admin() {
         }
 
         .sh-l4-chip {
-          flex: none;
+          flex: 1 1 0;
+          min-width: 0;
           min-height: 29px;
-          padding: 0 7.5px;
-          border-radius: 12px;
+          padding: 0 5px;
+          border-radius: 11px;
           border: 1.5px solid rgba(154, 166, 189, .35);
           background: rgba(17, 26, 44, .92);
-          font-size: 10px;
+          font-size: 9.4px;
           font-weight: 700;
           color: #ffffff;
           white-space: nowrap;
@@ -259,8 +261,8 @@ export default function Admin() {
           color: #ccff33;
           border-color: #ccff33;
         }
-        .sh-l4-pay-icon-ok { color: #ccff33; display: inline-flex; align-items: center; }
-        .sh-l4-pay-icon-no { color: #ffb454; display: inline-flex; align-items: center; }
+        .sh-l4-pay-icon-ok { color: #22ff55; display: inline-flex; align-items: center; }
+        .sh-l4-pay-icon-no { color: #ff3b30; display: inline-flex; align-items: center; }
 
         .sh-l4-csv {
           flex: none;
@@ -426,9 +428,9 @@ export default function Admin() {
         .sh-l4-status {
           min-height: 31px;
           border-radius: 15px;
-          border: 1.5px solid #ffb454;
-          background: transparent;
-          color: #ffb454;
+          border: 1.5px solid #ff3b30;
+          background: rgba(255, 59, 48, .08);
+          color: #ff5c52;
           font-size: 11px;
           font-weight: 800;
           margin-top: auto;
@@ -439,9 +441,9 @@ export default function Admin() {
           cursor: pointer;
         }
         .sh-l4-status.paid {
-          border-color: #ccff33;
-          background: rgba(204, 255, 51, .12);
-          color: #ccff33;
+          border-color: #22ff55;
+          background: rgba(34, 255, 85, .12);
+          color: #22ff55;
         }
 
         .sh-l4-backdrop {
@@ -839,7 +841,7 @@ function Panel() {
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: 10.5, color: '#9aa6bd', fontWeight: 700 }}>
                   გუნდი #{String(selectedIndex || 1).padStart(2, '0')} ·{' '}
-                  <span style={{ color: selected.status === 'paid' ? '#ccff33' : '#ffb454' }}>
+                  <span style={{ color: selected.status === 'paid' ? '#22ff55' : '#ff3b30' }}>
                     {selected.status === 'paid' ? 'გადახდილია' : 'გადაუხდელია'}
                   </span>
                 </div>
