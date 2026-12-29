@@ -1,9 +1,11 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { LINKS } from '../config.js';
-import { supabase } from '../supabase';
-
-const BUCKET = 'gallery';
+import {
+  getCachedTournamentPhotos,
+  prefetchTournamentPhotos,
+  resolveTournamentKey,
+} from '../utils/tournamentPhotosCache.js';
 
 const TOURNAMENT_META = {
   t2: {
@@ -20,68 +22,41 @@ const TOURNAMENT_META = {
 
 export default function TournamentPhotos() {
   const { tournamentId } = useParams();
-  const key = tournamentId === 't1' ? 't1' : 't2';
+  const key = resolveTournamentKey(tournamentId);
   const meta = TOURNAMENT_META[key];
 
-  const [photos, setPhotos] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const cached = getCachedTournamentPhotos(key);
+
+  const [photos, setPhotos] = useState(cached || []);
+  const [loading, setLoading] = useState(!cached);
   const [activeIndex, setActiveIndex] = useState(null);
   const [downloading, setDownloading] = useState(false);
 
-  const preloadedUrlsRef = useRef(new Set());
   const touchStartRef = useRef(null);
-
-  const preloadImages = useCallback((files) => {
-    for (const file of files) {
-      if (!file?.url || preloadedUrlsRef.current.has(file.url)) continue;
-      preloadedUrlsRef.current.add(file.url);
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = file.url;
-    }
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
+    const existing = getCachedTournamentPhotos(key);
+
     setActiveIndex(null);
-    setLoading(true);
-
-    async function loadAlbum() {
-      const { data, error } = await supabase.storage
-        .from(BUCKET)
-        .list(meta.albumId, { limit: 200, sortBy: { column: 'name', order: 'asc' } });
-
-      if (cancelled) return;
-
-      if (error || !data) {
-        setPhotos([]);
-        setLoading(false);
-        return;
-      }
-
-      const files = data
-        .filter(
-          (f) =>
-            f.name &&
-            !f.name.startsWith('.') &&
-            /\.(jpe?g|png|webp)$/i.test(f.name)
-        )
-        .map((f) => {
-          const path = `${meta.albumId}/${f.name}`;
-          const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path);
-          return { name: f.name, url: pub.publicUrl };
-        });
-
-      setPhotos(files);
+    if (existing) {
+      setPhotos(existing);
       setLoading(false);
-      preloadImages(files);
+    } else {
+      setPhotos([]);
+      setLoading(true);
     }
 
-    loadAlbum();
+    prefetchTournamentPhotos(key, { preloadLimit: 200 }).then((files) => {
+      if (cancelled) return;
+      setPhotos(files || []);
+      setLoading(false);
+    });
+
     return () => {
       cancelled = true;
     };
-  }, [meta.albumId, preloadImages]);
+  }, [key]);
 
   useEffect(() => {
     document.body.style.overflow = activeIndex !== null ? 'hidden' : '';
