@@ -406,23 +406,27 @@ export default function Admin() {
           z-index: 9999;
           background: rgba(4, 8, 16, .84);
           backdrop-filter: blur(6px);
-          display: block;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           overflow-y: auto;
           overscroll-behavior: contain;
           -webkit-overflow-scrolling: touch;
-          padding: calc(env(safe-area-inset-top, 0px) + 96px) 12px calc(env(safe-area-inset-bottom, 0px) + 28px);
+          padding: calc(env(safe-area-inset-top, 0px) + 28px) 12px calc(env(safe-area-inset-bottom, 0px) + 28px);
         }
         .sh-l4-sheet {
           width: 100%;
           max-width: 520px;
-          margin: 0 auto;
+          max-height: calc(100dvh - 56px);
+          overflow-y: auto;
+          margin: auto;
           background: #111a2c;
           border: 1.5px solid rgba(154, 166, 189, .6);
           border-radius: 4px 22px 4px 22px;
-          padding: 16px;
+          padding: 13px 14px;
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: 7px;
           color: #f3f5f9;
           box-shadow: 0 20px 50px rgba(0, 0, 0, .65);
         }
@@ -432,7 +436,7 @@ export default function Admin() {
           justify-content: space-between;
           gap: 10px;
           border-bottom: 1.5px solid #ccff33;
-          padding-bottom: 10px;
+          padding-bottom: 7px;
         }
         .sh-l4-close {
           flex-shrink: 0;
@@ -440,8 +444,8 @@ export default function Admin() {
           background: rgba(11, 18, 32, .9);
           color: #ccff33;
           border-radius: 10px;
-          padding: 6px 10px;
-          font-size: 11.5px;
+          padding: 5px 9px;
+          font-size: 11px;
           font-weight: 800;
           white-space: nowrap;
           cursor: pointer;
@@ -449,23 +453,33 @@ export default function Admin() {
         .sh-l4-meta-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 8px;
+          gap: 6px;
         }
         .sh-l4-meta-box {
           min-width: 0;
           background: rgba(11, 18, 32, .85);
           border: 1px solid rgba(154, 166, 189, .26);
-          border-radius: 10px;
-          padding: 8px 10px;
-          font-size: 11.5px;
+          border-radius: 9px;
+          padding: 6px 9px;
+          font-size: 11px;
           overflow-wrap: anywhere;
           word-break: break-word;
         }
         .sh-l4-meta-box small {
           display: block;
-          font-size: 10px;
+          font-size: 9.5px;
           color: #9aa6bd;
-          margin-bottom: 2px;
+          margin-bottom: 1px;
+        }
+        .sh-l4-sheet-actions {
+          display: flex;
+          gap: 8px;
+          margin-top: 2px;
+        }
+        .sh-l4-sheet-actions .btn {
+          min-height: 36px;
+          padding: 0 12px;
+          font-size: 12.5px;
         }
       `}</style>
 
@@ -767,13 +781,13 @@ function Panel() {
           <div className="sh-l4-sheet" onClick={(e) => e.stopPropagation()}>
             <div className="sh-l4-sheet-top">
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 11, color: '#9aa6bd', fontWeight: 700 }}>
+                <div style={{ fontSize: 10.5, color: '#9aa6bd', fontWeight: 700 }}>
                   გუნდი #{String(selectedIndex || 1).padStart(2, '0')} ·{' '}
                   <span style={{ color: selected.status === 'paid' ? '#ccff33' : '#ffb454' }}>
                     {selected.status === 'paid' ? 'გადახდილია' : 'გადაუხდელია'}
                   </span>
                 </div>
-                <strong style={{ fontSize: 19, color: '#ccff33', overflowWrap: 'anywhere' }}>
+                <strong style={{ fontSize: 18, color: '#ccff33', overflowWrap: 'anywhere' }}>
                   {selected.team_name}
                 </strong>
               </div>
@@ -821,8 +835,8 @@ function Panel() {
               </div>
             </div>
 
-            <div className="sh-l4-members" style={{ padding: '10px 12px', fontSize: 12.5 }}>
-              <div style={{ color: '#ccff33', fontWeight: 800, marginBottom: 6 }}>
+            <div className="sh-l4-members" style={{ padding: '8px 10px', fontSize: 11.5 }}>
+              <div style={{ color: '#ccff33', fontWeight: 800, marginBottom: 4 }}>
                 განაცხადი (1–6)
               </div>
               <ol className="sh-l4-members-list">
@@ -835,16 +849,19 @@ function Panel() {
               </ol>
             </div>
 
-            <label style={{ marginTop: 2 }}>გადახდის სტატუსი</label>
-            <select
-              value={selected.status || 'pending'}
-              onChange={(e) => updateStatus(selected, e.target.value)}
-            >
-              <option value="pending">გადაუხდელია (pending)</option>
-              <option value="paid">გადახდილია (paid)</option>
-            </select>
+            <div>
+              <label style={{ margin: 0, fontSize: 11.5 }}>გადახდის სტატუსი</label>
+              <select
+                value={selected.status || 'pending'}
+                onChange={(e) => updateStatus(selected, e.target.value)}
+                style={{ minHeight: 38, marginTop: 4 }}
+              >
+                <option value="pending">გადაუხდელია (pending)</option>
+                <option value="paid">გადახდილია (paid)</option>
+              </select>
+            </div>
 
-            <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+            <div className="sh-l4-sheet-actions">
               <button
                 type="button"
                 className="btn g"
