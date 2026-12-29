@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { supabase } from '../supabase.js';
 import { ADMIN_EMAILS } from '../config.js';
 
@@ -402,21 +403,19 @@ export default function Admin() {
         .sh-l4-backdrop {
           position: fixed;
           inset: 0;
-          z-index: 200;
-          background: rgba(4, 8, 16, .82);
+          z-index: 9999;
+          background: rgba(4, 8, 16, .84);
           backdrop-filter: blur(6px);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: calc(env(safe-area-inset-top, 0px) + 16px) 12px 18px;
+          display: block;
           overflow-y: auto;
+          overscroll-behavior: contain;
+          -webkit-overflow-scrolling: touch;
+          padding: calc(env(safe-area-inset-top, 0px) + 96px) 12px calc(env(safe-area-inset-bottom, 0px) + 28px);
         }
         .sh-l4-sheet {
           width: 100%;
           max-width: 520px;
-          max-height: calc(100dvh - 36px);
-          overflow: auto;
-          margin: auto;
+          margin: 0 auto;
           background: #111a2c;
           border: 1.5px solid rgba(154, 166, 189, .6);
           border-radius: 4px 22px 4px 22px;
@@ -425,7 +424,7 @@ export default function Admin() {
           flex-direction: column;
           gap: 10px;
           color: #f3f5f9;
-          box-shadow: 0 20px 50px rgba(0, 0, 0, .6);
+          box-shadow: 0 20px 50px rgba(0, 0, 0, .65);
         }
         .sh-l4-sheet-top {
           display: flex;
@@ -571,6 +570,20 @@ function Panel() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    if (!selected) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [selected]);
 
   const paidCount = useMemo(
     () => rows.filter((r) => r.status === 'paid').length,
@@ -743,106 +756,8 @@ function Panel() {
     ? shown.findIndex((x) => x.id === selected.id) + 1
     : 0;
 
-  return (
-    <>
-      <div className="sh-l4-toolbar">
-        <input
-          className="sh-l4-search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="ძებნა: გუნდი, კაპიტანი, ტელეფონი..."
-        />
-        <button type="button" className="sh-l4-csv" onClick={exportCsv}>
-          CSV ექსპორტი
-        </button>
-      </div>
-
-      <div className="sh-l4-views">
-        {VIEWS.map(([k, label]) => (
-          <button
-            key={k}
-            type="button"
-            className="sh-l4-chip"
-            aria-pressed={view === k}
-            onClick={() => setView(k)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <div className="sh-l4-divider" />
-
-      <div className="sh-l4-pay-row">
-        <button
-          type="button"
-          className="sh-l4-pay-chip"
-          aria-pressed={payFilter === 'all'}
-          onClick={() => setPayFilter('all')}
-        >
-          სულ {rows.length}
-        </button>
-        <button
-          type="button"
-          className="sh-l4-pay-chip"
-          aria-pressed={payFilter === 'unpaid'}
-          onClick={() => setPayFilter('unpaid')}
-        >
-          გადაუხდელია {rows.length - paidCount}
-        </button>
-        <button
-          type="button"
-          className="sh-l4-pay-chip"
-          aria-pressed={payFilter === 'paid'}
-          onClick={() => setPayFilter('paid')}
-        >
-          გადახდილია {paidCount}
-        </button>
-      </div>
-
-      {err && <div className="err">{err}</div>}
-
-      <div className="sh-l4-grid">
-        {shown.map((r, idx) => {
-          const isPaid = r.status === 'paid';
-          return (
-            <article className="sh-l4-card" key={r.id}>
-              <button
-                type="button"
-                className="sh-l4-name"
-                onClick={() => setSelected(r)}
-              >
-                {r.team_name}
-              </button>
-
-              <div className="sh-l4-num">
-                <span>{String(idx + 1).padStart(2, '0')}</span>
-                <small>გუნდი</small>
-              </div>
-
-              {view === 'all' ? (
-                <>
-                  {renderField(r, 'cap')}
-                  {renderField(r, 'phone')}
-                  {renderField(r, 'mail')}
-                </>
-              ) : (
-                renderField(r, view)
-              )}
-
-              <button
-                type="button"
-                className={`sh-l4-status ${isPaid ? 'paid' : ''}`}
-                onClick={() => updateStatus(r, isPaid ? 'pending' : 'paid')}
-              >
-                {isPaid ? '✓ გადახდილია' : 'გადაუხდელია'}
-              </button>
-            </article>
-          );
-        })}
-      </div>
-
-      {selected && (
+  const modal = selected
+    ? createPortal(
         <div
           className="sh-l4-backdrop"
           role="dialog"
@@ -948,8 +863,111 @@ function Panel() {
               </button>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+        document.body
+      )
+    : null;
+
+  return (
+    <>
+      <div className="sh-l4-toolbar">
+        <input
+          className="sh-l4-search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="ძებნა: გუნდი, კაპიტანი, ტელეფონი..."
+        />
+        <button type="button" className="sh-l4-csv" onClick={exportCsv}>
+          CSV ექსპორტი
+        </button>
+      </div>
+
+      <div className="sh-l4-views">
+        {VIEWS.map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            className="sh-l4-chip"
+            aria-pressed={view === k}
+            onClick={() => setView(k)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="sh-l4-divider" />
+
+      <div className="sh-l4-pay-row">
+        <button
+          type="button"
+          className="sh-l4-pay-chip"
+          aria-pressed={payFilter === 'all'}
+          onClick={() => setPayFilter('all')}
+        >
+          სულ {rows.length}
+        </button>
+        <button
+          type="button"
+          className="sh-l4-pay-chip"
+          aria-pressed={payFilter === 'unpaid'}
+          onClick={() => setPayFilter('unpaid')}
+        >
+          გადაუხდელია {rows.length - paidCount}
+        </button>
+        <button
+          type="button"
+          className="sh-l4-pay-chip"
+          aria-pressed={payFilter === 'paid'}
+          onClick={() => setPayFilter('paid')}
+        >
+          გადახდილია {paidCount}
+        </button>
+      </div>
+
+      {err && <div className="err">{err}</div>}
+
+      <div className="sh-l4-grid">
+        {shown.map((r, idx) => {
+          const isPaid = r.status === 'paid';
+          return (
+            <article className="sh-l4-card" key={r.id}>
+              <button
+                type="button"
+                className="sh-l4-name"
+                onClick={() => setSelected(r)}
+              >
+                {r.team_name}
+              </button>
+
+              <div className="sh-l4-num">
+                <span>{String(idx + 1).padStart(2, '0')}</span>
+                <small>გუნდი</small>
+              </div>
+
+              {view === 'all' ? (
+                <>
+                  {renderField(r, 'cap')}
+                  {renderField(r, 'phone')}
+                  {renderField(r, 'mail')}
+                </>
+              ) : (
+                renderField(r, view)
+              )}
+
+              <button
+                type="button"
+                className={`sh-l4-status ${isPaid ? 'paid' : ''}`}
+                onClick={() => updateStatus(r, isPaid ? 'pending' : 'paid')}
+              >
+                {isPaid ? '✓ გადახდილია' : 'გადაუხდელია'}
+              </button>
+            </article>
+          );
+        })}
+      </div>
+
+      {modal}
     </>
   );
 }
