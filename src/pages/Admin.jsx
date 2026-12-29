@@ -199,42 +199,53 @@ export default function Admin() {
         }
 
         .sh-l4-views {
-          display: grid;
-          grid-template-columns: repeat(5, minmax(0, 1fr));
-          gap: 3px;
+          display: flex;
+          align-items: center;
+          flex-wrap: nowrap;
+          gap: 0;
           width: 100%;
+          overflow-x: auto;
+          scrollbar-width: none;
+          padding: 4px 0;
         }
+        .sh-l4-views::-webkit-scrollbar { display: none; }
 
         .sh-l4-divider {
           height: 1px;
           background: rgba(154, 166, 189, .28);
-          margin: 9px 0;
+          margin: 8px 0 9px;
         }
 
         .sh-l4-chip {
-          width: 100%;
-          min-width: 0;
-          min-height: 29px;
-          padding: 0 3px;
-          border-radius: 10px;
-          border: 1.5px solid rgba(154, 166, 189, .35);
-          background: rgba(17, 26, 44, .92);
-          font-size: 8.5px;
-          letter-spacing: -0.25px;
+          flex: 1 0 auto;
+          border: 0;
+          border-right: 1px solid rgba(154, 166, 189, .34);
+          border-radius: 0;
+          background: transparent;
+          padding: 3px 8px;
+          font-size: 11.5px;
           font-weight: 700;
-          color: #ffffff;
+          color: #dce3f0;
           white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
           cursor: pointer;
+          line-height: 1.25;
         }
-        @media (min-width: 520px) {
-          .sh-l4-chip { font-size: 10.5px; padding: 0 8px; letter-spacing: 0; }
+        .sh-l4-chip:last-child {
+          border-right: 0;
+        }
+        @media (min-width: 640px) {
+          .sh-l4-chip {
+            flex: 1 1 0;
+            font-size: 13px;
+            padding: 4px 10px;
+          }
+        }
+        .sh-l4-chip:hover {
+          color: #ffffff;
         }
         .sh-l4-chip[aria-pressed="true"] {
-          background: rgba(11, 18, 32, .92);
           color: #ccff33;
-          border-color: #ccff33;
+          font-weight: 800;
         }
 
         .sh-l4-pay-row {
@@ -387,13 +398,13 @@ export default function Admin() {
         }
 
         .sh-l4-members {
-          font-size: 9.2px;
-          line-height: 1.38;
+          font-size: 10px;
+          line-height: 1.4;
           color: #ffffff;
           background: rgba(11, 18, 32, .9);
           border: 1px solid rgba(154, 166, 189, .24);
           border-radius: 9px;
-          padding: 6px 6px;
+          padding: 6px 7px;
           overflow-wrap: anywhere;
         }
         .sh-l4-members-list {
@@ -406,14 +417,14 @@ export default function Admin() {
         }
         .sh-l4-members-row {
           display: grid;
-          grid-template-columns: 14px minmax(0, 1fr);
+          grid-template-columns: 15px minmax(0, 1fr);
           align-items: baseline;
           gap: 2px;
         }
         .sh-l4-members-idx {
           color: #9aa6bd;
           font-weight: 700;
-          font-size: 9px;
+          font-size: 9.5px;
           font-variant-numeric: tabular-nums;
         }
         .sh-l4-members-text {
@@ -422,9 +433,9 @@ export default function Admin() {
         }
         .sh-l4-role {
           color: #ccff33;
-          font-size: 8px;
+          font-size: 8.5px;
           font-weight: 700;
-          margin-left: 2px;
+          margin-left: 3px;
           white-space: nowrap;
         }
 
