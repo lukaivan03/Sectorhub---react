@@ -199,14 +199,11 @@ export default function Admin() {
         }
 
         .sh-l4-views {
-          display: flex;
-          align-items: center;
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
           gap: 3px;
-          overflow-x: auto;
-          scrollbar-width: none;
-          padding-right: 2px;
+          width: 100%;
         }
-        .sh-l4-views::-webkit-scrollbar { display: none; }
 
         .sh-l4-divider {
           height: 1px;
@@ -215,18 +212,24 @@ export default function Admin() {
         }
 
         .sh-l4-chip {
-          flex: 1 1 0;
+          width: 100%;
           min-width: 0;
           min-height: 29px;
-          padding: 0 5px;
-          border-radius: 11px;
+          padding: 0 3px;
+          border-radius: 10px;
           border: 1.5px solid rgba(154, 166, 189, .35);
           background: rgba(17, 26, 44, .92);
-          font-size: 9.4px;
+          font-size: 8.5px;
+          letter-spacing: -0.25px;
           font-weight: 700;
           color: #ffffff;
           white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
           cursor: pointer;
+        }
+        @media (min-width: 520px) {
+          .sh-l4-chip { font-size: 10.5px; padding: 0 8px; letter-spacing: 0; }
         }
         .sh-l4-chip[aria-pressed="true"] {
           background: rgba(11, 18, 32, .92);
@@ -246,7 +249,7 @@ export default function Admin() {
           border-radius: 13px;
           border: 1.5px solid rgba(154, 166, 189, .4);
           background: rgba(17, 26, 44, .94);
-          font-size: 13.5px;
+          font-size: 13px;
           font-weight: 800;
           color: #ffffff;
           white-space: nowrap;
@@ -267,12 +270,12 @@ export default function Admin() {
         .sh-l4-csv {
           flex: none;
           min-height: 35px;
-          padding: 0 12px;
+          padding: 0 11px;
           border-radius: 12px;
           border: 1.5px solid #ccff33;
           background: rgba(11, 18, 32, .92);
           color: #ccff33;
-          font-size: 11.5px;
+          font-size: 11px;
           font-weight: 800;
           white-space: nowrap;
           cursor: pointer;
@@ -298,7 +301,7 @@ export default function Admin() {
           background: rgba(17, 26, 44, .95);
           border: 1.5px solid rgba(154, 166, 189, .55);
           border-radius: 4px 22px 4px 22px;
-          padding: 0 9px 9px;
+          padding: 0 8px 9px;
           display: flex;
           flex-direction: column;
           gap: 6px;
@@ -310,11 +313,11 @@ export default function Admin() {
           border-bottom: 1.5px solid #ccff33;
           background: rgba(11, 18, 32, .96);
           color: #ccff33;
-          margin: 0 -9px;
-          padding: 9px 11px;
+          margin: 0 -8px;
+          padding: 9px 10px;
           border-radius: 4px 20px 0 0;
           font-weight: 800;
-          font-size: 12.5px;
+          font-size: 12px;
           line-height: 1.25;
           text-align: left;
           cursor: pointer;
@@ -352,7 +355,7 @@ export default function Admin() {
         .sh-l4-field > a {
           flex: 1;
           min-width: 0;
-          font-size: 11px;
+          font-size: 10.5px;
           color: #ffffff;
           text-decoration: none;
           overflow: hidden;
@@ -384,13 +387,13 @@ export default function Admin() {
         }
 
         .sh-l4-members {
-          font-size: 9.8px;
-          line-height: 1.4;
+          font-size: 9.2px;
+          line-height: 1.38;
           color: #ffffff;
           background: rgba(11, 18, 32, .9);
           border: 1px solid rgba(154, 166, 189, .24);
           border-radius: 9px;
-          padding: 7px 7px;
+          padding: 6px 6px;
           overflow-wrap: anywhere;
         }
         .sh-l4-members-list {
@@ -403,14 +406,14 @@ export default function Admin() {
         }
         .sh-l4-members-row {
           display: grid;
-          grid-template-columns: 15px minmax(0, 1fr);
+          grid-template-columns: 14px minmax(0, 1fr);
           align-items: baseline;
           gap: 2px;
         }
         .sh-l4-members-idx {
           color: #9aa6bd;
           font-weight: 700;
-          font-size: 9.5px;
+          font-size: 9px;
           font-variant-numeric: tabular-nums;
         }
         .sh-l4-members-text {
@@ -419,9 +422,9 @@ export default function Admin() {
         }
         .sh-l4-role {
           color: #ccff33;
-          font-size: 8.5px;
+          font-size: 8px;
           font-weight: 700;
-          margin-left: 3px;
+          margin-left: 2px;
           white-space: nowrap;
         }
 
