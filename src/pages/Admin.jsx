@@ -47,8 +47,25 @@ const BG_WATERMARK =
 
 function CopyIcon() {
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  );
+}
+
+function CheckIcon({ size = 13 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12.5l4.5 4.5L19 7" />
+    </svg>
+  );
+}
+
+function CrossIcon({ size = 12 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   );
 }
@@ -222,7 +239,7 @@ export default function Admin() {
         }
         .sh-l4-pay-chip {
           flex: 1 1 auto;
-          min-height: 37px;
+          min-height: 38px;
           padding: 0 11px;
           border-radius: 13px;
           border: 1.5px solid rgba(154, 166, 189, .4);
@@ -231,6 +248,10 @@ export default function Admin() {
           font-weight: 800;
           color: #ffffff;
           white-space: nowrap;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
           cursor: pointer;
         }
         .sh-l4-pay-chip[aria-pressed="true"] {
@@ -238,6 +259,8 @@ export default function Admin() {
           color: #ccff33;
           border-color: #ccff33;
         }
+        .sh-l4-pay-icon-ok { color: #ccff33; display: inline-flex; align-items: center; }
+        .sh-l4-pay-icon-no { color: #ffb454; display: inline-flex; align-items: center; }
 
         .sh-l4-csv {
           flex: none;
@@ -345,9 +368,9 @@ export default function Admin() {
           width: 26px;
           height: 26px;
           border-radius: 8px;
-          border: 1px solid rgba(154, 166, 189, .45);
-          background: transparent;
-          color: #e2e8f4;
+          border: 1px solid rgba(154, 166, 189, .4);
+          background: rgba(11, 18, 32, .75);
+          color: #cfd7e6;
           display: grid;
           place-items: center;
           cursor: pointer;
@@ -362,19 +385,32 @@ export default function Admin() {
           font-size: 10.5px;
           line-height: 1.45;
           color: #ffffff;
-          background: rgba(11, 18, 32, .88);
+          background: rgba(11, 18, 32, .9);
           border: 1px solid rgba(154, 166, 189, .24);
           border-radius: 9px;
-          padding: 6px 7px;
+          padding: 7px 8px;
           white-space: normal;
           overflow-wrap: anywhere;
         }
         .sh-l4-members-list {
           margin: 0;
-          padding-left: 18px;
+          padding: 0;
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
         }
-        .sh-l4-members-list li {
-          margin-bottom: 2px;
+        .sh-l4-members-row {
+          display: grid;
+          grid-template-columns: 18px minmax(0, 1fr);
+          align-items: baseline;
+          gap: 3px;
+        }
+        .sh-l4-members-idx {
+          color: #9aa6bd;
+          font-weight: 700;
+          font-size: 10px;
+          font-variant-numeric: tabular-nums;
         }
         .sh-l4-role {
           color: #ccff33;
@@ -392,6 +428,10 @@ export default function Admin() {
           font-size: 11px;
           font-weight: 800;
           margin-top: auto;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
           cursor: pointer;
         }
         .sh-l4-status.paid {
@@ -448,6 +488,9 @@ export default function Admin() {
           font-size: 11px;
           font-weight: 800;
           white-space: nowrap;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
           cursor: pointer;
         }
         .sh-l4-meta-grid {
@@ -556,6 +599,22 @@ function Login() {
       </button>
       {err && <div className="err">{err}</div>}
     </form>
+  );
+}
+
+function RosterList({ slots, bold = false }) {
+  return (
+    <div className="sh-l4-members-list">
+      {slots.map((s, i) => (
+        <div className="sh-l4-members-row" key={i}>
+          <span className="sh-l4-members-idx">{i + 1}.</span>
+          <span>
+            {bold ? <b>{s.name}</b> : s.name}
+            {s.role && <span className="sh-l4-role">· {s.role}</span>}
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -697,7 +756,7 @@ function Panel() {
             onClick={() => copyText(r.captain_name, `${r.id}-cap`)}
             aria-label="კაპიტნის კოპირება"
           >
-            {copiedKey === `${r.id}-cap` ? '✓' : <CopyIcon />}
+            {copiedKey === `${r.id}-cap` ? <CheckIcon /> : <CopyIcon />}
           </button>
         </div>
       );
@@ -712,7 +771,7 @@ function Panel() {
             onClick={() => copyText(r.captain_phone, `${r.id}-phone`)}
             aria-label="ნომრის კოპირება"
           >
-            {copiedKey === `${r.id}-phone` ? '✓' : <CopyIcon />}
+            {copiedKey === `${r.id}-phone` ? <CheckIcon /> : <CopyIcon />}
           </button>
         </div>
       );
@@ -729,7 +788,7 @@ function Panel() {
             onClick={() => copyText(r.captain_email, `${r.id}-mail`)}
             aria-label="ელ-ფოსტის კოპირება"
           >
-            {copiedKey === `${r.id}-mail` ? '✓' : <CopyIcon />}
+            {copiedKey === `${r.id}-mail` ? <CheckIcon /> : <CopyIcon />}
           </button>
         </div>
       );
@@ -741,14 +800,7 @@ function Panel() {
     return (
       <>
         <div className="sh-l4-members">
-          <ol className="sh-l4-members-list">
-            {slots.map((s, i) => (
-              <li key={i}>
-                <span>{s.name}</span>
-                {s.role && <span className="sh-l4-role">· {s.role}</span>}
-              </li>
-            ))}
-          </ol>
+          <RosterList slots={slots} />
         </div>
         <div className="sh-l4-field">
           <span />
@@ -758,7 +810,7 @@ function Panel() {
             onClick={() => copyText(copyValue, `${r.id}-players`)}
             aria-label="წევრების კოპირება"
           >
-            {copiedKey === `${r.id}-players` ? '✓' : <CopyIcon />}
+            {copiedKey === `${r.id}-players` ? <CheckIcon /> : <CopyIcon />}
           </button>
         </div>
       </>
@@ -796,7 +848,7 @@ function Panel() {
                 className="sh-l4-close"
                 onClick={() => setSelected(null)}
               >
-                ✕ დახურვა
+                <CrossIcon size={11} /> დახურვა
               </button>
             </div>
 
@@ -839,14 +891,7 @@ function Panel() {
               <div style={{ color: '#ccff33', fontWeight: 800, marginBottom: 4 }}>
                 განაცხადი (1–6)
               </div>
-              <ol className="sh-l4-members-list">
-                {selectedSlots.map((s, i) => (
-                  <li key={i}>
-                    <b>{s.name}</b>
-                    {s.role && <span className="sh-l4-role">· {s.role}</span>}
-                  </li>
-                ))}
-              </ol>
+              <RosterList slots={selectedSlots} bold />
             </div>
 
             <div>
@@ -919,10 +964,12 @@ function Panel() {
         <button
           type="button"
           className="sh-l4-pay-chip"
-          aria-pressed={payFilter === 'all'}
-          onClick={() => setPayFilter('all')}
+          aria-pressed={payFilter === 'paid'}
+          onClick={() => setPayFilter('paid')}
         >
-          სულ {rows.length}
+          <span>გადახდილია</span>
+          <span className="sh-l4-pay-icon-ok"><CheckIcon size={14} /></span>
+          <span>{paidCount}</span>
         </button>
         <button
           type="button"
@@ -930,15 +977,17 @@ function Panel() {
           aria-pressed={payFilter === 'unpaid'}
           onClick={() => setPayFilter('unpaid')}
         >
-          გადაუხდელია {rows.length - paidCount}
+          <span>გადაუხდელია</span>
+          <span className="sh-l4-pay-icon-no"><CrossIcon size={13} /></span>
+          <span>{rows.length - paidCount}</span>
         </button>
         <button
           type="button"
           className="sh-l4-pay-chip"
-          aria-pressed={payFilter === 'paid'}
-          onClick={() => setPayFilter('paid')}
+          aria-pressed={payFilter === 'all'}
+          onClick={() => setPayFilter('all')}
         >
-          გადახდილია {paidCount}
+          სულ {rows.length}
         </button>
       </div>
 
@@ -977,7 +1026,15 @@ function Panel() {
                 className={`sh-l4-status ${isPaid ? 'paid' : ''}`}
                 onClick={() => updateStatus(r, isPaid ? 'pending' : 'paid')}
               >
-                {isPaid ? '✓ გადახდილია' : 'გადაუხდელია'}
+                {isPaid ? (
+                  <>
+                    <CheckIcon size={13} /> გადახდილია
+                  </>
+                ) : (
+                  <>
+                    <CrossIcon size={12} /> გადაუხდელია
+                  </>
+                )}
               </button>
             </article>
           );
