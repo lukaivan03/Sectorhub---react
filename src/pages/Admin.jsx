@@ -24,9 +24,26 @@ const VIEWS = [
   ['players', 'მოთამაშეები'],
 ];
 
+const LOGO_SVG_INNER =
+  `<circle cx="100" cy="100" r="94" fill="#0b1220"/>` +
+  `<path d="M106 16 A84 84 0 0 1 180 59 L144 80 A42 42 0 0 0 106 58 Z" fill="#b8ff00"/>` +
+  `<path d="M184 68 A84 84 0 0 1 184 132 L148 111 A42 42 0 0 0 148 89 Z" fill="#ffffff"/>` +
+  `<path d="M180 141 A84 84 0 0 1 106 184 L106 142 A42 42 0 0 0 144 120 Z" fill="#ffffff"/>` +
+  `<path d="M94 184 A84 84 0 0 1 20 141 L56 120 A42 42 0 0 0 94 142 Z" fill="#ffffff"/>` +
+  `<path d="M16 132 A84 84 0 0 1 16 68 L52 89 A42 42 0 0 0 52 111 Z" fill="#ffffff"/>` +
+  `<path d="M20 59 A84 84 0 0 1 94 16 L94 58 A42 42 0 0 0 56 80 Z" fill="#ffffff"/>` +
+  `<circle cx="100" cy="100" r="47" fill="#0b1220"/>` +
+  `<circle cx="100" cy="100" r="32" fill="#ffffff"/>` +
+  `<polygon points="100,82 117,94 111,115 89,115 83,94" fill="#0b1220"/>` +
+  `<line x1="100" y1="82" x2="100" y2="68" stroke="#0b1220" stroke-width="5" stroke-linecap="round"/>` +
+  `<line x1="117" y1="94" x2="131" y2="90" stroke="#0b1220" stroke-width="5" stroke-linecap="round"/>` +
+  `<line x1="111" y1="115" x2="120" y2="127" stroke="#0b1220" stroke-width="5" stroke-linecap="round"/>` +
+  `<line x1="89" y1="115" x2="80" y2="127" stroke="#0b1220" stroke-width="5" stroke-linecap="round"/>` +
+  `<line x1="83" y1="94" x2="69" y2="90" stroke="#0b1220" stroke-width="5" stroke-linecap="round"/>`;
+
 const BG_WATERMARK =
   `radial-gradient(circle at 50% 45%, rgba(11,18,32,.36) 0%, rgba(11,18,32,.88) 72%, rgba(11,18,32,.97) 100%),` +
-  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg opacity='0.14'%3E%3Cpath d='M100 12 A88 88 0 0 1 176.2 56 L146.8 73 A54 54 0 0 0 100 46 Z' fill='%23ccff33'/%3E%3Cpath d='M181 64.5 A88 88 0 0 1 181 135.5 L151.6 118.5 A54 54 0 0 0 151.6 81.5 Z' fill='%23f3f5f9'/%3E%3Cpath d='M176.2 144 A88 88 0 0 1 100 188 L100 154 A54 54 0 0 0 146.8 127 Z' fill='%23f3f5f9'/%3E%3Cpath d='M100 188 A88 88 0 0 1 23.8 144 L53.2 127 A54 54 0 0 0 100 154 Z' fill='%23f3f5f9'/%3E%3Cpath d='M19 135.5 A88 88 0 0 1 19 64.5 L48.4 81.5 A54 54 0 0 0 48.4 118.5 Z' fill='%23f3f5f9'/%3E%3Cpath d='M23.8 56 A88 88 0 0 1 100 12 L100 46 A54 54 0 0 0 53.2 73 Z' fill='%23f3f5f9'/%3E%3Ccircle cx='100' cy='100' r='32' fill='%230b1220'/%3E%3Cpolygon points='100,77 122,93 114,119 86,119 78,93' fill='%23f3f5f9'/%3E%3Cline x1='100' y1='77' x2='100' y2='68' stroke='%23f3f5f9' strokeWidth='4'/%3E%3Cline x1='122' y1='93' x2='131' y2='90' stroke='%23f3f5f9' strokeWidth='4'/%3E%3Cline x1='114' y1='119' x2='120' y2='127' stroke='%23f3f5f9' strokeWidth='4'/%3E%3Cline x1='86' y1='119' x2='80' y2='127' stroke='%23f3f5f9' strokeWidth='4'/%3E%3Cline x1='78' y1='93' x2='69' y2='90' stroke='%23f3f5f9' strokeWidth='4'/%3E%3C/g%3E%3C/svg%3E")`;
+  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg opacity='0.14'%3E${encodeURIComponent(LOGO_SVG_INNER)}%3C/g%3E%3C/svg%3E")`;
 
 function CopyIcon() {
   return (
@@ -36,45 +53,53 @@ function CopyIcon() {
   );
 }
 
-function SectorHubLogo({ size = 24 }) {
+function SectorHubLogo({ size = 26 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 200 200" aria-hidden="true" style={{ flex: 'none' }}>
-      <path d="M100 12 A88 88 0 0 1 176.2 56 L146.8 73 A54 54 0 0 0 100 46 Z" fill="#ccff33" />
-      <path d="M181 64.5 A88 88 0 0 1 181 135.5 L151.6 118.5 A54 54 0 0 0 151.6 81.5 Z" fill="#f3f5f9" />
-      <path d="M176.2 144 A88 88 0 0 1 100 188 L100 154 A54 54 0 0 0 146.8 127 Z" fill="#f3f5f9" />
-      <path d="M100 188 A88 88 0 0 1 23.8 144 L53.2 127 A54 54 0 0 0 100 154 Z" fill="#f3f5f9" />
-      <path d="M19 135.5 A88 88 0 0 1 19 64.5 L48.4 81.5 A54 54 0 0 0 48.4 118.5 Z" fill="#f3f5f9" />
-      <path d="M23.8 56 A88 88 0 0 1 100 12 L100 46 A54 54 0 0 0 53.2 73 Z" fill="#f3f5f9" />
-      <circle cx="100" cy="100" r="32" fill="#0b1220" />
-      <polygon points="100,77 122,93 114,119 86,119 78,93" fill="#f3f5f9" />
-      <line x1="100" y1="77" x2="100" y2="68" stroke="#f3f5f9" strokeWidth="4" />
-      <line x1="122" y1="93" x2="131" y2="90" stroke="#f3f5f9" strokeWidth="4" />
-      <line x1="114" y1="119" x2="120" y2="127" stroke="#f3f5f9" strokeWidth="4" />
-      <line x1="86" y1="119" x2="80" y2="127" stroke="#f3f5f9" strokeWidth="4" />
-      <line x1="78" y1="93" x2="69" y2="90" stroke="#f3f5f9" strokeWidth="4" />
+    <svg width={size} height={size} viewBox="0 0 200 200" aria-hidden="true" style={{ flex: 'none', borderRadius: '50%' }}>
+      <circle cx="100" cy="100" r="94" fill="#0b1220" />
+      <path d="M106 16 A84 84 0 0 1 180 59 L144 80 A42 42 0 0 0 106 58 Z" fill="#b8ff00" />
+      <path d="M184 68 A84 84 0 0 1 184 132 L148 111 A42 42 0 0 0 148 89 Z" fill="#ffffff" />
+      <path d="M180 141 A84 84 0 0 1 106 184 L106 142 A42 42 0 0 0 144 120 Z" fill="#ffffff" />
+      <path d="M94 184 A84 84 0 0 1 20 141 L56 120 A42 42 0 0 0 94 142 Z" fill="#ffffff" />
+      <path d="M16 132 A84 84 0 0 1 16 68 L52 89 A42 42 0 0 0 52 111 Z" fill="#ffffff" />
+      <path d="M20 59 A84 84 0 0 1 94 16 L94 58 A42 42 0 0 0 56 80 Z" fill="#ffffff" />
+      <circle cx="100" cy="100" r="47" fill="#0b1220" />
+      <circle cx="100" cy="100" r="32" fill="#ffffff" />
+      <polygon points="100,82 117,94 111,115 89,115 83,94" fill="#0b1220" />
+      <line x1="100" y1="82" x2="100" y2="68" stroke="#0b1220" strokeWidth="5" strokeLinecap="round" />
+      <line x1="117" y1="94" x2="131" y2="90" stroke="#0b1220" strokeWidth="5" strokeLinecap="round" />
+      <line x1="111" y1="115" x2="120" y2="127" stroke="#0b1220" strokeWidth="5" strokeLinecap="round" />
+      <line x1="89" y1="115" x2="80" y2="127" stroke="#0b1220" strokeWidth="5" strokeLinecap="round" />
+      <line x1="83" y1="94" x2="69" y2="90" stroke="#0b1220" strokeWidth="5" strokeLinecap="round" />
     </svg>
   );
 }
 
-/**
- * განაცხადის სტრუქტურის მიხედვით (მაქსიმუმ 6 მოთამაშე):
- * 1. კაპიტანი
- * 2. ვიცე-კაპიტანი
- * 3-6. დანარჩენი წევრები (other_members)
- */
+function splitMemberChunk(raw) {
+  return String(raw || '')
+    .split(/[\n\r,;|•]+/g)
+    .map((s) => s.replace(/^\s*\d+[\).\-\s]+/, '').trim())
+    .filter(Boolean);
+}
+
 function getRosterSlots(r) {
-  const slots = [];
   const cap = String(r.captain_name || '').trim();
   const vice = String(r.vice_captain_name || '').trim();
-  const others = Array.isArray(r.other_members)
-    ? r.other_members.map((m) => String(m || '').trim()).filter(Boolean)
-    : [];
 
-  slots.push({ role: 'კაპიტანი', name: cap || '—' });
-  slots.push({ role: 'ვიცე-კაპ.', name: vice || '—' });
+  const rawList = Array.isArray(r.other_members)
+    ? r.other_members.flatMap(splitMemberChunk)
+    : splitMemberChunk(r.other_members);
+
+  const slots = [
+    { role: 'კაპიტანი', name: cap || '—' },
+    { role: 'ვიცე-კაპ.', name: vice || '—' },
+  ];
 
   for (let i = 0; i < 4; i++) {
-    slots.push({ role: 'მოთამაშე', name: others[i] || '—' });
+    slots.push({
+      role: `${i + 3}-ე`,
+      name: rawList[i] || '—',
+    });
   }
   return slots;
 }
@@ -150,7 +175,7 @@ export default function Admin() {
           min-width: 0;
           height: 35px;
           border-radius: 14px;
-          border: 1px solid rgba(154, 166, 189, .32);
+          border: 1px solid rgba(154, 166, 189, .35);
           background: rgba(17, 26, 44, .92);
           padding: 0 12px;
           font-size: 12px;
@@ -177,7 +202,7 @@ export default function Admin() {
           min-height: 29px;
           padding: 0 7.5px;
           border-radius: 12px;
-          border: 1.5px solid rgba(154, 166, 189, .32);
+          border: 1.5px solid rgba(154, 166, 189, .35);
           background: rgba(17, 26, 44, .92);
           font-size: 10px;
           font-weight: 700;
@@ -186,7 +211,7 @@ export default function Admin() {
           cursor: pointer;
         }
         .sh-l4-chip[aria-pressed="true"] {
-          background: rgba(204, 255, 51, .14);
+          background: rgba(11, 18, 32, .92);
           color: #ccff33;
           border-color: #ccff33;
         }
@@ -201,7 +226,7 @@ export default function Admin() {
           min-height: 37px;
           padding: 0 11px;
           border-radius: 13px;
-          border: 1.5px solid rgba(154, 166, 189, .38);
+          border: 1.5px solid rgba(154, 166, 189, .4);
           background: rgba(17, 26, 44, .94);
           font-size: 13.5px;
           font-weight: 800;
@@ -210,7 +235,7 @@ export default function Admin() {
           cursor: pointer;
         }
         .sh-l4-pay-chip[aria-pressed="true"] {
-          background: rgba(204, 255, 51, .16);
+          background: rgba(11, 18, 32, .92);
           color: #ccff33;
           border-color: #ccff33;
         }
@@ -221,7 +246,7 @@ export default function Admin() {
           padding: 0 12px;
           border-radius: 12px;
           border: 1.5px solid #ccff33;
-          background: rgba(11, 18, 32, .9);
+          background: rgba(11, 18, 32, .92);
           color: #ccff33;
           font-size: 11.5px;
           font-weight: 800;
@@ -247,7 +272,7 @@ export default function Admin() {
           position: relative;
           overflow: hidden;
           background: rgba(17, 26, 44, .95);
-          border: 1.5px solid #ccff33;
+          border: 1.5px solid rgba(154, 166, 189, .55);
           border-radius: 4px 22px 4px 22px;
           padding: 0 9px 9px;
           display: flex;
@@ -256,7 +281,6 @@ export default function Admin() {
           backdrop-filter: blur(4px);
         }
 
-        /* ზედა მარჯვენა „რეგისტრაცია“ ღილაკის სტილში */
         .sh-l4-name {
           border: 0;
           border-bottom: 1.5px solid #ccff33;
@@ -322,21 +346,25 @@ export default function Admin() {
           width: 26px;
           height: 26px;
           border-radius: 8px;
-          border: 1px solid rgba(204, 255, 51, .45);
+          border: 1px solid rgba(154, 166, 189, .45);
           background: transparent;
-          color: #ccff33;
+          color: #e2e8f4;
           display: grid;
           place-items: center;
           cursor: pointer;
         }
-        .sh-l4-copy:hover { background: rgba(204, 255, 51, .16); }
+        .sh-l4-copy:hover {
+          border-color: #ccff33;
+          color: #ccff33;
+          background: rgba(204, 255, 51, .12);
+        }
 
         .sh-l4-members {
-          font-size: 10px;
+          font-size: 10.5px;
           line-height: 1.45;
           color: #ffffff;
           background: rgba(11, 18, 32, .88);
-          border: 1px solid rgba(243, 245, 249, .16);
+          border: 1px solid rgba(154, 166, 189, .24);
           border-radius: 9px;
           padding: 6px 7px;
           white-space: normal;
@@ -344,7 +372,7 @@ export default function Admin() {
         }
         .sh-l4-members-list {
           margin: 0;
-          padding-left: 16px;
+          padding-left: 18px;
         }
         .sh-l4-members-list li {
           margin-bottom: 2px;
@@ -390,7 +418,7 @@ export default function Admin() {
           max-height: 88vh;
           overflow: auto;
           background: #111a2c;
-          border: 1.5px solid #ccff33;
+          border: 1.5px solid rgba(154, 166, 189, .6);
           border-radius: 4px 22px 4px 22px;
           padding: 18px;
           display: flex;
@@ -403,7 +431,7 @@ export default function Admin() {
           align-items: flex-start;
           justify-content: space-between;
           gap: 10px;
-          border-bottom: 1px solid rgba(204, 255, 51, .28);
+          border-bottom: 1.5px solid #ccff33;
           padding-bottom: 10px;
         }
         .sh-l4-close {
@@ -423,7 +451,7 @@ export default function Admin() {
         }
         .sh-l4-meta-box {
           background: rgba(11, 18, 32, .85);
-          border: 1px solid rgba(243, 245, 249, .14);
+          border: 1px solid rgba(154, 166, 189, .26);
           border-radius: 10px;
           padding: 8px 10px;
           font-size: 12px;
@@ -439,7 +467,7 @@ export default function Admin() {
 
       <div className="sh-l4-head">
         <div className="sh-l4-brand">
-          <SectorHubLogo size={24} />
+          <SectorHubLogo size={26} />
           <h1>
             <b>Sector</b><i>Hub</i> · {admin ? 'ადმინი' : 'შესვლა'}
           </h1>
@@ -611,7 +639,7 @@ function Panel() {
     const body = shown
       .map((r) =>
         CSV_COLS.map((h) =>
-          esc(h === 'other_members' ? (r[h] || []).slice(0, 4).join('; ') : r[h])
+          esc(h === 'other_members' ? getRosterSlots(r).map((s) => `${s.name} (${s.role})`).join('; ') : r[h])
         ).join(',')
       )
       .join('\n');
@@ -676,7 +704,7 @@ function Panel() {
     }
 
     const slots = getRosterSlots(r);
-    const copyValue = slots.map((s, i) => `${i + 1}. ${s.name} (${s.role})`).join('\n');
+    const copyValue = slots.map((s, i) => `${i + 1}. ${s.name} · ${s.role}`).join('\n');
 
     return (
       <>
@@ -684,8 +712,8 @@ function Panel() {
           <ol className="sh-l4-members-list">
             {slots.map((s, i) => (
               <li key={i}>
-                {s.name}
-                {s.role !== 'მოთამაშე' && <span className="sh-l4-role">· {s.role}</span>}
+                <span>{s.name}</span>
+                <span className="sh-l4-role">· {s.role}</span>
               </li>
             ))}
           </ol>
