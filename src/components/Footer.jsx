@@ -30,20 +30,20 @@ export default function Footer() {
         footer.sh-footer .sh-footer-row {
           display: flex !important;
           align-items: center !important;
-          justify-content: space-between !important;
-          gap: 14px !important;
+          justify-content: flex-start !important;
+          gap: 18px !important;
           flex-wrap: wrap !important;
           width: 100% !important;
         }
         footer.sh-footer .so {
           display: flex !important;
           align-items: center !important;
-          gap: 8px !important;
+          gap: 10px !important;
         }
         footer.sh-footer .so a {
-          width: 38px !important;
-          height: 38px !important;
-          border-radius: 11px !important;
+          width: 44px !important;
+          height: 44px !important;
+          border-radius: 12px !important;
           border: 1px solid rgba(154, 166, 189, .35) !important;
           background: rgba(17, 26, 44, .92) !important;
           color: #e6ecf7 !important;
@@ -55,11 +55,11 @@ export default function Footer() {
           color: #ccff33 !important;
         }
         footer.sh-footer .so svg {
-          width: 17px !important;
-          height: 17px !important;
+          width: 22px !important;
+          height: 22px !important;
         }
         footer.sh-footer .sh-footer-mail {
-          margin-left: 0 !important;
+          margin-left: 4px !important;
           text-align: left !important;
           color: #dce3f0 !important;
           font-size: 13px !important;
