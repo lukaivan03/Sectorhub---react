@@ -97,15 +97,9 @@ export default function Admin() {
           line-height: 1.2;
           font-family: 'Noto Sans Georgian', sans-serif;
         }
-        .sh-l4-brand b {
-          font-family: Poppins, sans-serif;
-          font-weight: 700;
-        }
-        .sh-l4-brand i {
-          font-style: normal;
-          font-family: Poppins, sans-serif;
-          color: #ccff33;
-        }
+        .sh-l4-brand b { font-family: Poppins, sans-serif; font-weight: 700; }
+        .sh-l4-brand i { font-style: normal; font-family: Poppins, sans-serif; color: #ccff33; }
+
         .sh-l4-toolbar {
           display: flex;
           flex-wrap: wrap;
@@ -118,64 +112,81 @@ export default function Admin() {
           min-width: 190px;
           height: 38px;
           border-radius: 19px;
-          border: 1px solid var(--line, #22304a);
+          border: 1px solid rgba(154, 166, 189, .32);
           background: rgba(17, 26, 44, .92);
           padding: 0 14px;
           font-size: 14px;
           color: inherit;
         }
+
         .sh-l4-tabs {
           display: flex;
-          flex-wrap: wrap;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
           gap: 6px;
-          margin-bottom: 10px;
+          padding-bottom: 2px;
         }
+        .sh-l4-tabs::-webkit-scrollbar { display: none; }
+
+        .sh-l4-divider {
+          height: 1px;
+          background: rgba(154, 166, 189, .28);
+          margin: 10px 0;
+        }
+
         .sh-l4-chip {
+          flex: none;
           min-height: 34px;
-          padding: 0 12px;
+          padding: 0 11px;
           border-radius: 17px;
-          border: 1px solid var(--line, #22304a);
+          border: 1.5px solid rgba(154, 166, 189, .32);
           background: rgba(17, 26, 44, .92);
           font-size: 12px;
           font-weight: 700;
           color: inherit;
+          white-space: nowrap;
           cursor: pointer;
         }
         .sh-l4-chip[aria-pressed="true"] {
-          background: #ccff33;
-          color: #0b1220;
+          background: rgba(204, 255, 51, .14);
+          color: #ccff33;
           border-color: #ccff33;
         }
+
         .sh-l4-csv {
+          flex: none;
           min-height: 34px;
           padding: 0 14px;
           border-radius: 17px;
           border: 1.5px solid #ccff33;
-          background: rgba(11, 18, 32, .88);
+          background: rgba(204, 255, 51, .12);
           color: #ccff33;
           font-size: 12px;
           font-weight: 800;
+          white-space: nowrap;
           cursor: pointer;
         }
         .sh-l4-csv:hover {
           background: #ccff33;
           color: #0b1220;
         }
+
         .sh-l4-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 10px;
+          margin-top: 12px;
         }
         @media (min-width: 860px) {
-          .sh-l4-grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-          }
+          .sh-l4-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
+
         .sh-l4-card {
           position: relative;
           overflow: hidden;
           background: rgba(17, 26, 44, .92);
-          border: 1.5px solid var(--line, #22304a);
+          border: 1.5px solid #ccff33;
           border-radius: 4px 22px 4px 22px;
           padding: 0 10px 10px;
           display: flex;
@@ -243,14 +254,14 @@ export default function Admin() {
           width: 30px;
           height: 30px;
           border-radius: 9px;
-          border: 1px solid var(--line, #22304a);
+          border: 1px solid rgba(204, 255, 51, .45);
           background: transparent;
-          color: inherit;
+          color: #ccff33;
           display: grid;
           place-items: center;
           cursor: pointer;
         }
-        .sh-l4-copy:hover { border-color: #ccff33; }
+        .sh-l4-copy:hover { background: rgba(204, 255, 51, .16); }
         .sh-l4-members {
           font-size: 12px;
           line-height: 1.55;
@@ -273,6 +284,7 @@ export default function Admin() {
         }
         .sh-l4-status.paid {
           border-color: #ccff33;
+          background: rgba(204, 255, 51, .12);
           color: #ccff33;
         }
         .sh-l4-backdrop {
@@ -291,7 +303,7 @@ export default function Admin() {
           max-height: 84vh;
           overflow: auto;
           background: #111a2c;
-          border: 1px solid #22304a;
+          border: 1.5px solid #ccff33;
           border-radius: 4px 22px 4px 22px;
           padding: 18px;
           display: flex;
@@ -583,6 +595,8 @@ function Panel() {
           </button>
         ))}
       </div>
+
+      <div className="sh-l4-divider" />
 
       <div className="sh-l4-tabs">
         <button
