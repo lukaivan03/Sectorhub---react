@@ -20,9 +20,13 @@ export default function Footer() {
         }
         footer.sh-footer .sh-footer-meta {
           margin: 0 !important;
-          font-size: 13px !important;
-          line-height: 1.5 !important;
+          font-size: 12px !important;
+          line-height: 1.45 !important;
           color: #b8c3d6 !important;
+          white-space: nowrap !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          text-overflow: ellipsis !important;
         }
         footer.sh-footer .sh-footer-row {
           display: flex !important;
@@ -75,7 +79,7 @@ export default function Footer() {
         </Link>
 
         <p className="t sh-footer-meta">
-          სპორტული ვიქტორინა · 16 გუნდი · გუნდში მაქსიმუმ 6 მოთამაშე
+          სპორტული ვიქტორინა · 16 გუნდი · მაქს. 6 მოთამაშე
         </p>
 
         <div className="sh-footer-row">
