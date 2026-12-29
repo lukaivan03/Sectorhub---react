@@ -26,7 +26,7 @@ const VIEWS = [
 
 const BG_WATERMARK =
   `radial-gradient(circle at 50% 45%, rgba(11,18,32,.36) 0%, rgba(11,18,32,.88) 72%, rgba(11,18,32,.97) 100%),` +
-  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg opacity='0.14'%3E%3Cpath d='M100 14 A86 86 0 0 1 174.5 57 L146 73.5 A53 53 0 0 0 100 47 Z' fill='%23ccff33'/%3E%3Cpath d='M179 65 A86 86 0 0 1 179 135 L150.5 118.5 A53 53 0 0 0 150.5 81.5 Z' fill='%239aa6bd'/%3E%3Cpath d='M174.5 143 A86 86 0 0 1 100 186 L100 153 A53 53 0 0 0 146 126.5 Z' fill='%239aa6bd'/%3E%3Cpath d='M100 186 A86 86 0 0 1 25.5 143 L54 126.5 A53 53 0 0 0 100 153 Z' fill='%239aa6bd'/%3E%3Cpath d='M21 135 A86 86 0 0 1 21 65 L49.5 81.5 A53 53 0 0 0 49.5 118.5 Z' fill='%239aa6bd'/%3E%3Cpath d='M25.5 57 A86 86 0 0 1 100 14 L100 47 A53 53 0 0 0 54 73.5 Z' fill='%239aa6bd'/%3E%3Ccircle cx='100' cy='100' r='31' fill='none' stroke='%239aa6bd' stroke-width='6'/%3E%3Cpolygon points='100,82 117,94 111,115 89,115 83,94' fill='%239aa6bd'/%3E%3C/g%3E%3C/svg%3E")`;
+  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg opacity='0.14'%3E%3Cpath d='M100 12 A88 88 0 0 1 176.2 56 L146.8 73 A54 54 0 0 0 100 46 Z' fill='%23ccff33'/%3E%3Cpath d='M181 64.5 A88 88 0 0 1 181 135.5 L151.6 118.5 A54 54 0 0 0 151.6 81.5 Z' fill='%23f3f5f9'/%3E%3Cpath d='M176.2 144 A88 88 0 0 1 100 188 L100 154 A54 54 0 0 0 146.8 127 Z' fill='%23f3f5f9'/%3E%3Cpath d='M100 188 A88 88 0 0 1 23.8 144 L53.2 127 A54 54 0 0 0 100 154 Z' fill='%23f3f5f9'/%3E%3Cpath d='M19 135.5 A88 88 0 0 1 19 64.5 L48.4 81.5 A54 54 0 0 0 48.4 118.5 Z' fill='%23f3f5f9'/%3E%3Cpath d='M23.8 56 A88 88 0 0 1 100 12 L100 46 A54 54 0 0 0 53.2 73 Z' fill='%23f3f5f9'/%3E%3Ccircle cx='100' cy='100' r='32' fill='%230b1220'/%3E%3Cpolygon points='100,77 122,93 114,119 86,119 78,93' fill='%23f3f5f9'/%3E%3Cline x1='100' y1='77' x2='100' y2='68' stroke='%23f3f5f9' strokeWidth='4'/%3E%3Cline x1='122' y1='93' x2='131' y2='90' stroke='%23f3f5f9' strokeWidth='4'/%3E%3Cline x1='114' y1='119' x2='120' y2='127' stroke='%23f3f5f9' strokeWidth='4'/%3E%3Cline x1='86' y1='119' x2='80' y2='127' stroke='%23f3f5f9' strokeWidth='4'/%3E%3Cline x1='78' y1='93' x2='69' y2='90' stroke='%23f3f5f9' strokeWidth='4'/%3E%3C/g%3E%3C/svg%3E")`;
 
 function CopyIcon() {
   return (
@@ -36,7 +36,7 @@ function CopyIcon() {
   );
 }
 
-function SectorHubLogo({ size = 26 }) {
+function SectorHubLogo({ size = 28 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" aria-hidden="true" style={{ flex: 'none' }}>
       <path d="M100 12 A88 88 0 0 1 176.2 56 L146.8 73 A54 54 0 0 0 100 46 Z" fill="#ccff33" />
@@ -109,26 +109,21 @@ export default function Admin() {
         }
         .sh-l4-search {
           flex: 1;
-          min-width: 190px;
+          min-width: 170px;
           height: 38px;
           border-radius: 19px;
           border: 1px solid rgba(154, 166, 189, .32);
           background: rgba(17, 26, 44, .92);
           padding: 0 14px;
-          font-size: 14px;
-          color: inherit;
+          font-size: 13.5px;
+          color: #ffffff;
         }
 
         .sh-l4-tabs {
           display: flex;
-          flex-wrap: nowrap;
-          overflow-x: auto;
-          scrollbar-width: none;
+          flex-wrap: wrap;
           gap: 6px;
-          padding-bottom: 2px;
         }
-        .sh-l4-tabs::-webkit-scrollbar { display: none; }
-
         .sh-l4-divider {
           height: 1px;
           background: rgba(154, 166, 189, .28);
@@ -144,7 +139,7 @@ export default function Admin() {
           background: rgba(17, 26, 44, .92);
           font-size: 12px;
           font-weight: 700;
-          color: inherit;
+          color: #ffffff;
           white-space: nowrap;
           cursor: pointer;
         }
@@ -156,13 +151,13 @@ export default function Admin() {
 
         .sh-l4-csv {
           flex: none;
-          min-height: 34px;
+          min-height: 38px;
           padding: 0 14px;
-          border-radius: 17px;
+          border-radius: 19px;
           border: 1.5px solid #ccff33;
           background: rgba(204, 255, 51, .12);
           color: #ccff33;
-          font-size: 12px;
+          font-size: 12.5px;
           font-weight: 800;
           white-space: nowrap;
           cursor: pointer;
@@ -185,7 +180,7 @@ export default function Admin() {
         .sh-l4-card {
           position: relative;
           overflow: hidden;
-          background: rgba(17, 26, 44, .92);
+          background: rgba(17, 26, 44, .94);
           border: 1.5px solid #ccff33;
           border-radius: 4px 22px 4px 22px;
           padding: 0 10px 10px;
@@ -202,7 +197,7 @@ export default function Admin() {
           padding: 9px 12px;
           border-radius: 4px 20px 0 0;
           font-weight: 800;
-          font-size: 14px;
+          font-size: 13.5px;
           line-height: 1.25;
           text-align: left;
           cursor: pointer;
@@ -224,7 +219,7 @@ export default function Admin() {
           font-family: 'Noto Sans Georgian', sans-serif;
           font-size: 11px;
           font-weight: 600;
-          color: var(--mute, #9aa6bd);
+          color: #f3f5f9;
         }
         .sh-l4-field {
           display: flex;
@@ -236,8 +231,8 @@ export default function Admin() {
         .sh-l4-field > a {
           flex: 1;
           min-width: 0;
-          font-size: 12px;
-          color: inherit;
+          font-size: 11.5px;
+          color: #ffffff;
           text-decoration: none;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -251,8 +246,8 @@ export default function Admin() {
         }
         .sh-l4-copy {
           flex: none;
-          width: 30px;
-          height: 30px;
+          width: 28px;
+          height: 28px;
           border-radius: 9px;
           border: 1px solid rgba(204, 255, 51, .45);
           background: transparent;
@@ -263,14 +258,17 @@ export default function Admin() {
         }
         .sh-l4-copy:hover { background: rgba(204, 255, 51, .16); }
         .sh-l4-members {
-          font-size: 12px;
-          line-height: 1.55;
-          color: var(--mute, #9aa6bd);
-          background: rgba(27, 39, 64, .78);
+          font-size: 10.5px;
+          line-height: 1.45;
+          color: #f3f5f9;
+          background: rgba(11, 18, 32, .85);
+          border: 1px solid rgba(243, 245, 249, .14);
           border-radius: 10px;
           padding: 7px 8px;
+          white-space: normal;
           overflow-wrap: anywhere;
         }
+        .sh-l4-members b { color: #ffffff; }
         .sh-l4-status {
           min-height: 32px;
           border-radius: 16px;
@@ -309,6 +307,7 @@ export default function Admin() {
           display: flex;
           flex-direction: column;
           gap: 10px;
+          color: #f3f5f9;
         }
       `}</style>
 
@@ -577,6 +576,9 @@ function Panel() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="ძებნა: გუნდი, კაპიტანი, ტელეფონი..."
         />
+        <button type="button" className="sh-l4-csv" onClick={exportCsv}>
+          CSV ექსპორტი
+        </button>
         <button className="btn g" type="button" onClick={() => supabase.auth.signOut()}>
           გასვლა
         </button>
@@ -622,9 +624,6 @@ function Panel() {
           onClick={() => setPayFilter('paid')}
         >
           გადახდილია {paidCount}
-        </button>
-        <button type="button" className="sh-l4-csv" onClick={exportCsv}>
-          CSV ექსპორტი
         </button>
       </div>
 
