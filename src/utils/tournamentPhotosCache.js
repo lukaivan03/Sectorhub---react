@@ -3,27 +3,37 @@ import { preloadImages } from './mediaPreload';
 
 const BUCKET = 'gallery';
 
-const cacheById = new Map();
-const inflightById = new Map();
+const TOURNAMENT_ALBUMS = {
+  t2: 'dec-21',
+  t1: 'nov-30',
+};
+
+const cacheByKey = new Map();
+const inflightByKey = new Map();
+
+export function resolveTournamentKey(tournamentId) {
+  return tournamentId === 't1' ? 't1' : 't2';
+}
 
 export function getCachedTournamentPhotos(tournamentId) {
-  return cacheById.get(tournamentId) || null;
+  const key = resolveTournamentKey(tournamentId);
+  return cacheByKey.get(key) || null;
 }
 
 export async function prefetchTournamentPhotos(tournamentId, { preloadLimit = 6 } = {}) {
-  if (!tournamentId) return [];
-  if (cacheById.has(tournamentId)) return cacheById.get(tournamentId);
-  if (inflightById.has(tournamentId)) return inflightById.get(tournamentId);
+  const key = resolveTournamentKey(tournamentId);
+  const albumId = TOURNAMENT_ALBUMS[key];
 
-  const folder = `tournaments/${tournamentId}`;
+  if (cacheByKey.has(key)) return cacheByKey.get(key);
+  if (inflightByKey.has(key)) return inflightByKey.get(key);
 
   const promise = (async () => {
     const { data, error } = await supabase.storage
       .from(BUCKET)
-      .list(folder, { limit: 100, sortBy: { column: 'name', order: 'asc' } });
+      .list(albumId, { limit: 200, sortBy: { column: 'name', order: 'asc' } });
 
     if (error || !data) {
-      inflightById.delete(tournamentId);
+      inflightByKey.delete(key);
       return [];
     }
 
@@ -34,27 +44,21 @@ export async function prefetchTournamentPhotos(tournamentId, { preloadLimit = 6 
           !f.name.startsWith('.') &&
           /\.(jpe?g|png|webp)$/i.test(f.name)
       )
-      .map((f, idx) => {
-        const path = `${folder}/${f.name}`;
+      .map((f) => {
+        const path = `${albumId}/${f.name}`;
         const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path);
-        const v = encodeURIComponent(f.updated_at || f.id || '1');
-        const sep = pub.publicUrl.includes('?') ? '&' : '?';
-        return {
-          name: f.name,
-          url: `${pub.publicUrl}${sep}v=${v}`,
-          alt: `${tournamentId} — ${idx + 1}`,
-        };
+        return { name: f.name, url: pub.publicUrl };
       });
 
-    cacheById.set(tournamentId, files);
+    cacheByKey.set(key, files);
     preloadImages(
       files.slice(0, preloadLimit).map((p) => p.url),
       { priority: 'low', limit: preloadLimit }
     );
-    inflightById.delete(tournamentId);
+    inflightByKey.delete(key);
     return files;
   })();
 
-  inflightById.set(tournamentId, promise);
+  inflightByKey.set(key, promise);
   return promise;
 }
