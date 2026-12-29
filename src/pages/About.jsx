@@ -1,8 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../supabase';
-
-const BUCKET = 'gallery';
-const FOLDER = 'about';
+import { getCachedAboutPhotos, prefetchAboutPhotos } from '../utils/aboutCache.js';
 
 function AboutPhotoSlot({ photo, loading }) {
   if (loading) {
@@ -30,48 +27,18 @@ function AboutPhotoSlot({ photo, loading }) {
 }
 
 export default function About() {
-  const [photos, setPhotos] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const initial = getCachedAboutPhotos();
+  const [photos, setPhotos] = useState(initial || []);
+  const [loading, setLoading] = useState(!initial);
 
   useEffect(() => {
     let active = true;
 
     async function loadAboutPhotos() {
-      setLoading(true);
-      const { data, error } = await supabase.storage
-        .from(BUCKET)
-        .list(FOLDER, { limit: 20, sortBy: { column: 'name', order: 'asc' } });
-
+      if (!initial) setLoading(true);
+      const files = await prefetchAboutPhotos();
       if (!active) return;
-
-      if (error || !data) {
-        setPhotos([]);
-        setLoading(false);
-        return;
-      }
-
-      const files = data
-        .filter(
-          (f) =>
-            f.name &&
-            !f.name.startsWith('.') &&
-            /\.(jpe?g|png|webp)$/i.test(f.name)
-        )
-        .slice(0, 3)
-        .reverse()
-        .map((f, idx) => {
-          const path = `${FOLDER}/${f.name}`;
-          const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path);
-          const v = encodeURIComponent(f.updated_at || f.id || '1');
-          const sep = pub.publicUrl.includes('?') ? '&' : '?';
-          return {
-            name: f.name,
-            url: `${pub.publicUrl}${sep}v=${v}`,
-            alt: `SectorHub — ${idx + 1}`,
-          };
-        });
-
-      setPhotos(files);
+      setPhotos(files || []);
       setLoading(false);
     }
 
@@ -79,7 +46,7 @@ export default function About() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initial]);
 
   return (
     <section className="pg on">
