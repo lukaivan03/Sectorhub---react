@@ -7,65 +7,64 @@ export default function Footer() {
   return (
     <footer className="sh-footer">
       <style>{`
-        .sh-footer {
-          border-top: 1px solid rgba(154, 166, 189, .24);
-          padding: 20px 0 calc(24px + env(safe-area-inset-bottom, 0px));
-          margin-top: 28px;
+        footer.sh-footer {
+          border-top: 1px solid rgba(154, 166, 189, .24) !important;
+          padding: 20px 0 calc(26px + env(safe-area-inset-bottom, 0px)) !important;
+          margin-top: 28px !important;
         }
-        .sh-footer-inner {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
+        footer.sh-footer .w.fw.sh-footer-inner {
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          gap: 12px !important;
         }
-        .sh-footer-meta {
-          margin: 0 0 2px;
-          font-size: 13px;
-          line-height: 1.5;
-          color: #b8c3d6;
+        footer.sh-footer .sh-footer-meta {
+          margin: 0 !important;
+          font-size: 13px !important;
+          line-height: 1.5 !important;
+          color: #b8c3d6 !important;
         }
-        .sh-footer-row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 14px;
-          flex-wrap: wrap;
-          width: 100%;
+        footer.sh-footer .sh-footer-row {
+          display: flex !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          gap: 14px !important;
+          flex-wrap: wrap !important;
+          width: 100% !important;
         }
-        .sh-footer .so {
-          display: flex;
-          align-items: center;
-          gap: 8px;
+        footer.sh-footer .so {
+          display: flex !important;
+          align-items: center !important;
+          gap: 8px !important;
         }
-        .sh-footer .so a {
-          width: 38px;
-          height: 38px;
-          border-radius: 11px;
-          border: 1px solid rgba(154, 166, 189, .35);
-          background: rgba(17, 26, 44, .92);
-          color: #e6ecf7;
-          display: grid;
-          place-items: center;
-          transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+        footer.sh-footer .so a {
+          width: 38px !important;
+          height: 38px !important;
+          border-radius: 11px !important;
+          border: 1px solid rgba(154, 166, 189, .35) !important;
+          background: rgba(17, 26, 44, .92) !important;
+          color: #e6ecf7 !important;
+          display: grid !important;
+          place-items: center !important;
         }
-        .sh-footer .so a:hover {
-          border-color: #ccff33;
-          color: #ccff33;
-          background: rgba(204, 255, 51, .08);
+        footer.sh-footer .so a:hover {
+          border-color: #ccff33 !important;
+          color: #ccff33 !important;
         }
-        .sh-footer .so svg {
-          width: 17px;
-          height: 17px;
+        footer.sh-footer .so svg {
+          width: 17px !important;
+          height: 17px !important;
         }
-        .sh-footer-mail {
-          color: #dce3f0;
-          font-size: 13px;
-          text-decoration: none;
-          overflow-wrap: anywhere;
-          padding: 4px 2px;
-          transition: color .15s ease;
+        footer.sh-footer .sh-footer-mail {
+          margin-left: 0 !important;
+          text-align: left !important;
+          color: #dce3f0 !important;
+          font-size: 13px !important;
+          text-decoration: none !important;
+          overflow-wrap: anywhere !important;
         }
-        .sh-footer-mail:hover {
-          color: #ccff33;
+        footer.sh-footer .sh-footer-mail:hover {
+          color: #ccff33 !important;
         }
       `}</style>
 
