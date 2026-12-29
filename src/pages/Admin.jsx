@@ -30,13 +30,13 @@ const BG_WATERMARK =
 
 function CopyIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
       <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
     </svg>
   );
 }
 
-function SectorHubLogo({ size = 28 }) {
+function SectorHubLogo({ size = 24 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" aria-hidden="true" style={{ flex: 'none' }}>
       <path d="M100 12 A88 88 0 0 1 176.2 56 L146.8 73 A54 54 0 0 0 100 46 Z" fill="#ccff33" />
@@ -54,6 +54,19 @@ function SectorHubLogo({ size = 28 }) {
       <line x1="78" y1="93" x2="69" y2="90" stroke="#f3f5f9" strokeWidth="4" />
     </svg>
   );
+}
+
+function getTeamMembersList(r) {
+  const list = [];
+  if (r.captain_name) list.push(`${r.captain_name} (კაპ.)`);
+  if (r.vice_captain_name) list.push(`${r.vice_captain_name} (ვიცე-კაპ.)`);
+  if (Array.isArray(r.other_members)) {
+    for (const m of r.other_members) {
+      const clean = String(m || '').trim();
+      if (clean) list.push(clean);
+    }
+  }
+  return list;
 }
 
 export default function Admin() {
@@ -82,62 +95,77 @@ export default function Admin() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
-          margin-bottom: 12px;
+          gap: 8px;
+          margin-bottom: 10px;
         }
         .sh-l4-brand {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: 8px;
           min-width: 0;
         }
         .sh-l4-brand h1 {
           margin: 0;
-          font-size: 20px;
+          font-size: 16.5px;
           line-height: 1.2;
           font-family: 'Noto Sans Georgian', sans-serif;
+          white-space: nowrap;
         }
         .sh-l4-brand b { font-family: Poppins, sans-serif; font-weight: 700; }
         .sh-l4-brand i { font-style: normal; font-family: Poppins, sans-serif; color: #ccff33; }
 
+        .sh-l4-logout {
+          flex: none;
+          min-height: 32px;
+          padding: 0 11px;
+          border-radius: 16px;
+          border: 1px solid rgba(154, 166, 189, .38);
+          background: rgba(17, 26, 44, .92);
+          color: #f3f5f9;
+          font-size: 11px;
+          font-weight: 700;
+          white-space: nowrap;
+          cursor: pointer;
+        }
+        .sh-l4-logout:hover { border-color: #ccff33; color: #ccff33; }
+
         .sh-l4-toolbar {
           display: flex;
-          flex-wrap: wrap;
           align-items: center;
-          gap: 8px;
-          margin-bottom: 10px;
+          gap: 7px;
+          margin-bottom: 8px;
         }
         .sh-l4-search {
           flex: 1;
-          min-width: 170px;
-          height: 38px;
-          border-radius: 19px;
+          min-width: 0;
+          height: 34px;
+          border-radius: 17px;
           border: 1px solid rgba(154, 166, 189, .32);
           background: rgba(17, 26, 44, .92);
-          padding: 0 14px;
-          font-size: 13.5px;
+          padding: 0 12px;
+          font-size: 12px;
           color: #ffffff;
         }
 
         .sh-l4-tabs {
           display: flex;
           flex-wrap: wrap;
-          gap: 6px;
+          gap: 4px;
         }
         .sh-l4-divider {
           height: 1px;
           background: rgba(154, 166, 189, .28);
-          margin: 10px 0;
+          margin: 8px 0;
         }
 
         .sh-l4-chip {
           flex: none;
-          min-height: 34px;
-          padding: 0 11px;
-          border-radius: 17px;
+          min-height: 29px;
+          padding: 0 8px;
+          border-radius: 14px;
           border: 1.5px solid rgba(154, 166, 189, .32);
           background: rgba(17, 26, 44, .92);
-          font-size: 12px;
+          font-size: 10.5px;
           font-weight: 700;
           color: #ffffff;
           white-space: nowrap;
@@ -151,13 +179,13 @@ export default function Admin() {
 
         .sh-l4-csv {
           flex: none;
-          min-height: 38px;
-          padding: 0 14px;
-          border-radius: 19px;
+          min-height: 34px;
+          padding: 0 11px;
+          border-radius: 17px;
           border: 1.5px solid #ccff33;
           background: rgba(204, 255, 51, .12);
           color: #ccff33;
-          font-size: 12.5px;
+          font-size: 11px;
           font-weight: 800;
           white-space: nowrap;
           cursor: pointer;
@@ -170,8 +198,8 @@ export default function Admin() {
         .sh-l4-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 10px;
-          margin-top: 12px;
+          gap: 9px;
+          margin-top: 10px;
         }
         @media (min-width: 860px) {
           .sh-l4-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -183,21 +211,21 @@ export default function Admin() {
           background: rgba(17, 26, 44, .94);
           border: 1.5px solid #ccff33;
           border-radius: 4px 22px 4px 22px;
-          padding: 0 10px 10px;
+          padding: 0 9px 9px;
           display: flex;
           flex-direction: column;
-          gap: 7px;
+          gap: 6px;
           backdrop-filter: blur(4px);
         }
         .sh-l4-name {
           border: 0;
           background: #ccff33;
           color: #0b1220;
-          margin: 0 -10px;
-          padding: 9px 12px;
+          margin: 0 -9px;
+          padding: 8px 10px;
           border-radius: 4px 20px 0 0;
           font-weight: 800;
-          font-size: 13.5px;
+          font-size: 12.5px;
           line-height: 1.25;
           text-align: left;
           cursor: pointer;
@@ -211,27 +239,27 @@ export default function Admin() {
           padding-top: 2px;
           font-family: Poppins, sans-serif;
           font-weight: 700;
-          font-size: 28px;
+          font-size: 24px;
           line-height: 1;
           color: #ccff33;
         }
         .sh-l4-num small {
           font-family: 'Noto Sans Georgian', sans-serif;
-          font-size: 11px;
+          font-size: 10px;
           font-weight: 600;
           color: #f3f5f9;
         }
         .sh-l4-field {
           display: flex;
           align-items: center;
-          gap: 5px;
+          gap: 4px;
           min-width: 0;
         }
         .sh-l4-field > span,
         .sh-l4-field > a {
           flex: 1;
           min-width: 0;
-          font-size: 11.5px;
+          font-size: 11px;
           color: #ffffff;
           text-decoration: none;
           overflow: hidden;
@@ -240,15 +268,15 @@ export default function Admin() {
         }
         .sh-l4-field > a {
           background: rgba(27, 39, 64, .95);
-          border-radius: 10px;
-          padding: 6px 8px;
+          border-radius: 9px;
+          padding: 5px 7px;
           font-weight: 700;
         }
         .sh-l4-copy {
           flex: none;
-          width: 28px;
-          height: 28px;
-          border-radius: 9px;
+          width: 26px;
+          height: 26px;
+          border-radius: 8px;
           border: 1px solid rgba(204, 255, 51, .45);
           background: transparent;
           color: #ccff33;
@@ -257,25 +285,33 @@ export default function Admin() {
           cursor: pointer;
         }
         .sh-l4-copy:hover { background: rgba(204, 255, 51, .16); }
+
         .sh-l4-members {
-          font-size: 10.5px;
+          font-size: 10px;
           line-height: 1.45;
-          color: #f3f5f9;
-          background: rgba(11, 18, 32, .85);
-          border: 1px solid rgba(243, 245, 249, .14);
-          border-radius: 10px;
-          padding: 7px 8px;
+          color: #ffffff;
+          background: rgba(11, 18, 32, .86);
+          border: 1px solid rgba(243, 245, 249, .16);
+          border-radius: 9px;
+          padding: 6px 7px;
           white-space: normal;
           overflow-wrap: anywhere;
         }
-        .sh-l4-members b { color: #ffffff; }
+        .sh-l4-members-list {
+          margin: 0;
+          padding-left: 16px;
+        }
+        .sh-l4-members-list li {
+          margin-bottom: 1px;
+        }
+
         .sh-l4-status {
-          min-height: 32px;
-          border-radius: 16px;
+          min-height: 30px;
+          border-radius: 15px;
           border: 1.5px solid #ffb454;
           background: transparent;
           color: #ffb454;
-          font-size: 11.5px;
+          font-size: 11px;
           font-weight: 800;
           margin-top: auto;
           cursor: pointer;
@@ -313,11 +349,20 @@ export default function Admin() {
 
       <div className="sh-l4-head">
         <div className="sh-l4-brand">
-          <SectorHubLogo size={28} />
+          <SectorHubLogo size={24} />
           <h1>
             <b>Sector</b><i>Hub</i> · {admin ? 'ადმინი' : 'შესვლა'}
           </h1>
         </div>
+        {admin && (
+          <button
+            className="sh-l4-logout"
+            type="button"
+            onClick={() => supabase.auth.signOut()}
+          >
+            გასვლა
+          </button>
+        )}
       </div>
 
       {user === undefined ? (
@@ -539,25 +584,29 @@ function Panel() {
         </div>
       );
     }
-    const members = Array.isArray(r.other_members) ? r.other_members : [];
-    const text = [
-      r.vice_captain_name ? `ვიცე-კაპ.: ${r.vice_captain_name}` : '',
-      ...members,
-    ]
-      .filter(Boolean)
-      .join(', ');
+
+    const members = getTeamMembersList(r);
+    const copyValue = members.map((m, i) => `${i + 1}. ${m}`).join('\n');
+
     return (
       <>
         <div className="sh-l4-members">
-          {r.vice_captain_name && <div><b>ვიცე-კაპ.:</b> {r.vice_captain_name}</div>}
-          <div>{members.length ? members.join(', ') : 'წევრები არ არის'}</div>
+          {members.length ? (
+            <ol className="sh-l4-members-list">
+              {members.map((m, i) => (
+                <li key={i}>{m}</li>
+              ))}
+            </ol>
+          ) : (
+            'წევრები არ არის'
+          )}
         </div>
         <div className="sh-l4-field">
           <span />
           <button
             type="button"
             className="sh-l4-copy"
-            onClick={() => copyText(text, `${r.id}-players`)}
+            onClick={() => copyText(copyValue, `${r.id}-players`)}
             aria-label="წევრების კოპირება"
           >
             {copiedKey === `${r.id}-players` ? '✓' : <CopyIcon />}
@@ -566,6 +615,8 @@ function Panel() {
       </>
     );
   };
+
+  const selectedMembers = selected ? getTeamMembersList(selected) : [];
 
   return (
     <>
@@ -578,9 +629,6 @@ function Panel() {
         />
         <button type="button" className="sh-l4-csv" onClick={exportCsv}>
           CSV ექსპორტი
-        </button>
-        <button className="btn g" type="button" onClick={() => supabase.auth.signOut()}>
-          გასვლა
         </button>
       </div>
 
@@ -677,17 +725,23 @@ function Panel() {
           onClick={() => setSelected(null)}
         >
           <div className="sh-l4-sheet" onClick={(e) => e.stopPropagation()}>
-            <strong style={{ fontSize: 20, color: '#ccff33' }}>{selected.team_name}</strong>
+            <strong style={{ fontSize: 19, color: '#ccff33' }}>{selected.team_name}</strong>
             <div><b>კაპიტანი:</b> {selected.captain_name || '-'}</div>
             <div><b>ტელეფონი:</b> {selected.captain_phone || '-'}</div>
             <div><b>ელ-ფოსტა:</b> {selected.captain_email || '-'}</div>
             <div><b>ბმული:</b> {selected.captain_social || '-'}</div>
             <div><b>ვიცე-კაპიტანი:</b> {selected.vice_captain_name || '-'}</div>
             <div>
-              <b>წევრები:</b>{' '}
-              {(selected.other_members || []).length
-                ? (selected.other_members || []).join(', ')
-                : '-'}
+              <b>განაცხადი ({selectedMembers.length}):</b>
+              {selectedMembers.length ? (
+                <ol className="sh-l4-members-list" style={{ marginTop: 4 }}>
+                  {selectedMembers.map((m, i) => (
+                    <li key={i}>{m}</li>
+                  ))}
+                </ol>
+              ) : (
+                ' -'
+              )}
             </div>
             <div>
               <b>თარიღი:</b>{' '}
