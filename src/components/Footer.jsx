@@ -5,23 +5,81 @@ import logo from '../../logo.png';
 
 export default function Footer() {
   return (
-    <footer>
-      <div className="w fw">
+    <footer className="sh-footer">
+      <style>{`
+        .sh-footer {
+          border-top: 1px solid rgba(154, 166, 189, .24);
+          padding: 20px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+          margin-top: 28px;
+        }
+        .sh-footer-inner {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .sh-footer-meta {
+          margin: 0 0 2px;
+          font-size: 13px;
+          line-height: 1.5;
+          color: #b8c3d6;
+        }
+        .sh-footer-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 14px;
+          flex-wrap: wrap;
+          width: 100%;
+        }
+        .sh-footer .so {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .sh-footer .so a {
+          width: 38px;
+          height: 38px;
+          border-radius: 11px;
+          border: 1px solid rgba(154, 166, 189, .35);
+          background: rgba(17, 26, 44, .92);
+          color: #e6ecf7;
+          display: grid;
+          place-items: center;
+          transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+        }
+        .sh-footer .so a:hover {
+          border-color: #ccff33;
+          color: #ccff33;
+          background: rgba(204, 255, 51, .08);
+        }
+        .sh-footer .so svg {
+          width: 17px;
+          height: 17px;
+        }
+        .sh-footer-mail {
+          color: #dce3f0;
+          font-size: 13px;
+          text-decoration: none;
+          overflow-wrap: anywhere;
+          padding: 4px 2px;
+          transition: color .15s ease;
+        }
+        .sh-footer-mail:hover {
+          color: #ccff33;
+        }
+      `}</style>
+
+      <div className="w fw sh-footer-inner">
         <Link className="lg" to="/" onClick={() => window.scrollTo(0, 0)}>
           <img src={logo} alt="" />
           <Wordmark />
         </Link>
-        <span className="t">სპორტული ვიქტორინა · 16 გუნდი · გუნდში მაქსიმუმ 6 მოთამაშე</span>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '12px',
-            flexWrap: 'wrap',
-            width: '100%',
-          }}
-        >
+
+        <p className="t sh-footer-meta">
+          სპორტული ვიქტორინა · 16 გუნდი · გუნდში მაქსიმუმ 6 მოთამაშე
+        </p>
+
+        <div className="sh-footer-row">
           <div className="so">
             <a target="_blank" rel="noopener noreferrer" aria-label="Instagram" href={LINKS.instagram}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -41,11 +99,8 @@ export default function Footer() {
               </svg>
             </a>
           </div>
-          <a
-            className="t"
-            href="mailto:sectorhub.03@gmail.com"
-            style={{ marginLeft: 'auto', textAlign: 'right' }}
-          >
+
+          <a className="t sh-footer-mail" href="mailto:sectorhub.03@gmail.com">
             sectorhub.03@gmail.com
           </a>
         </div>
