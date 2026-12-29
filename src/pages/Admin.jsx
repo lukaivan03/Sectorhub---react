@@ -25,27 +25,34 @@ const VIEWS = [
 ];
 
 const BG_WATERMARK =
-  `radial-gradient(circle at 50% 45%, rgba(11,18,32,.38) 0%, rgba(11,18,32,.88) 72%, rgba(11,18,32,.97) 100%),` +
-  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23293a5c' stroke-width='26' opacity='0.42'%3E%3Ccircle cx='200' cy='200' r='148' stroke-dasharray='158 20'/%3E%3Cpath d='M200 52a148 148 0 0 1 128 74' stroke='%2389b316' opacity='0.55'/%3E%3Ccircle cx='200' cy='200' r='52' fill='%231b2944' stroke='none'/%3E%3C/g%3E%3C/svg%3E")`;
+  `radial-gradient(circle at 50% 45%, rgba(11,18,32,.36) 0%, rgba(11,18,32,.88) 72%, rgba(11,18,32,.97) 100%),` +
+  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg opacity='0.14'%3E%3Cpath d='M100 14 A86 86 0 0 1 174.5 57 L146 73.5 A53 53 0 0 0 100 47 Z' fill='%23ccff33'/%3E%3Cpath d='M179 65 A86 86 0 0 1 179 135 L150.5 118.5 A53 53 0 0 0 150.5 81.5 Z' fill='%239aa6bd'/%3E%3Cpath d='M174.5 143 A86 86 0 0 1 100 186 L100 153 A53 53 0 0 0 146 126.5 Z' fill='%239aa6bd'/%3E%3Cpath d='M100 186 A86 86 0 0 1 25.5 143 L54 126.5 A53 53 0 0 0 100 153 Z' fill='%239aa6bd'/%3E%3Cpath d='M21 135 A86 86 0 0 1 21 65 L49.5 81.5 A53 53 0 0 0 49.5 118.5 Z' fill='%239aa6bd'/%3E%3Cpath d='M25.5 57 A86 86 0 0 1 100 14 L100 47 A53 53 0 0 0 54 73.5 Z' fill='%239aa6bd'/%3E%3Ccircle cx='100' cy='100' r='31' fill='none' stroke='%239aa6bd' stroke-width='6'/%3E%3Cpolygon points='100,82 117,94 111,115 89,115 83,94' fill='%239aa6bd'/%3E%3C/g%3E%3C/svg%3E")`;
 
 function CopyIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
       <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
     </svg>
   );
 }
 
-function BrandLogo() {
+function SectorHubLogo({ size = 26 }) {
   return (
-    <div className="sh-admin-logo">
-      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" strokeWidth="6" aria-hidden="true">
-        <circle cx="16" cy="16" r="12" stroke="currentColor" strokeDasharray="13.5 1.6" />
-        <path d="M16 4a12 12 0 0 1 10.4 6" stroke="#ccff33" />
-        <circle cx="16" cy="16" r="4" fill="currentColor" />
-      </svg>
-      <span><b>Sector</b><i>Hub</i></span>
-    </div>
+    <svg width={size} height={size} viewBox="0 0 200 200" aria-hidden="true" style={{ flex: 'none' }}>
+      <path d="M100 12 A88 88 0 0 1 176.2 56 L146.8 73 A54 54 0 0 0 100 46 Z" fill="#ccff33" />
+      <path d="M181 64.5 A88 88 0 0 1 181 135.5 L151.6 118.5 A54 54 0 0 0 151.6 81.5 Z" fill="#f3f5f9" />
+      <path d="M176.2 144 A88 88 0 0 1 100 188 L100 154 A54 54 0 0 0 146.8 127 Z" fill="#f3f5f9" />
+      <path d="M100 188 A88 88 0 0 1 23.8 144 L53.2 127 A54 54 0 0 0 100 154 Z" fill="#f3f5f9" />
+      <path d="M19 135.5 A88 88 0 0 1 19 64.5 L48.4 81.5 A54 54 0 0 0 48.4 118.5 Z" fill="#f3f5f9" />
+      <path d="M23.8 56 A88 88 0 0 1 100 12 L100 46 A54 54 0 0 0 53.2 73 Z" fill="#f3f5f9" />
+      <circle cx="100" cy="100" r="32" fill="#0b1220" />
+      <polygon points="100,77 122,93 114,119 86,119 78,93" fill="#f3f5f9" />
+      <line x1="100" y1="77" x2="100" y2="68" stroke="#f3f5f9" strokeWidth="4" />
+      <line x1="122" y1="93" x2="131" y2="90" stroke="#f3f5f9" strokeWidth="4" />
+      <line x1="114" y1="119" x2="120" y2="127" stroke="#f3f5f9" strokeWidth="4" />
+      <line x1="86" y1="119" x2="80" y2="127" stroke="#f3f5f9" strokeWidth="4" />
+      <line x1="78" y1="93" x2="69" y2="90" stroke="#f3f5f9" strokeWidth="4" />
+    </svg>
   );
 }
 
@@ -61,150 +68,181 @@ export default function Admin() {
   const admin = isAdmin(user);
 
   return (
-    <section className="pg on sh-admin-pg" style={{ backgroundImage: BG_WATERMARK }}>
+    <section className="pg on sh-l4-pg" style={{ backgroundImage: BG_WATERMARK }}>
       <style>{`
-        .sh-admin-pg {
+        .sh-l4-pg {
           position: relative;
           background-repeat: no-repeat;
-          background-position: center 220px;
-          background-size: min(92vw, 540px);
+          background-position: center 240px;
+          background-size: min(92vw, 520px);
           border-radius: 20px;
           padding-bottom: 48px;
         }
-        .sh-admin-top {
+        .sh-l4-head {
           display: flex;
-          flex-wrap: wrap;
           align-items: center;
+          justify-content: space-between;
           gap: 10px;
           margin-bottom: 12px;
         }
-        .sh-admin-logo {
-          font-family: Poppins, sans-serif;
-          font-size: 19px;
-          font-weight: 300;
+        .sh-l4-brand {
           display: flex;
           align-items: center;
-          gap: 8px;
-          white-space: nowrap;
+          gap: 10px;
+          min-width: 0;
         }
-        .sh-admin-logo b { font-weight: 700; }
-        .sh-admin-logo i { font-style: normal; color: #ccff33; }
-        .sh-admin-search {
+        .sh-l4-brand h1 {
+          margin: 0;
+          font-size: 20px;
+          line-height: 1.2;
+          font-family: 'Noto Sans Georgian', sans-serif;
+        }
+        .sh-l4-brand b {
+          font-family: Poppins, sans-serif;
+          font-weight: 700;
+        }
+        .sh-l4-brand i {
+          font-style: normal;
+          font-family: Poppins, sans-serif;
+          color: #ccff33;
+        }
+        .sh-l4-toolbar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 10px;
+        }
+        .sh-l4-search {
           flex: 1;
-          min-width: 200px;
-          max-width: 360px;
-          margin-left: auto;
-          height: 40px;
-          border-radius: 20px;
+          min-width: 190px;
+          height: 38px;
+          border-radius: 19px;
           border: 1px solid var(--line, #22304a);
           background: rgba(17, 26, 44, .92);
           padding: 0 14px;
-          font-size: 15px;
+          font-size: 14px;
           color: inherit;
         }
-        .sh-admin-tabs {
+        .sh-l4-tabs {
           display: flex;
           flex-wrap: wrap;
           gap: 6px;
           margin-bottom: 10px;
         }
-        .sh-admin-chip {
-          min-height: 36px;
+        .sh-l4-chip {
+          min-height: 34px;
           padding: 0 12px;
-          border-radius: 18px;
+          border-radius: 17px;
           border: 1px solid var(--line, #22304a);
           background: rgba(17, 26, 44, .92);
-          font-size: 12.5px;
+          font-size: 12px;
           font-weight: 700;
           color: inherit;
           cursor: pointer;
         }
-        .sh-admin-chip[aria-pressed="true"] {
+        .sh-l4-chip[aria-pressed="true"] {
           background: #ccff33;
           color: #0b1220;
           border-color: #ccff33;
         }
-        .sh-admin-actions {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 14px;
-        }
-        .sh-csv-btn {
-          min-height: 38px;
-          padding: 0 16px;
-          border-radius: 14px;
+        .sh-l4-csv {
+          min-height: 34px;
+          padding: 0 14px;
+          border-radius: 17px;
           border: 1.5px solid #ccff33;
           background: rgba(11, 18, 32, .88);
           color: #ccff33;
-          font-size: 13px;
+          font-size: 12px;
           font-weight: 800;
           cursor: pointer;
         }
-        .sh-csv-btn:hover {
+        .sh-l4-csv:hover {
           background: #ccff33;
           color: #0b1220;
         }
-        .sh-admin-grid {
+        .sh-l4-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-          gap: 12px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
         }
-        .sh-team-card {
+        @media (min-width: 860px) {
+          .sh-l4-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+          }
+        }
+        .sh-l4-card {
           position: relative;
           overflow: hidden;
           background: rgba(17, 26, 44, .92);
           border: 1.5px solid var(--line, #22304a);
-          border-radius: 18px;
-          padding: 0 12px 12px;
+          border-radius: 4px 22px 4px 22px;
+          padding: 0 10px 10px;
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: 7px;
           backdrop-filter: blur(4px);
         }
-        .sh-team-name {
+        .sh-l4-name {
           border: 0;
           background: #ccff33;
           color: #0b1220;
-          margin: 0 -12px;
-          padding: 10px 12px;
-          border-radius: 15px 15px 0 0;
+          margin: 0 -10px;
+          padding: 9px 12px;
+          border-radius: 4px 20px 0 0;
           font-weight: 800;
-          font-size: 15px;
-          line-height: 1.3;
+          font-size: 14px;
+          line-height: 1.25;
           text-align: left;
           cursor: pointer;
           overflow-wrap: anywhere;
         }
-        .sh-field {
+        .sh-l4-num {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 6px;
+          padding-top: 2px;
+          font-family: Poppins, sans-serif;
+          font-weight: 700;
+          font-size: 28px;
+          line-height: 1;
+          color: #ccff33;
+        }
+        .sh-l4-num small {
+          font-family: 'Noto Sans Georgian', sans-serif;
+          font-size: 11px;
+          font-weight: 600;
+          color: var(--mute, #9aa6bd);
+        }
+        .sh-l4-field {
           display: flex;
           align-items: center;
-          gap: 6px;
+          gap: 5px;
           min-width: 0;
         }
-        .sh-field > span,
-        .sh-field > a {
+        .sh-l4-field > span,
+        .sh-l4-field > a {
           flex: 1;
           min-width: 0;
-          font-size: 12.5px;
+          font-size: 12px;
           color: inherit;
           text-decoration: none;
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
         }
-        .sh-field > a {
+        .sh-l4-field > a {
           background: rgba(27, 39, 64, .95);
           border-radius: 10px;
-          padding: 7px 9px;
+          padding: 6px 8px;
           font-weight: 700;
         }
-        .sh-copy-btn {
+        .sh-l4-copy {
           flex: none;
-          width: 32px;
-          height: 32px;
-          border-radius: 10px;
+          width: 30px;
+          height: 30px;
+          border-radius: 9px;
           border: 1px solid var(--line, #22304a);
           background: transparent;
           color: inherit;
@@ -212,32 +250,32 @@ export default function Admin() {
           place-items: center;
           cursor: pointer;
         }
-        .sh-copy-btn:hover { border-color: #ccff33; }
-        .sh-members-box {
-          font-size: 12.5px;
-          line-height: 1.65;
+        .sh-l4-copy:hover { border-color: #ccff33; }
+        .sh-l4-members {
+          font-size: 12px;
+          line-height: 1.55;
           color: var(--mute, #9aa6bd);
-          background: rgba(27, 39, 64, .75);
+          background: rgba(27, 39, 64, .78);
           border-radius: 10px;
-          padding: 8px 10px;
+          padding: 7px 8px;
           overflow-wrap: anywhere;
         }
-        .sh-status-btn {
-          min-height: 34px;
+        .sh-l4-status {
+          min-height: 32px;
           border-radius: 16px;
           border: 1.5px solid #ffb454;
           background: transparent;
           color: #ffb454;
-          font-size: 12px;
+          font-size: 11.5px;
           font-weight: 800;
           margin-top: auto;
           cursor: pointer;
         }
-        .sh-status-btn.paid {
+        .sh-l4-status.paid {
           border-color: #ccff33;
           color: #ccff33;
         }
-        .sh-sheet-backdrop {
+        .sh-l4-backdrop {
           position: fixed;
           inset: 0;
           z-index: 50;
@@ -247,14 +285,14 @@ export default function Admin() {
           justify-content: center;
           padding: 12px;
         }
-        .sh-sheet {
+        .sh-l4-sheet {
           width: 100%;
           max-width: 520px;
           max-height: 84vh;
           overflow: auto;
           background: #111a2c;
           border: 1px solid #22304a;
-          border-radius: 22px;
+          border-radius: 4px 22px 4px 22px;
           padding: 18px;
           display: flex;
           flex-direction: column;
@@ -262,11 +300,13 @@ export default function Admin() {
         }
       `}</style>
 
-      <div className="sh-admin-top">
-        <BrandLogo />
-        <h1 style={{ margin: 0, fontSize: 20 }}>
-          {admin ? 'ადმინის პანელი' : 'ადმინის შესვლა'}
-        </h1>
+      <div className="sh-l4-head">
+        <div className="sh-l4-brand">
+          <SectorHubLogo size={28} />
+          <h1>
+            <b>Sector</b><i>Hub</i> · {admin ? 'ადმინი' : 'შესვლა'}
+          </h1>
+        </div>
       </div>
 
       {user === undefined ? (
@@ -391,21 +431,7 @@ function Panel() {
     }
   };
 
-  const toggleStatus = async (r) => {
-    const nextStatus = r.status === 'paid' ? 'pending' : 'paid';
-    const { error } = await supabase
-      .from('registrations')
-      .update({ status: nextStatus })
-      .eq('id', r.id);
-    if (error) {
-      setErr(error.message);
-      return;
-    }
-    setRows((prev) => prev.map((x) => (x.id === r.id ? { ...x, status: nextStatus } : x)));
-    setSelected((prev) => (prev && prev.id === r.id ? { ...prev, status: nextStatus } : prev));
-  };
-
-  const setStatusDirect = async (r, nextStatus) => {
+  const updateStatus = async (r, nextStatus) => {
     const { error } = await supabase
       .from('registrations')
       .update({ status: nextStatus })
@@ -457,11 +483,11 @@ function Panel() {
   const renderField = (r, type) => {
     if (type === 'cap') {
       return (
-        <div className="sh-field">
+        <div className="sh-l4-field">
           <span>{r.captain_name || '-'}</span>
           <button
             type="button"
-            className="sh-copy-btn"
+            className="sh-l4-copy"
             onClick={() => copyText(r.captain_name, `${r.id}-cap`)}
             aria-label="კაპიტნის კოპირება"
           >
@@ -472,11 +498,11 @@ function Panel() {
     }
     if (type === 'phone') {
       return (
-        <div className="sh-field">
+        <div className="sh-l4-field">
           <a href={`tel:${r.captain_phone}`}>{r.captain_phone || '-'}</a>
           <button
             type="button"
-            className="sh-copy-btn"
+            className="sh-l4-copy"
             onClick={() => copyText(r.captain_phone, `${r.id}-phone`)}
             aria-label="ნომრის კოპირება"
           >
@@ -487,13 +513,13 @@ function Panel() {
     }
     if (type === 'mail') {
       return (
-        <div className="sh-field">
+        <div className="sh-l4-field">
           <a href={`mailto:${r.captain_email}`} title={r.captain_email}>
             {r.captain_email || '-'}
           </a>
           <button
             type="button"
-            className="sh-copy-btn"
+            className="sh-l4-copy"
             onClick={() => copyText(r.captain_email, `${r.id}-mail`)}
             aria-label="ელ-ფოსტის კოპირება"
           >
@@ -511,15 +537,15 @@ function Panel() {
       .join(', ');
     return (
       <>
-        <div className="sh-members-box">
+        <div className="sh-l4-members">
           {r.vice_captain_name && <div><b>ვიცე-კაპ.:</b> {r.vice_captain_name}</div>}
-          <div>{members.length ? members.join(', ') : 'წევრები მითითებული არ არის'}</div>
+          <div>{members.length ? members.join(', ') : 'წევრები არ არის'}</div>
         </div>
-        <div className="sh-field">
+        <div className="sh-l4-field">
           <span />
           <button
             type="button"
-            className="sh-copy-btn"
+            className="sh-l4-copy"
             onClick={() => copyText(text, `${r.id}-players`)}
             aria-label="წევრების კოპირება"
           >
@@ -532,24 +558,24 @@ function Panel() {
 
   return (
     <>
-      <div className="sh-admin-top">
+      <div className="sh-l4-toolbar">
         <input
-          className="sh-admin-search"
+          className="sh-l4-search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="ძებნა: გუნდი, კაპიტანი, ტელეფონი, ელ-ფოსტა"
+          placeholder="ძებნა: გუნდი, კაპიტანი, ტელეფონი..."
         />
         <button className="btn g" type="button" onClick={() => supabase.auth.signOut()}>
           გასვლა
         </button>
       </div>
 
-      <div className="sh-admin-tabs">
+      <div className="sh-l4-tabs">
         {VIEWS.map(([k, label]) => (
           <button
             key={k}
             type="button"
-            className="sh-admin-chip"
+            className="sh-l4-chip"
             aria-pressed={view === k}
             onClick={() => setView(k)}
           >
@@ -558,10 +584,10 @@ function Panel() {
         ))}
       </div>
 
-      <div className="sh-admin-actions">
+      <div className="sh-l4-tabs">
         <button
           type="button"
-          className="sh-admin-chip"
+          className="sh-l4-chip"
           aria-pressed={payFilter === 'all'}
           onClick={() => setPayFilter('all')}
         >
@@ -569,7 +595,7 @@ function Panel() {
         </button>
         <button
           type="button"
-          className="sh-admin-chip"
+          className="sh-l4-chip"
           aria-pressed={payFilter === 'unpaid'}
           onClick={() => setPayFilter('unpaid')}
         >
@@ -577,31 +603,36 @@ function Panel() {
         </button>
         <button
           type="button"
-          className="sh-admin-chip"
+          className="sh-l4-chip"
           aria-pressed={payFilter === 'paid'}
           onClick={() => setPayFilter('paid')}
         >
           გადახდილია {paidCount}
         </button>
-        <button type="button" className="sh-csv-btn" onClick={exportCsv}>
+        <button type="button" className="sh-l4-csv" onClick={exportCsv}>
           CSV ექსპორტი
         </button>
       </div>
 
       {err && <div className="err">{err}</div>}
 
-      <div className="sh-admin-grid">
-        {shown.map((r) => {
+      <div className="sh-l4-grid">
+        {shown.map((r, idx) => {
           const isPaid = r.status === 'paid';
           return (
-            <article className="sh-team-card" key={r.id}>
+            <article className="sh-l4-card" key={r.id}>
               <button
                 type="button"
-                className="sh-team-name"
+                className="sh-l4-name"
                 onClick={() => setSelected(r)}
               >
                 {r.team_name}
               </button>
+
+              <div className="sh-l4-num">
+                <span>{String(idx + 1).padStart(2, '0')}</span>
+                <small>გუნდი</small>
+              </div>
 
               {view === 'all' ? (
                 <>
@@ -615,8 +646,8 @@ function Panel() {
 
               <button
                 type="button"
-                className={`sh-status-btn ${isPaid ? 'paid' : ''}`}
-                onClick={() => toggleStatus(r)}
+                className={`sh-l4-status ${isPaid ? 'paid' : ''}`}
+                onClick={() => updateStatus(r, isPaid ? 'pending' : 'paid')}
               >
                 {isPaid ? '✓ გადახდილია' : 'გადაუხდელია'}
               </button>
@@ -627,13 +658,13 @@ function Panel() {
 
       {selected && (
         <div
-          className="sh-sheet-backdrop"
+          className="sh-l4-backdrop"
           role="dialog"
           aria-modal="true"
           onClick={() => setSelected(null)}
         >
-          <div className="sh-sheet" onClick={(e) => e.stopPropagation()}>
-            <strong style={{ fontSize: 21, color: '#ccff33' }}>{selected.team_name}</strong>
+          <div className="sh-l4-sheet" onClick={(e) => e.stopPropagation()}>
+            <strong style={{ fontSize: 20, color: '#ccff33' }}>{selected.team_name}</strong>
             <div><b>კაპიტანი:</b> {selected.captain_name || '-'}</div>
             <div><b>ტელეფონი:</b> {selected.captain_phone || '-'}</div>
             <div><b>ელ-ფოსტა:</b> {selected.captain_email || '-'}</div>
@@ -655,7 +686,7 @@ function Panel() {
             <label style={{ marginTop: 4 }}>სტატუსი</label>
             <select
               value={selected.status || 'pending'}
-              onChange={(e) => setStatusDirect(selected, e.target.value)}
+              onChange={(e) => updateStatus(selected, e.target.value)}
             >
               <option value="pending">pending</option>
               <option value="paid">paid</option>
