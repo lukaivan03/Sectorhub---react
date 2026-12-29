@@ -201,14 +201,13 @@ export default function Admin() {
         .sh-l4-views {
           display: flex;
           align-items: center;
+          justify-content: space-between;
           flex-wrap: nowrap;
           gap: 0;
           width: 100%;
-          overflow-x: auto;
-          scrollbar-width: none;
+          overflow: hidden;
           padding: 4px 0;
         }
-        .sh-l4-views::-webkit-scrollbar { display: none; }
 
         .sh-l4-divider {
           height: 1px;
@@ -217,28 +216,27 @@ export default function Admin() {
         }
 
         .sh-l4-chip {
-          flex: 1 0 auto;
+          flex: 1 1 auto;
+          min-width: 0;
           border: 0;
           border-right: 1px solid rgba(154, 166, 189, .34);
           border-radius: 0;
           background: transparent;
-          padding: 3px 8px;
-          font-size: 11.5px;
+          padding: 3px 5px;
+          font-size: clamp(9.4px, 2.75vw, 13px);
           font-weight: 700;
           color: #dce3f0;
           white-space: nowrap;
           cursor: pointer;
           line-height: 1.25;
+          text-align: center;
+        }
+        .sh-l4-chip:first-child {
+          padding-left: 0;
         }
         .sh-l4-chip:last-child {
           border-right: 0;
-        }
-        @media (min-width: 640px) {
-          .sh-l4-chip {
-            flex: 1 1 0;
-            font-size: 13px;
-            padding: 4px 10px;
-          }
+          padding-right: 0;
         }
         .sh-l4-chip:hover {
           color: #ffffff;
