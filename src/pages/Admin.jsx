@@ -402,27 +402,30 @@ export default function Admin() {
         .sh-l4-backdrop {
           position: fixed;
           inset: 0;
-          z-index: 60;
-          background: rgba(4, 8, 16, .76);
-          backdrop-filter: blur(5px);
+          z-index: 200;
+          background: rgba(4, 8, 16, .82);
+          backdrop-filter: blur(6px);
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 12px;
+          padding: calc(env(safe-area-inset-top, 0px) + 16px) 12px 18px;
+          overflow-y: auto;
         }
         .sh-l4-sheet {
           width: 100%;
           max-width: 520px;
-          max-height: 88vh;
+          max-height: calc(100dvh - 36px);
           overflow: auto;
+          margin: auto;
           background: #111a2c;
           border: 1.5px solid rgba(154, 166, 189, .6);
           border-radius: 4px 22px 4px 22px;
-          padding: 18px;
+          padding: 16px;
           display: flex;
           flex-direction: column;
           gap: 10px;
           color: #f3f5f9;
+          box-shadow: 0 20px 50px rgba(0, 0, 0, .6);
         }
         .sh-l4-sheet-top {
           display: flex;
@@ -433,13 +436,15 @@ export default function Admin() {
           padding-bottom: 10px;
         }
         .sh-l4-close {
+          flex-shrink: 0;
           border: 1.5px solid #ccff33;
           background: rgba(11, 18, 32, .9);
           color: #ccff33;
           border-radius: 10px;
-          padding: 5px 10px;
+          padding: 6px 10px;
           font-size: 11.5px;
           font-weight: 800;
+          white-space: nowrap;
           cursor: pointer;
         }
         .sh-l4-meta-grid {
@@ -448,12 +453,14 @@ export default function Admin() {
           gap: 8px;
         }
         .sh-l4-meta-box {
+          min-width: 0;
           background: rgba(11, 18, 32, .85);
           border: 1px solid rgba(154, 166, 189, .26);
           border-radius: 10px;
           padding: 8px 10px;
-          font-size: 12px;
+          font-size: 11.5px;
           overflow-wrap: anywhere;
+          word-break: break-word;
         }
         .sh-l4-meta-box small {
           display: block;
@@ -844,14 +851,14 @@ function Panel() {
         >
           <div className="sh-l4-sheet" onClick={(e) => e.stopPropagation()}>
             <div className="sh-l4-sheet-top">
-              <div>
+              <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: 11, color: '#9aa6bd', fontWeight: 700 }}>
                   გუნდი #{String(selectedIndex || 1).padStart(2, '0')} ·{' '}
                   <span style={{ color: selected.status === 'paid' ? '#ccff33' : '#ffb454' }}>
                     {selected.status === 'paid' ? 'გადახდილია' : 'გადაუხდელია'}
                   </span>
                 </div>
-                <strong style={{ fontSize: 20, color: '#ccff33' }}>
+                <strong style={{ fontSize: 19, color: '#ccff33', overflowWrap: 'anywhere' }}>
                   {selected.team_name}
                 </strong>
               </div>
